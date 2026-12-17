@@ -6,6 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="A community archive of The Booglerizers, the New Jersey acoustic blues, ragtime and jug band.">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>window.BOOG_SB = {"url": "https://bzjwaksypbwdksckflmz.supabase.co", "key": "sb_publishable_mRGAQC6IYS8dRlgNW9FEWA_BTFqk-nT"};</script>
 </head>
 <body>
 <title>The Booglerizers Archive</title>
@@ -169,6 +171,16 @@ textarea { min-height: 120px; resize: vertical; }
 .sub .imgs { display: flex; flex-wrap: wrap; gap: 8px; }
 .sub .imgs img { width: 96px; height: 96px; object-fit: cover; border: 1px solid var(--rule); }
 .mod { display: flex; gap: 6px; flex-wrap: wrap; }
+.hint { font-size: 0.82rem; color: var(--muted); }
+.consent { display: flex; gap: 10px; align-items: flex-start; font-size: var(--step--1); }
+.consent input { margin-top: 4px; flex: none; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.give.elsewhere { gap: 12px; }
+.give.elsewhere .btn { text-decoration: none; }
+.cbtn.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.adm-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.sub .who { font-size: 0.82rem; overflow-wrap: anywhere; }
+.sub .note { width: 100%; min-height: 60px; }
 
 /* Sources */
 .tbl-wrap { overflow-x: auto; border: 1px solid var(--rule); background: var(--sheet); }
@@ -244,41 +256,53 @@ html { scroll-behavior: smooth; }
   </section>
 
   <section id="contribute" data-view="main">
-    <div class="sec-head"><h2>Contribute</h2><p>Memories, corrections, gig dates, photos, recordings, flyers. Everything is reviewed before it goes into the archive.</p></div>
+    <div class="sec-head"><h2>Contribute</h2><p>Memories, corrections, gig dates, photos, recordings, flyers. Everything is reviewed by the archive's editor before it appears here.</p></div>
     <div class="contrib">
-      <form class="give" id="give" novalidate>
-        <div class="notice" id="give-notice" hidden></div>
-        <div class="field">
-          <label for="c-kind">What are you adding?</label>
-          <select id="c-kind">
-            <option value="memory">A memory or story</option>
-            <option value="correction">A correction</option>
-            <option value="gig">A gig or event</option>
-            <option value="photo">Photos, flyers or clippings</option>
-            <option value="recording">A recording or video</option>
-            <option value="lead">A lead to follow up</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="c-text">Details</label>
-          <textarea id="c-text" maxlength="4000" placeholder="Who, what, when, where. Say how you know (you were there, you took the photo, you read it in the paper)."></textarea>
-        </div>
-        <div class="two">
-          <div class="field"><label for="c-when">When (approximate is fine)</label><input type="text" id="c-when" maxlength="80" placeholder="e.g. summer 2004"></div>
-          <div class="field"><label for="c-where">Where</label><input type="text" id="c-where" maxlength="120" placeholder="e.g. McLynn's, Springfield"></div>
-        </div>
-        <div class="field"><label for="c-link">Link (optional)</label><input type="url" id="c-link" maxlength="500" placeholder="https://"></div>
-        <div class="field" id="c-files-field" hidden>
-          <label for="c-files">Images or PDFs (optional, up to 6)</label>
-          <input type="file" id="c-files" accept="image/*,application/pdf" multiple>
-          <span class="muted" style="font-size:0.8rem">Only upload material you made or have permission to share.</span>
-        </div>
-        <button class="btn" type="submit" id="c-send">Send for review</button>
-        <p class="status-line" id="c-status" role="status"></p>
-      </form>
       <div>
-        <div class="label" style="margin-bottom:10px">Submitted so far</div>
-        <div class="subs" id="subs"><p class="muted" style="font-size:var(--step--1)">Loading contributions…</p></div>
+        <div class="give elsewhere" id="give-elsewhere" hidden>
+          <h3>Share what you know</h3>
+          <p>Memories, photos and corrections are collected on the public archive site. It takes a minute and needs no account.</p>
+          <a class="btn" id="give-elsewhere-link" target="_blank" rel="noopener">Open the contribution form</a>
+        </div>
+        <form class="give" id="give" novalidate hidden>
+          <div class="two">
+            <div class="field"><label for="c-name">Your name</label><input type="text" id="c-name" maxlength="100" autocomplete="name" required></div>
+            <div class="field"><label for="c-email">Your email</label><input type="email" id="c-email" maxlength="200" autocomplete="email" required></div>
+          </div>
+          <p class="hint">Your name is shown with your contribution if it's approved. Your email is only seen by the archive's editor, in case there's a question.</p>
+          <div class="field">
+            <label for="c-kind">What are you adding?</label>
+            <select id="c-kind">
+              <option value="memory">A memory or story</option>
+              <option value="correction">A correction</option>
+              <option value="gig">A gig or event</option>
+              <option value="photo">Photos, flyers or clippings</option>
+              <option value="recording">A recording or video</option>
+              <option value="lead">A lead to follow up</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="c-text">Details</label>
+            <textarea id="c-text" maxlength="5000" placeholder="Who, what, when, where. Say how you know (you were there, you took the photo, you read it in the paper)."></textarea>
+          </div>
+          <div class="two">
+            <div class="field"><label for="c-when">When (approximate is fine)</label><input type="text" id="c-when" maxlength="80" placeholder="e.g. summer 2004"></div>
+            <div class="field"><label for="c-where">Where</label><input type="text" id="c-where" maxlength="120" placeholder="e.g. McLynn's, Springfield"></div>
+          </div>
+          <div class="field"><label for="c-link">Link (optional)</label><input type="url" id="c-link" maxlength="500" placeholder="https://"></div>
+          <div class="field">
+            <label for="c-files">Photos or PDFs (optional, up to 6, 10 MB each)</label>
+            <input type="file" id="c-files" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,application/pdf" multiple>
+          </div>
+          <label class="consent" for="c-consent"><input type="checkbox" id="c-consent"> I took these photos or have permission to share them, and I agree that what I send may be shown on this site.</label>
+          <div class="hp" aria-hidden="true"><label for="c-website">Leave this empty</label><input type="text" id="c-website" tabindex="-1" autocomplete="off"></div>
+          <button class="btn" type="submit" id="c-send">Send for review</button>
+          <p class="status-line" id="c-status" role="status"></p>
+        </form>
+      </div>
+      <div>
+        <div class="label" style="margin-bottom:10px">From the community</div>
+        <div class="subs" id="subs"><p class="muted" style="font-size:var(--step--1)">Approved contributions will appear here.</p></div>
       </div>
     </div>
   </section>
@@ -303,6 +327,23 @@ html { scroll-behavior: smooth; }
     <div class="sec-head"><h2>Guests &amp; Associates</h2><p>Musicians who recorded or played with the band, and people who helped behind the scenes. Membership is not implied.</p></div>
     <div class="people" id="people-others"></div>
   </section>
+  <section id="admin" data-view="admin">
+    <div class="sec-head"><h2>Review submissions</h2><p>For the archive's editor. Approved entries appear under "From the community"; emails are never shown publicly.</p></div>
+    <p class="notice" id="adm-unavailable" hidden>Reviewing works on the public archive site, cmaloy12.github.io/booglerizers.</p>
+    <form class="give" id="adm-login" novalidate hidden style="max-width:440px">
+      <div class="field"><label for="adm-email">Admin email</label><input type="email" id="adm-email" autocomplete="email" required></div>
+      <button class="btn" type="submit" id="adm-send">Email me a sign-in link</button>
+      <p class="status-line" id="adm-status" role="status"></p>
+    </form>
+    <div id="adm-panel" hidden>
+      <div class="adm-bar">
+        <div class="mod" id="adm-filters"></div>
+        <span class="mono muted" id="adm-who"></span>
+        <button class="cbtn" type="button" id="adm-out">Sign out</button>
+      </div>
+      <div class="subs" id="adm-list"></div>
+    </div>
+  </section>
 </main>
 
 <dialog class="viewer" id="viewer">
@@ -316,7 +357,7 @@ html { scroll-behavior: smooth; }
 <footer>
   <div class="wrap">
     <p>The Booglerizers Archive · compiled <span id="built"></span> from the Internet Archive, AllMusic, CD Baby, The Folk Project, RootsTime, Township of Union and YouTube.</p>
-    <p>Photos and recordings remain the property of the band and their creators. To have something corrected or removed, send it through the Contribute form.</p>
+    <p>Photos and recordings remain the property of the band and their creators. To have something corrected or removed, send it through the Contribute form. <a href="#admin">Editor sign-in</a></p>
   </div>
 </footer>
 
@@ -492,9 +533,10 @@ for (const l of ARCHIVE.leads) {
 }
 
 /* ---------- pages ---------- */
-const PAGES = { history: "history", guests: "guests" };
+const PAGES = { history: "history", guests: "guests", admin: "admin" };
 function route() {
-  const h = decodeURIComponent((location.hash || "").slice(1));
+  let h = decodeURIComponent((location.hash || "").slice(1));
+  if (!h && new URLSearchParams(location.search).has("admin")) h = "admin";
   const page = PAGES[h] || "main";
   document.querySelectorAll("section[data-view]").forEach(sec => { sec.hidden = sec.dataset.view !== page; });
   document.querySelectorAll("nav.rail a[data-page]").forEach(a => {
@@ -508,107 +550,182 @@ function route() {
 window.addEventListener("hashchange", route);
 route();
 
-/* ---------- live features ---------- */
-const subsBox = document.getElementById("subs");
-const form = document.getElementById("give"), sendBtn = document.getElementById("c-send"), statusEl = document.getElementById("c-status"), notice = document.getElementById("give-notice");
-let db = null, user = null, assets = null, canWrite = null, canEdit = false, myId = null, latest = [];
+/* ---------- contributions (Supabase on the public site) ---------- */
+const PUBLIC_SITE = "https://cmaloy12.github.io/booglerizers/";
 const KIND = { memory: "Memory", correction: "Correction", gig: "Gig or event", photo: "Photos / documents", recording: "Recording or video", lead: "Lead" };
+const BUCKET = "submissions";
+const $ = id => document.getElementById(id);
+const subsBox = $("subs"), form = $("give"), sendBtn = $("c-send"), statusEl = $("c-status");
+const cfg = window.BOOG_SB;
+const supa = (cfg && window.supabase && window.supabase.createClient)
+  ? window.supabase.createClient(cfg.url, cfg.key, { auth: { flowType: "pkce", detectSessionInUrl: true, persistSession: true } })
+  : null;
 
-function setReadOnly(msg) {
-  notice.hidden = false; notice.textContent = msg;
-  form.querySelectorAll("input, select, textarea, button").forEach(x => x.disabled = true);
+const small = (txt, cls) => el("p", { class: cls || "muted", style: "font-size:var(--step--1)" }, txt);
+
+async function signedUrls(paths) {
+  if (!paths.length) return {};
+  try {
+    const { data, error } = await supa.storage.from(BUCKET).createSignedUrls(paths, 3600);
+    if (error) return {};
+    return Object.fromEntries((data || []).filter(d => d.signedUrl).map(d => [d.path, d.signedUrl]));
+  } catch (e) { return {}; }
 }
 
-async function renderSubs() {
-  const list = latest.filter(d => d.status !== "hidden" || canEdit);
-  if (!list.length) { subsBox.replaceChildren(el("p", { class: "muted", style: "font-size:var(--step--1)" }, "Nothing yet. The first memory, photo or correction you send will appear here.")); return; }
-  let names = {};
-  try { if (user) names = await user.profiles([...new Set(list.map(d => d.authorId).filter(Boolean))]); } catch (e) {}
-  subsBox.replaceChildren(...list.map(d => {
-    const nm = (names[d.authorId] && names[d.authorId].name) || "Someone";
-    const card = el("article", { class: "sub", id: "sub-" + d.id });
-    const st = d.status === "accepted" ? badge("confirmed", "added to archive") : d.status === "hidden" ? badge("low", "hidden") : badge("medium", "awaiting review");
-    put(card,
-      el("div", { class: "meta-row" }, el("strong", {}, KIND[d.kind] || "Contribution"), st),
-      el("div", { class: "mono muted" }, [nm, d.when, d.where].filter(Boolean).join(" · ")),
-      d.text ? el("div", { class: "txt" }, d.text) : null,
-      safeUrl(d.link) ? link(d.link, d.link) : null);
-    const imgs = (d.files || []).filter(f => typeof f.id === "string" && /^[\w-]+$/.test(f.id));
-    if (imgs.length) card.append(el("div", { class: "imgs" }, imgs.map(f => /^image\//.test(f.type || "")
-      ? el("a", { href: "/_blob/" + f.id, target: "_blank", rel: "noopener" }, el("img", { src: "/_blob/" + f.id, alt: "Contributed image", loading: "lazy" }))
-      : el("a", { href: "/_blob/" + f.id, target: "_blank", rel: "noopener", class: "mono" }, "Attached file"))));
-    const row = el("div", { class: "mod" });
-    if (canEdit) {
-      for (const [s, label] of [["accepted", "Mark added"], ["new", "Back to review"], ["hidden", "Hide"]]) {
-        if (d.status === s) continue;
-        const b = el("button", { class: "cbtn", type: "button" }, label);
-        b.addEventListener("click", async () => { b.disabled = true; try { await db.doc("contributions/" + d.id).update({ status: s }); } catch (e) { b.disabled = false; } });
-        row.append(b);
-      }
-    }
-    card.append(row);
-    return card;
-  }));
+function photoStrip(paths, urls) {
+  const items = paths.filter(pth => urls[pth]).map(pth => /\.pdf$/i.test(pth)
+    ? el("a", { href: urls[pth], target: "_blank", rel: "noopener", class: "mono" }, "PDF attachment")
+    : el("a", { href: urls[pth], target: "_blank", rel: "noopener" }, el("img", { src: urls[pth], alt: "Contributed photo", loading: "lazy" })));
+  return items.length ? el("div", { class: "imgs" }, items) : null;
 }
 
+function contributionCard(d, urls, extra) {
+  const when = [d.approx_when, d.place].filter(Boolean).join(" · ");
+  return put(el("article", { class: "sub" }),
+    el("div", { class: "meta-row" }, el("strong", {}, KIND[d.kind] || "Contribution"), extra && extra.badge),
+    el("div", { class: "mono muted" }, [d.name, when, new Date(d.created_at).toLocaleDateString()].filter(Boolean).join(" · ")),
+    extra && extra.who,
+    d.body ? el("div", { class: "txt" }, d.body) : null,
+    safeUrl(d.link) ? link(d.link, d.link) : null,
+    photoStrip(d.photos || [], urls),
+    extra && extra.controls);
+}
+
+/* ----- public: approved contributions ----- */
+async function loadApproved() {
+  const { data, error } = await supa.rpc("approved_contributions");
+  if (error) { subsBox.replaceChildren(small("Contributions couldn't be loaded right now.")); return; }
+  if (!data.length) { subsBox.replaceChildren(small("Nothing here yet. Approved memories, photos and corrections will appear here.")); return; }
+  const urls = await signedUrls(data.flatMap(d => d.photos || []));
+  subsBox.replaceChildren(...data.map(d => contributionCard(d, urls)));
+}
+
+/* ----- public: submit ----- */
+const safeName = n => n.replace(/[^A-Za-z0-9._-]+/g, "_").slice(-80) || "file";
 form.addEventListener("submit", async ev => {
   ev.preventDefault();
-  if (!db) return;
-  const text = document.getElementById("c-text").value.trim();
-  const files = [...(document.getElementById("c-files").files || [])].slice(0, 6);
-  if (!text && !files.length) { statusEl.textContent = "Add some details or a file before sending."; return; }
-  const lnk = document.getElementById("c-link").value.trim();
-  if (lnk && !/^https?:\/\//.test(lnk)) { statusEl.textContent = "Links need to start with http:// or https://."; return; }
-  sendBtn.disabled = true; statusEl.textContent = files.length ? "Uploading files…" : "Sending…";
-  const uploaded = [];
+  if (!supa) return;
+  const v = id => $(id).value.trim();
+  if ($("c-website").value) { form.reset(); statusEl.textContent = "Thank you. Your contribution is waiting for review."; return; }
+  const name = v("c-name"), email = v("c-email"), body = v("c-text"), lnk = v("c-link");
+  const files = [...($("c-files").files || [])];
+  const problem = !name ? "Please add your name."
+    : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? "Please add a valid email address so the editor can reach you."
+    : !body && !files.length ? "Add some details or a photo before sending."
+    : lnk && !/^https?:\/\//i.test(lnk) ? "Links need to start with http:// or https://."
+    : files.length > 6 ? "Please send at most 6 files at a time."
+    : files.some(f => f.size > 10 * 1024 * 1024) ? "Each file must be 10 MB or smaller."
+    : !$("c-consent").checked ? "Please tick the box to confirm you can share this." : "";
+  if (problem) { statusEl.textContent = problem; return; }
+  sendBtn.disabled = true;
+  const id = crypto.randomUUID(), photos = [];
   try {
-    for (const f of files) {
-      if (!assets) break;
-      const r = await assets.upload(f, { type: f.type || undefined });
-      uploaded.push({ id: r.id, type: r.contentType, name: f.name.slice(0, 120) });
+    for (const [i, f] of files.entries()) {
+      statusEl.textContent = `Uploading ${i + 1} of ${files.length}…`;
+      const path = `pending/${id}/${i + 1}-${safeName(f.name)}`;
+      const { error } = await supa.storage.from(BUCKET).upload(path, f, { contentType: f.type || undefined, upsert: false });
+      if (error) throw new Error(/mime|type/i.test(error.message) ? "That file type isn't accepted. Use JPEG, PNG, WebP, GIF, HEIC or PDF." : "A file didn't upload.");
+      photos.push(path);
     }
-    await db.collection("contributions").add({
-      kind: document.getElementById("c-kind").value, text: text.slice(0, 4000),
-      when: document.getElementById("c-when").value.trim().slice(0, 80), where: document.getElementById("c-where").value.trim().slice(0, 120),
-      link: lnk.slice(0, 500), files: uploaded, authorId: myId, createdAt: new Date().toISOString(), status: "new" });
-    form.reset(); statusEl.textContent = "Thank you. Your contribution is in the review queue.";
+    statusEl.textContent = "Sending…";
+    const { error } = await supa.from("submissions").insert({
+      id, name, email, kind: $("c-kind").value, body, approx_when: v("c-when") || null, place: v("c-where") || null,
+      link: lnk || null, photos, consent: true });
+    if (error) throw new Error("That didn't send.");
+    form.reset();
+    statusEl.textContent = "Thank you. Your contribution is waiting for review and will appear here once it's approved.";
   } catch (e) {
-    const code = e && e.code;
-    statusEl.textContent = code === "unsupported_type" || code === "too_large" ? (e.message || "That file can't be uploaded.")
-      : code === "invalid_argument" || code === "not_granted" ? "Your access to this page is read-only, so this wasn't saved. Ask the archive owner for contributor access."
-      : "That didn't send. Your text is still here; try again in a moment.";
+    statusEl.textContent = (e && e.message ? e.message + " " : "") + "Your text is still here; please try again in a moment.";
   } finally { sendBtn.disabled = false; }
 });
 
-(async () => {
-  const c = window.claude;
-  if (!c || !c.use) {
-    // Self-hosted copy: no shared storage here, so send contributors to the live archive.
-    const live = "https://claude.ai/artifact/2vzmvA2DqPC9YsaDTca1Gw#contribute";
-    subsBox.replaceChildren(el("p", { class: "muted", style: "font-size:var(--step--1)" }, "Submissions are collected on the live archive."));
-    notice.hidden = false; notice.replaceChildren("This copy of the archive is read-only. To send memories, corrections or photos, use the ", link(live, "contribution form on the live archive"), ".");
-    form.querySelectorAll("input, select, textarea, button").forEach(x => x.disabled = true);
-    return;
+/* ----- admin ----- */
+let admFilter = "pending";
+function admControls(d) {
+  const row = el("div", { class: "mod" });
+  const note = el("textarea", { class: "note", maxlength: "2000", placeholder: "Private note (optional)", "aria-label": "Private editor note" });
+  note.value = d.admin_note || "";
+  const set = async (status, btn) => {
+    btn.disabled = true;
+    const { error } = await supa.from("submissions").update({ status, reviewed_at: new Date().toISOString(), admin_note: note.value.trim() || null }).eq("id", d.id);
+    if (error) { btn.disabled = false; btn.textContent = "Didn't save, try again"; return; }
+    loadAdmin(); loadApproved();
+  };
+  for (const [status, label] of [["approved", "Approve"], ["rejected", "Reject"], ["pending", "Back to pending"]]) {
+    if (d.status === status) continue;
+    const b = el("button", { class: "cbtn", type: "button" }, label);
+    b.addEventListener("click", () => set(status, b));
+    row.append(b);
   }
+  const del = el("button", { class: "cbtn", type: "button" }, "Delete");
+  let armed = false;
+  del.addEventListener("click", async () => {
+    if (!armed) { armed = true; del.textContent = "Click again to delete permanently"; return; }
+    del.disabled = true;
+    if ((d.photos || []).length) await supa.storage.from(BUCKET).remove(d.photos);
+    const { error } = await supa.from("submissions").delete().eq("id", d.id);
+    if (error) { del.disabled = false; del.textContent = "Didn't delete, try again"; return; }
+    loadAdmin(); loadApproved();
+  });
+  row.append(del);
+  return el("div", { style: "display:grid;gap:8px" }, note, row);
+}
 
+async function loadAdmin() {
+  const list = $("adm-list");
+  const fb = $("adm-filters");
+  fb.replaceChildren(...[["pending", "Pending"], ["approved", "Approved"], ["rejected", "Rejected"]].map(([k, label]) => {
+    const b = el("button", { class: "cbtn" + (k === admFilter ? " on" : ""), type: "button" }, label);
+    b.addEventListener("click", () => { admFilter = k; loadAdmin(); });
+    return b;
+  }));
+  list.replaceChildren(small("Loading…"));
+  const { data, error } = await supa.from("submissions").select("*").eq("status", admFilter).order("created_at", { ascending: false }).limit(200);
+  if (error) { list.replaceChildren(small("Couldn't load submissions. If this keeps happening, sign out and back in.")); return; }
+  if (!data.length) { list.replaceChildren(small(admFilter === "pending" ? "Nothing waiting for review." : "None.")); return; }
+  const urls = await signedUrls(data.flatMap(d => d.photos || []));
+  list.replaceChildren(...data.map(d => contributionCard(d, urls, {
+    badge: badge(d.status === "approved" ? "confirmed" : d.status === "rejected" ? "low" : "medium", d.status),
+    who: el("div", { class: "who mono muted" }, `From ${d.name} <${d.email}>`),
+    controls: admControls(d) })));
+}
 
-  const [dbApi, userApi, assetsApi] = await Promise.all([c.use("db"), c.use("user"), c.use("assets")]);
-  db = dbApi; user = userApi; assets = assetsApi;
-  if (assets) document.getElementById("c-files-field").hidden = false;
-  if (!db) { subsBox.replaceChildren(el("p", { class: "muted", style: "font-size:var(--step--1)" }, "Sign in to see contributions.")); setReadOnly("Sign in to claude.ai to contribute."); return; }
-  if (user) {
-    try { myId = await user.id(); } catch (e) {}
-    try { canEdit = await user.canEdit(); } catch (e) {}
-    try { canWrite = await user.can("data.write"); } catch (e) {}
-    if (canWrite === false) setReadOnly("You can read this archive but not save contributions with your current access. To add what you know, ask the archive's owner for contributor access.");
-  }
-  const timer = setTimeout(() => { if (!latest.length) subsBox.replaceChildren(el("p", { class: "muted", style: "font-size:var(--step--1)" }, "Contributions are taking a while to load.")); }, 10000);
-  db.collection("contributions").orderBy("createdAt", "desc").limit(300).onSnapshot(snap => {
-    clearTimeout(timer);
-    latest = snap.docs.map(d => Object.assign({ id: d.id }, d.data()));
-    renderSubs();
-  }, () => { clearTimeout(timer); subsBox.replaceChildren(el("p", { class: "muted", style: "font-size:var(--step--1)" }, "Contributions couldn't be loaded right now.")); });
-})();
+async function showAdmin(session) {
+  $("adm-unavailable").hidden = true;
+  if (!session) { $("adm-login").hidden = false; $("adm-panel").hidden = true; return; }
+  const { data: ok } = await supa.rpc("is_admin");
+  $("adm-login").hidden = true; $("adm-panel").hidden = false;
+  $("adm-who").textContent = "Signed in as " + (session.user.email || "");
+  if (!ok) { $("adm-list").replaceChildren(small("This account isn't on the editor list.")); $("adm-filters").replaceChildren(); return; }
+  loadAdmin();
+}
+
+/* ----- start ----- */
+if (!supa) {
+  // claude.ai copy (or no backend configured): point people at the public form.
+  const box = $("give-elsewhere");
+  box.hidden = false;
+  $("give-elsewhere-link").setAttribute("href", PUBLIC_SITE + "#contribute");
+  subsBox.replaceChildren(small("Approved contributions are shown on the public archive site."));
+  $("adm-unavailable").hidden = false;
+} else {
+  form.hidden = false;
+  loadApproved();
+  $("adm-login").addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const email = $("adm-email").value.trim();
+    if (!email) { $("adm-status").textContent = "Enter your admin email."; return; }
+    $("adm-send").disabled = true;
+    const { error } = await supa.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: location.origin + location.pathname + "?admin=1" } });
+    $("adm-send").disabled = false;
+    $("adm-status").textContent = error ? "That email can't sign in here." : "Check your inbox for a sign-in link. Open it in this same browser.";
+  });
+  $("adm-out").addEventListener("click", async () => { await supa.auth.signOut(); showAdmin(null); });
+  supa.auth.onAuthStateChange((event, session) => {
+    if (event === "SIGNED_IN" && new URLSearchParams(location.search).has("code")) history.replaceState(null, "", location.pathname + "#admin");
+    if (event === "SIGNED_IN" || event === "SIGNED_OUT" || event === "INITIAL_SESSION") showAdmin(session);
+  });
+}
 </script>
 
 </body>
