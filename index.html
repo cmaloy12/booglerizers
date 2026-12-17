@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A community archive of The Booglerizers, the New Jersey acoustic blues, ragtime and jug band.">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>The Booglerizers Archive</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<style>
+/* Layout: a field-catalog for a roadhouse jug band — wide slab-type masthead, sticky section rail, entries set like archive cards with mono catalog IDs. */
+:root {
+  --paper: #e9ebe6;      /* washboard zinc */
+  --sheet: #f6f7f3;
+  --ink: #1b211f;
+  --muted: #59625e;
+  --rule: #c5ccc6;
+  --accent: #a92e27;     /* Extra Crispy label red */
+  --accent-ink: #ffffff;
+  --burlap: #8b6b31;     /* Ironbound burlap */
+  --ok: #2f6b45;
+  --warn: #8a5a00;
+  --warn-bg: #f3e6c8;
+  --ok-bg: #dcebdf;
+  --font-display: "Alfa Slab One", "Rockwell", "Roboto Slab", Georgia, serif;
+  --font-body: "Literata", "Iowan Old Style", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --step--1: 0.84rem; --step-0: 1rem; --step-1: 1.2rem; --step-2: 1.55rem; --step-3: clamp(1.9rem, 4vw, 2.6rem); --step-4: clamp(2.6rem, 9vw, 5.6rem);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #131816; --sheet: #1b211f; --ink: #e5e9e5; --muted: #a2aba6; --rule: #36403c;
+  --accent: #e2645b; --accent-ink: #1b0b09; --burlap: #c9a463; --ok: #8fd0a4; --warn: #f0c46a; --warn-bg: #3a2f17; --ok-bg: #1c3426;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --paper: #131816; --sheet: #1b211f; --ink: #e5e9e5; --muted: #a2aba6; --rule: #36403c;
+  --accent: #e2645b; --accent-ink: #1b0b09; --burlap: #c9a463; --ok: #8fd0a4; --warn: #f0c46a; --warn-bg: #3a2f17; --ok-bg: #1c3426;
+  color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: var(--step-0); line-height: 1.6; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { text-wrap: balance; line-height: 1.15; margin: 0; }
+h2 { font-family: var(--font-display); font-weight: 400; font-size: var(--step-3); letter-spacing: 0.01em; }
+h3 { font-size: var(--step-1); font-weight: 600; }
+p { margin: 0; }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mono { font-family: var(--font-mono); font-size: var(--step--1); letter-spacing: 0.01em; }
+.muted { color: var(--muted); }
+.label { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
+
+/* Masthead */
+.mast { border-bottom: 3px solid var(--ink); background: var(--sheet); }
+.mast .wrap { padding-block: 40px 28px; display: grid; gap: 18px; }
+.mast h1 { font-family: var(--font-display); font-weight: 400; font-size: var(--step-4); line-height: 0.95; letter-spacing: -0.01em; }
+.mast h1 span { color: var(--accent); }
+.tagline { font-size: var(--step-1); max-width: 46ch; }
+.disclaimer { font-size: var(--step--1); color: var(--muted); max-width: 70ch; }
+.tally { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.tally div { display: flex; gap: 6px; align-items: baseline; }
+.tally b { font-family: var(--font-display); font-weight: 400; font-size: var(--step-2); font-variant-numeric: tabular-nums; }
+
+/* Section rail */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
+nav.rail { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--rule); }
+nav.rail .wrap { display: flex; gap: 4px; overflow-x: auto; padding-block: 8px; scrollbar-width: none; }
+nav.rail a { font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink); text-decoration: none; padding: 6px 10px; border-radius: 3px; white-space: nowrap; }
+nav.rail a:hover { background: var(--sheet); }
+nav.rail a.cta { background: var(--accent); color: var(--accent-ink); margin-left: auto; }
+nav.rail a.on { background: var(--ink); color: var(--paper); }
+.rail-sep { flex: none; width: 1px; background: var(--rule); margin: 4px 6px; }
+
+section { padding-block: 56px 8px; scroll-margin-top: 56px; }
+.sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; border-bottom: 1px solid var(--rule); padding-bottom: 10px; margin-bottom: 24px; }
+.sec-head p { max-width: 60ch; color: var(--muted); font-size: var(--step--1); }
+
+/* Badges */
+.badge { display: inline-block; font-family: var(--font-mono); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; padding: 2px 7px; border-radius: 2px; border: 1px solid currentColor; white-space: nowrap; }
+.b-confirmed, .b-high { color: var(--ok); background: var(--ok-bg); border-color: transparent; }
+.b-inferred, .b-medium { color: var(--burlap); }
+.b-lead, .b-low { color: var(--warn); background: var(--warn-bg); border-color: transparent; }
+.b-thumb { color: var(--muted); }
+
+.cbtn { font: inherit; font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; background: none; border: 1px solid var(--rule); color: var(--muted); padding: 3px 8px; border-radius: 3px; cursor: pointer; }
+.cbtn:hover { color: var(--ink); border-color: var(--ink); }
+
+/* Story */
+.story { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+.story .prose { display: grid; gap: 14px; max-width: 64ch; }
+.story figure { margin: 0; display: grid; gap: 8px; }
+.story figure img { width: 100%; border: 1px solid var(--rule); }
+blockquote { margin: 0; padding-left: 16px; border-left: 3px solid var(--accent); font-style: italic; }
+.cite { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); font-style: normal; }
+
+/* Timeline */
+.timeline { display: grid; gap: 0; }
+.tl-item { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 18px; padding-block: 16px; border-top: 1px solid var(--rule); }
+.tl-date { font-family: var(--font-mono); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.tl-body { display: grid; gap: 6px; min-width: 0; }
+.tl-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+.meta-row { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+
+/* Members */
+.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px; }
+.person { background: var(--sheet); border: 1px solid var(--rule); display: grid; grid-template-rows: auto 1fr; }
+.person .ph { aspect-ratio: 122 / 84; max-width: 100%; background: var(--paper); display: grid; place-items: center; overflow: hidden; border-bottom: 1px solid var(--rule); }
+.person .ph img { width: 100%; height: 100%; object-fit: cover; }
+.person .ph .none { font-family: var(--font-display); font-size: 2.4rem; color: var(--rule); }
+.person .bd { padding: 14px; display: grid; gap: 6px; align-content: start; }
+.person .inst { font-size: var(--step--1); }
+.group-label { margin: 28px 0 12px; }
+.band-photo { margin: 0 0 28px; display: grid; gap: 8px; }
+.band-photo img { width: 100%; max-width: 100%; border: 1px solid var(--rule); background: var(--sheet); }
+.enl { font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); }
+
+/* Records */
+.records { display: grid; gap: 28px; }
+.record { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; padding-top: 24px; border-top: 1px solid var(--rule); }
+.record .cover { width: 180px; max-width: 100%; aspect-ratio: 1; background: var(--sheet); border: 1px solid var(--rule); display: grid; place-items: center; overflow: hidden; }
+.record .cover img { width: 100%; height: 100%; object-fit: cover; image-rendering: auto; }
+.record .info { display: grid; gap: 10px; min-width: 0; }
+.tracks { margin: 0; padding: 0; list-style: none; columns: 2 260px; column-gap: 28px; font-size: var(--step--1); }
+.tracks li { break-inside: avoid; display: flex; gap: 8px; padding: 3px 0; border-bottom: 1px dotted var(--rule); }
+.tracks .n { font-family: var(--font-mono); color: var(--muted); width: 1.6rem; flex: none; font-variant-numeric: tabular-nums; }
+.tracks .t { flex: 1; min-width: 0; }
+.tracks .d { font-family: var(--font-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* Photos */
+.photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+.photo { display: grid; gap: 8px; align-content: start; }
+.photo button.open { padding: 0; border: 1px solid var(--rule); background: var(--sheet); cursor: zoom-in; aspect-ratio: 4 / 3; max-width: 100%; overflow: hidden; display: grid; place-items: center; }
+.photo button.open img { width: 100%; height: 100%; object-fit: contain; }
+.photo .cap { font-size: var(--step--1); }
+dialog.viewer { border: 0; padding: 0; background: var(--sheet); color: var(--ink); max-width: min(960px, 94vw); width: 100%; }
+dialog.viewer::backdrop { background: rgba(10, 12, 11, 0.78); }
+dialog.viewer .vi { display: grid; gap: 12px; padding: 16px; }
+dialog.viewer img { width: 100%; max-height: 70vh; object-fit: contain; background: var(--paper); image-rendering: auto; }
+dialog.viewer .x { justify-self: end; }
+
+/* Videos */
+.videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+.video { display: grid; gap: 8px; align-content: start; }
+.video a.th { position: relative; display: block; aspect-ratio: 16 / 9; max-width: 100%; overflow: hidden; border: 1px solid var(--rule); background: var(--sheet); }
+.video a.th img { width: 100%; height: 100%; object-fit: cover; }
+.video a.th::after { content: "▶ YouTube"; position: absolute; left: 8px; bottom: 8px; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.06em; background: var(--accent); color: var(--accent-ink); padding: 2px 6px; }
+.video .desc { font-size: var(--step--1); color: var(--muted); }
+
+/* Contribute */
+.contrib { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+form.give { background: var(--sheet); border: 1px solid var(--rule); border-top: 4px solid var(--accent); padding: 20px; display: grid; gap: 14px; }
+.field { display: grid; gap: 4px; }
+.field label { font-family: var(--font-mono); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+input[type="text"], input[type="url"], select, textarea { font: inherit; font-size: var(--step--1); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 3px; padding: 8px 10px; width: 100%; }
+textarea { min-height: 120px; resize: vertical; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.btn { font: inherit; font-family: var(--font-mono); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; background: var(--accent); color: var(--accent-ink); border: 0; padding: 10px 16px; border-radius: 3px; cursor: pointer; justify-self: start; }
+.btn[disabled] { opacity: 0.55; cursor: not-allowed; }
+.status-line { font-size: var(--step--1); min-height: 1.4em; }
+.notice { font-size: var(--step--1); background: var(--warn-bg); color: var(--ink); padding: 12px 14px; border-left: 3px solid var(--warn); }
+.subs { display: grid; gap: 14px; }
+.sub { border: 1px solid var(--rule); background: var(--sheet); padding: 14px; display: grid; gap: 8px; }
+.sub .txt { white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--step--1); }
+.sub .imgs { display: flex; flex-wrap: wrap; gap: 8px; }
+.sub .imgs img { width: 96px; height: 96px; object-fit: cover; border: 1px solid var(--rule); }
+.mod { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* Sources */
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--rule); background: var(--sheet); }
+table { border-collapse: collapse; width: 100%; font-size: var(--step--1); }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 500; }
+td.id { font-family: var(--font-mono); white-space: nowrap; }
+.leads { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-top: 24px; }
+.lead { border: 1px dashed var(--warn); padding: 14px; display: grid; gap: 6px; font-size: var(--step--1); }
+
+footer { margin-top: 64px; border-top: 3px solid var(--ink); }
+footer .wrap { padding-block: 24px 40px; font-size: var(--step--1); color: var(--muted); display: grid; gap: 6px; }
+
+@media (max-width: 760px) {
+  .story, .contrib { grid-template-columns: minmax(0, 1fr); }
+  .tl-item { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .record { grid-template-columns: minmax(0, 1fr); }
+  .record .cover { width: 160px; }
+  .two { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+html { scroll-behavior: smooth; }
+</style>
+
+<header class="mast">
+  <div class="wrap">
+    <div class="label">Community archive · New Jersey · est. before 1997</div>
+    <h1>The <span>Boogler</span>izers</h1>
+    <p class="tagline">Acoustic blues, ragtime and jug-band music: fingerstyle guitar, mandolin, harmonica, washboard and a tuba at the bottom of the sound.</p>
+    <p class="disclaimer">An independent effort to preserve the band's history. This is not the band's official site. Every fact below links to its source; anything unproven is marked <span class="badge b-lead">lead</span> until someone can confirm it. If you were there, played with them, or have photos, please <a href="#contribute">add what you know</a>.</p>
+    <div class="tally" id="tally"></div>
+  </div>
+</header>
+
+<nav class="rail" aria-label="Pages and sections">
+  <div class="wrap">
+    <a href="#members" data-page="main">The Band</a><a href="#videos" data-page="main">Videos</a><a href="#records" data-page="main">Records</a><a href="#photos" data-page="main">Photos</a><a href="#sources" data-page="main">Sources</a>
+    <span class="rail-sep" aria-hidden="true"></span>
+    <a href="#history" data-page="history">Story &amp; Timeline</a><a href="#guests" data-page="guests">Guests &amp; Associates</a>
+    <a href="#contribute" class="cta" data-page="main">Contribute</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section data-view="main" id="members">
+    <div class="sec-head"><h2>The Band</h2><p>Names are paired with photos only where the band's own site labelled them. Spellings vary between sources; every variant is kept.</p></div>
+    <figure class="band-photo" id="band-photo"></figure>
+    <div class="people" id="people-members"></div>
+  </section>
+  <section data-view="main" id="videos">
+    <div class="sec-head"><h2>Videos</h2><p>Hosted on YouTube and linked, not copied. The upload date is the latest the performance could have happened, not the performance date.</p></div>
+    <div class="videos" id="vids"></div>
+  </section>
+
+
+
+  <section id="records" data-view="main">
+    <div class="sec-head"><h2>Records</h2><p>Track lists from AllMusic, CD Baby and the band's site. Partial lists come from MP3 samples the site once offered; those files were not preserved.</p></div>
+    <div class="records" id="recs"></div>
+  </section>
+
+  <section id="photos" data-view="main">
+    <div class="sec-head"><h2>Photos &amp; documents</h2><p>Recovered from the Internet Archive's copies of booglerizers.com. These are small web images; better originals probably sit in someone's shoebox.</p></div>
+    <div class="photos" id="pics"></div>
+  </section>
+
+
+  <section id="sources" data-view="main">
+    <div class="sec-head"><h2>Sources &amp; open leads</h2><p>Every claim on this page cites one of these by its ID.</p></div>
+    <div class="tbl-wrap"><table><thead><tr><th>ID</th><th>Source</th><th>Type</th><th>Date</th></tr></thead><tbody id="src-body"></tbody></table></div>
+    <div class="label group-label">Help wanted: unverified leads</div>
+    <div class="leads" id="leads"></div>
+  </section>
+
+  <section id="contribute" data-view="main">
+    <div class="sec-head"><h2>Contribute</h2><p>Memories, corrections, gig dates, photos, recordings, flyers. Everything is reviewed before it goes into the archive.</p></div>
+    <div class="contrib">
+      <form class="give" id="give" novalidate>
+        <div class="notice" id="give-notice" hidden></div>
+        <div class="field">
+          <label for="c-kind">What are you adding?</label>
+          <select id="c-kind">
+            <option value="memory">A memory or story</option>
+            <option value="correction">A correction</option>
+            <option value="gig">A gig or event</option>
+            <option value="photo">Photos, flyers or clippings</option>
+            <option value="recording">A recording or video</option>
+            <option value="lead">A lead to follow up</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="c-text">Details</label>
+          <textarea id="c-text" maxlength="4000" placeholder="Who, what, when, where. Say how you know (you were there, you took the photo, you read it in the paper)."></textarea>
+        </div>
+        <div class="two">
+          <div class="field"><label for="c-when">When (approximate is fine)</label><input type="text" id="c-when" maxlength="80" placeholder="e.g. summer 2004"></div>
+          <div class="field"><label for="c-where">Where</label><input type="text" id="c-where" maxlength="120" placeholder="e.g. McLynn's, Springfield"></div>
+        </div>
+        <div class="field"><label for="c-link">Link (optional)</label><input type="url" id="c-link" maxlength="500" placeholder="https://"></div>
+        <div class="field" id="c-files-field" hidden>
+          <label for="c-files">Images or PDFs (optional, up to 6)</label>
+          <input type="file" id="c-files" accept="image/*,application/pdf" multiple>
+          <span class="muted" style="font-size:0.8rem">Only upload material you made or have permission to share.</span>
+        </div>
+        <button class="btn" type="submit" id="c-send">Send for review</button>
+        <p class="status-line" id="c-status" role="status"></p>
+      </form>
+      <div>
+        <div class="label" style="margin-bottom:10px">Submitted so far</div>
+        <div class="subs" id="subs"><p class="muted" style="font-size:var(--step--1)">Loading contributions…</p></div>
+      </div>
+    </div>
+  </section>
+  <section data-view="history" id="story">
+    <div class="sec-head"><h2>Story</h2><p>Drawn from the band's own website (2003–2011) and reviews of their records.</p></div>
+    <div class="story">
+      <div class="prose">
+        <p>The Booglerizers were built around three founding members: songwriter, singer and slide guitarist <strong>Richard "Richie" DiPaolo</strong>, mandolinist and guitarist <strong>Brian Maloy</strong>, and harmonica player <strong>Jay Nolan</strong>. By the early 2000s the lineup included <strong>Gerry Yoselevich</strong> on tuba, <strong>Bob Gainey</strong> on brushed snare, washboard and spoons, and for a time <strong>Franco Price</strong> on clarinet and saxophones.</p>
+        <blockquote>Richard is one of the three founding members of the Booglerizers along with Brian Maloy and Jay Nolan.<br><span class="cite">— band website bio, c. 2003 · S-WB-GRAPHICS</span></blockquote>
+        <p>They released <em>At Home</em> (1997), <em>Extra Crispy</em> (2000) and <em>Ironbound Blues</em> (2007), plus a live record, <em>Live at the Waterwheel</em>. Through the late 2000s they held weekly residencies at The Ragin' Cajun in Belmar and 16 Prospect in Westfield, and played bars, libraries, festivals and coffeehouses across North and Central Jersey. The latest documented show is at the Salem Roadhouse Café in Union on August 12, 2017.</p>
+        <blockquote>Whether they play rural blues, ballads, ragtime, jug-band, New Orleans style or R&amp;B, it all has a funky, barrel-house feel.<br><span class="cite">— band website, 2008 · S-WB-2008-08</span></blockquote>
+        <p class="muted" style="font-size:var(--step--1)">Still unknown: when the band formed, its full early lineup, and whether it is still playing. A 2005 Knitting Factory show is rumored but unconfirmed.</p>
+      </div>
+      <figure id="story-fig"></figure>
+    </div>
+  </section>
+  <section data-view="history" id="timeline">
+    <div class="sec-head"><h2>Timeline</h2><p>Dates are only as precise as the sources. Residencies show the span of evidence, not the real start and end.</p></div>
+    <div class="timeline" id="tl"></div>
+  </section>
+  <section id="guests" data-view="guests">
+    <div class="sec-head"><h2>Guests &amp; Associates</h2><p>Musicians who recorded or played with the band, and people who helped behind the scenes. Membership is not implied.</p></div>
+    <div class="people" id="people-others"></div>
+  </section>
+</main>
+
+<dialog class="viewer" id="viewer">
+  <div class="vi">
+    <button class="cbtn x" type="button" id="viewer-close">Close</button>
+    <img id="viewer-img" alt="">
+    <div id="viewer-cap"></div>
+  </div>
+</dialog>
+
+<footer>
+  <div class="wrap">
+    <p>The Booglerizers Archive · compiled <span id="built"></span> from the Internet Archive, AllMusic, CD Baby, The Folk Project, RootsTime, Township of Union and YouTube.</p>
+    <p>Photos and recordings remain the property of the band and their creators. To have something corrected or removed, send it through the Contribute form.</p>
+  </div>
+</footer>
+
+<script>
+const ARCHIVE = {"built": "2026-12-16", "people": [{"id": 1, "full_name": "Richard DiPaolo", "name_variants": ["Richie", "Richard Di Paolo", "Richard Dipaolo"], "instruments": ["vocals", "guitar", "harmonica", "kazoo", "jug"], "role": "member (founding)", "years_active": "c. 1997–2017+", "other_projects": null, "bio": null, "status": "confirmed", "notes": "Songwriter of the originals; handles bookings; art direction on Extra Crispy", "citations": [{"source_id": "S-WB-2003-REV", "quote": null, "claim_status": "confirmed"}, {"source_id": "S-ALLMUSIC-EC", "quote": null, "claim_status": "confirmed"}, {"source_id": "S-WB-2008-08", "quote": null, "claim_status": "confirmed"}, {"source_id": "S-WB-GRAPHICS", "quote": "Richard is one of the three founding members of the Booglerizers along with Brian Maloy and Jay Nolan.", "claim_status": "confirmed"}], "photo": "img/c2008-website-member-portrait-richard-dipaolo-unframed-enlarged-4x.jpg", "photo_id": "M-000002", "photo_note": null}, {"id": 2, "full_name": "Brian Maloy", "name_variants": ["Brian Malloy"], "instruments": ["mandolin", "acoustic guitar (flatpick/fingerpick)", "banjolin", "electric guitar", "vocals"], "role": "member (founding)", "years_active": "c. 2000–2011", "other_projects": null, "bio": null, "status": "confirmed", "notes": "Spelled 'Malloy' in Green Man Review; 'Maloy' on band site", "citations": [{"source_id": "S-WB-2003-REV", "quote": null, "claim_status": "confirmed"}, {"source_id": "S-WB-2007-02", "quote": null, "claim_status": "confirmed"}, {"source_id": "S-WB-2008-08", "quote": null, "claim_status": "confirmed"}, {"source_id": "S-WB-GRAPHICS", "quote": "Richard is one of the three founding members of the Booglerizers along with Brian Maloy and Jay Nolan.", "claim_status": "confirmed"}], "photo": "img/c2008-website-member-portrait-brian-maloy-unframed-enlarged-4x.jpg", "photo_id": "M-000003", "photo_note": null}, {"id": 3, "full_name": "Jay Nolan", "name_variants": [], "instruments": ["harmonica"], "role": "member (founding)", "years_active": "c. 2000–2011", "other_projects": null, "bio": null, "status": "confirmed", "notes": null, "citations": [{"source_id": "S-WB-2003-REV", "quote": null, "claim_status": "confirmed"}, {"source_id": "S-WB-2008-08", "quote": null, "claim_status": "confirmed"}, {"source_id": "S-WB-GRAPHICS", "quote": "Richard is one of the three founding members of the Booglerizers along with Brian Maloy and Jay Nolan.", "claim_status": "confirmed"}], "photo": "img/c2008-website-member-portrait-jay-nolan-unframed-enlarged-4x.jpg", "photo_id": "M-000004", "photo_note": "This photo from the band site shows two people; which one is Jay isn't known."}, {"id": 4, "full_name": "Bob Gainey", "name_variants": ["Bob Gainer"], "instruments": ["drums", "snare", "washboard", "spoons", "thimbles", "vocals"], "role": "member", "years_active": "c. 2000–2011", "other_projects": null, "bio": null, "status": "confirmed", "notes": "Spelled 'Gainer' in Green Man Review; 'Gainey' on band site", "citations": [{"source_id": "S-WB-2003-REV", "quote": null, "claim_status": "confirmed"}, {"source_id": "S-WB-2008-08", "quote": null, "claim_status": "confirmed"}], "photo": "img/c2008-website-member-portrait-bob-gainey-unframed-enlarged-4x.jpg", "photo_id": "M-000005", "photo_note": null}, {"id": 5, "full_name": "Gerry Yoselevich", "name_variants": ["Gerry Yoselivich", "Gerry YOSELEVICH"], "instruments": ["tuba", "trombone (T-bone)", "bass trumpet"], "role": "member", "years_active": "c. 2000–2011", "other_projects": null, "bio": null, "status": "confirmed", "notes": "Site uses both 'Yoselevich' and 'Yoselivich'", "citations": [{"source_id": "S-WB-2003-REV", "quote": null, "claim_status": "confirmed"}, {"source_id": "S-WB-2008-08", "quote": null, "claim_status": "confirmed"}], "photo": "img/c2008-website-member-portrait-gerry-yoselevich-unframed-enlarged-4x.jpg", "photo_id": "M-000006", "photo_note": null}, {"id": 10, "full_name": "Franco Price", "name_variants": [], "instruments": ["clarinet", "alto sax", "soprano sax", "tenor sax", "electric guitar", "flute"], "role": "member", "years_active": "c. 2003-2005", "other_projects": null, "bio": null, "status": "confirmed", "notes": "Described as multi-instrumentalist in early bio", "citations": [{"source_id": "S-WB-GRAPHICS", "quote": null, "claim_status": "confirmed"}], "photo": null, "photo_id": null, "photo_note": null}, {"id": 6, "full_name": "Ron Bauman", "name_variants": ["Ron Baumann"], "instruments": ["harmonica"], "role": "guest", "years_active": "c. 2000", "other_projects": null, "bio": null, "status": "confirmed", "notes": "Harmonica on Extra Crispy; band membership not established", "citations": [{"source_id": "S-WB-2003-REV", "quote": null, "claim_status": "confirmed"}, {"source_id": "S-ALLMUSIC-EC", "quote": null, "claim_status": "confirmed"}], "photo": null, "photo_id": null, "photo_note": null}, {"id": 7, "full_name": "Edy Tousaint", "name_variants": ["Edy Toussaint"], "instruments": ["vocals"], "role": "guest", "years_active": "c. 2000", "other_projects": null, "bio": null, "status": "confirmed", "notes": "Harmony vocal on 'Fool to Love You'", "citations": [{"source_id": "S-WB-2003-REV", "quote": null, "claim_status": "confirmed"}], "photo": null, "photo_id": null, "photo_note": null}, {"id": 8, "full_name": "Frank Christian", "name_variants": [], "instruments": ["electric guitar"], "role": "guest", "years_active": "c. 2000", "other_projects": null, "bio": null, "status": "confirmed", "notes": "Credited on Extra Crispy (AllMusic)", "citations": [{"source_id": "S-ALLMUSIC-EC", "quote": null, "claim_status": "confirmed"}], "photo": null, "photo_id": null, "photo_note": null}, {"id": 11, "full_name": "Barry Mitterhoff", "name_variants": [], "instruments": ["mandolin"], "role": "guest", "years_active": "c. 2000", "other_projects": null, "bio": null, "status": "confirmed", "notes": "Guest mandolinist on Extra Crispy (early bio)", "citations": [{"source_id": "S-WB-GRAPHICS", "quote": null, "claim_status": "confirmed"}], "photo": null, "photo_id": null, "photo_note": null}, {"id": 9, "full_name": "Daniel C. DiPaolo", "name_variants": [], "instruments": [], "role": "associate", "years_active": "c. 2008", "other_projects": null, "bio": null, "status": "confirmed", "notes": "Website designer ('Site by'); not a band member", "citations": [{"source_id": "S-WB-2008-08", "quote": null, "claim_status": "confirmed"}], "photo": null, "photo_id": null, "photo_note": null}], "releases": [{"id": 1, "title": "At Home", "release_date": "1997", "date_precision": "year", "format": "CD", "label": "Independent", "recording_location": null, "duration": null, "identifiers": {}, "listening_links": [], "notes": "Release date conflict: MP3 page graphic (c. 2004) says 'Indep. Release: March 24, 1997'; 2008 site says '03.12.1997'. Year 1997 is consistent.", "tracks": [{"position": null, "title": "Rode Some", "duration": null, "writers": null, "notes": "Partial list: offered as MP3 sample on c. 2004 site; track position unknown; MP3 not archived"}, {"position": null, "title": "Rascal You", "duration": null, "writers": null, "notes": "Partial list: offered as MP3 sample on c. 2004 site; track position unknown; MP3 not archived"}, {"position": null, "title": "Wobulation Blues", "duration": null, "writers": null, "notes": "Partial list: offered as MP3 sample on c. 2004 site; track position unknown; MP3 not archived"}], "citations": [{"source_id": "S-WB-2008-08", "quote": null, "claim_status": "confirmed"}, {"source_id": "S-WB-GRAPHICS", "quote": null, "claim_status": "confirmed"}], "cover": "img/1997-at-home-cover-website-thumbnail-enlarged-4x.jpg", "cover_enlarged": true, "cover_note": null}, {"id": 2, "title": "Extra Crispy", "release_date": "2000-09-12", "date_precision": "day", "format": "CD", "label": null, "recording_location": "Retromedia Sound Studio, Red Bank, NJ", "duration": "42:06", "identifiers": {"amazon_asin": "B00004ZDUG"}, "listening_links": ["https://www.youtube.com/channel/UCrs8DejxQW22X_l-vuGsF4Q"], "notes": "13 originals by Richard DiPaolo", "tracks": [{"position": 1, "title": "Lumpy Man Blues", "duration": "3:21", "writers": "Richard DiPaolo", "notes": null}, {"position": 2, "title": "Fool to Love You", "duration": "3:22", "writers": "Richard DiPaolo", "notes": null}, {"position": 3, "title": "March for Blanche", "duration": "2:16", "writers": "Richard DiPaolo", "notes": null}, {"position": 4, "title": "Tender Brown", "duration": "4:26", "writers": "Richard DiPaolo", "notes": null}, {"position": 5, "title": "Womanizer Blues", "duration": "3:15", "writers": "Richard DiPaolo", "notes": null}, {"position": 6, "title": "I Want to Make You", "duration": "3:17", "writers": "Richard DiPaolo", "notes": null}, {"position": 7, "title": "Die That Way", "duration": "2:52", "writers": "Richard DiPaolo", "notes": null}, {"position": 8, "title": "Something's Wrong", "duration": "2:33", "writers": "Richard DiPaolo", "notes": null}, {"position": 9, "title": "Pork Store", "duration": "3:57", "writers": "Richard DiPaolo", "notes": null}, {"position": 10, "title": "Your Tears", "duration": "3:41", "writers": "Richard DiPaolo", "notes": null}, {"position": 11, "title": "Swellicious", "duration": "3:42", "writers": "Richard DiPaolo", "notes": null}, {"position": 12, "title": "The Funkymojerkulation", "duration": "3:49", "writers": "Richard DiPaolo", "notes": null}, {"position": 13, "title": "Your Sauce", "duration": "1:35", "writers": "Richard DiPaolo", "notes": null}], "citations": [{"source_id": "S-ALLMUSIC-EC", "quote": null, "claim_status": "confirmed"}, {"source_id": "S-WB-2005-02", "quote": null, "claim_status": "confirmed"}], "cover": "img/extra-crispy-cover-720.jpg", "cover_enlarged": false, "cover_note": "Cover checked against the band's own website: same artwork."}, {"id": 3, "title": "Ironbound Blues", "release_date": "2007", "date_precision": "year", "format": "CD", "label": "Snackman Records", "recording_location": null, "duration": null, "identifiers": {"amazon_asin": "B000PTJ6DI", "upc": "700261212753"}, "listening_links": ["https://www.youtube.com/channel/UCrs8DejxQW22X_l-vuGsF4Q"], "notes": "© 2007 Richard Dipaolo. 9 originals + 6 covers (15 tracks). Distributed by CD Baby (also iTunes, Tradebit, MusicIsHere, PayPlay). Site gives '01.07.2007' (ambiguous). RootsTime: originals written by Richard Dipaolo; covers include Skip James, Bob Dylan and Lowell George songs.", "tracks": [{"position": 1, "title": "Ironbound Blues", "duration": "2:29", "writers": "Richard DiPaolo", "notes": "Per RootsTime; slide on National steel"}, {"position": 2, "title": "She Can't Stop Dreaming of Elvis", "duration": "3:22", "writers": null, "notes": "RootsTime: refers to Elvis Costello"}, {"position": 3, "title": "Devil Got My Woman", "duration": "2:46", "writers": null, "notes": "Cover; RootsTime: 'well known from Skip James'"}, {"position": 4, "title": "Jamais Suzanne", "duration": "1:51", "writers": null, "notes": "Ragtime instrumental (RootsTime)"}, {"position": 5, "title": "Buckets of Rain", "duration": "2:23", "writers": null, "notes": "Cover of Bob Dylan (RootsTime); slide by Brian Maloy"}, {"position": 6, "title": "Spider Hat Pin", "duration": "2:28", "writers": null, "notes": null}, {"position": 7, "title": "Sweet Sue", "duration": "2:52", "writers": null, "notes": null}, {"position": 8, "title": "Malted Johnson", "duration": "2:22", "writers": null, "notes": null}, {"position": 9, "title": "Gee Baby Ain't I Good to You", "duration": "2:55", "writers": null, "notes": "Cover; RootsTime calls it a traditional"}, {"position": 10, "title": "Unbrella Funeral", "duration": "2:52", "writers": null, "notes": "Spelled 'Unbrella' on CD Baby, 'Umbrella' in RootsTime"}, {"position": 11, "title": "Down and Blue", "duration": "2:09", "writers": null, "notes": null}, {"position": 12, "title": "20 Million Things", "duration": "1:48", "writers": null, "notes": "Cover of Lowell George; solo by Brian Maloy (RootsTime)"}, {"position": 13, "title": "Baby for You", "duration": "2:41", "writers": null, "notes": null}, {"position": 14, "title": "Viola Lee Blues", "duration": "3:16", "writers": null, "notes": null}, {"position": 15, "title": "Peanut Box", "duration": "0:53", "writers": null, "notes": null}], "citations": [{"source_id": "S-WB-2008-08", "quote": null, "claim_status": "confirmed"}, {"source_id": "S-WB-2007-06", "quote": null, "claim_status": "confirmed"}, {"source_id": "S-CDBABY-IB", "quote": null, "claim_status": "confirmed"}, {"source_id": "S-ROOTSTIME", "quote": null, "claim_status": "confirmed"}], "cover": "img/ironbound-blues-cover-720.jpg", "cover_enlarged": false, "cover_note": "Cover checked against the band's own website and the Amazon listing: same artwork."}, {"id": 4, "title": "Waterwheel", "release_date": null, "date_precision": "unknown", "format": "live", "label": "Independent", "recording_location": null, "duration": null, "identifiers": {}, "listening_links": [], "notes": "Full title on c. 2004 MP3 page: 'Live at the Waterwheel' (listed as 'Coming Soon'). Likely recorded at The Water Wheel Cafe, Milford PA [inferred]. 2008 site: 'Independent Release 00.00.00'.", "tracks": [{"position": null, "title": "Dinah", "duration": null, "writers": null, "notes": "Partial list: offered as MP3 sample on c. 2004 site; track position unknown; MP3 not archived"}, {"position": null, "title": "Burden Down", "duration": null, "writers": null, "notes": "Partial list: offered as MP3 sample on c. 2004 site; track position unknown; MP3 not archived"}, {"position": null, "title": "Empty Pocket Blues", "duration": null, "writers": null, "notes": "Partial list: offered as MP3 sample on c. 2004 site; track position unknown; MP3 not archived"}], "citations": [{"source_id": "S-WB-2008-08", "quote": null, "claim_status": "confirmed"}, {"source_id": "S-WB-GRAPHICS", "quote": null, "claim_status": "confirmed"}], "cover": "img/undated-waterwheel-live-cover-website-thumbnail-enlarged-4x.jpg", "cover_enlarged": true, "cover_note": null}], "events": [{"id": 1, "title": "At Home released", "event_type": "release", "date_start": "1997-03-24", "date_end": null, "date_precision": "day", "venue_id": null, "description": "Debut album, independent release (date per c. 2004 MP3 page; conflicts with 2008 site)", "status": "confirmed", "notes": null, "venue": null, "city": null, "state": null, "citations": [{"source_id": "S-WB-2008-08", "quote": null, "claim_status": "confirmed"}]}, {"id": 2, "title": "The Folk Project HSNOI show #246", "event_type": "performance", "date_start": "2000-08-22", "date_end": null, "date_precision": "day", "venue_id": 1, "description": "\"friendly trio playing very sly originals in a traditional jugband-blues kinda groove\"", "status": "confirmed", "notes": "Corrected from #245 (misread of list); list and HSNOI video both give 246", "venue": "The Folk Project (HSNOI series)", "city": null, "state": "NJ", "citations": [{"source_id": "S-FOLKPROJ", "quote": null, "claim_status": "confirmed"}]}, {"id": 3, "title": "Extra Crispy released", "event_type": "release", "date_start": "2000-09-12", "date_end": null, "date_precision": "day", "venue_id": null, "description": "13 original songs", "status": "confirmed", "notes": null, "venue": null, "city": null, "state": null, "citations": [{"source_id": "S-ALLMUSIC-EC", "quote": null, "claim_status": "confirmed"}]}, {"id": 12, "title": "Knitting Factory performance", "event_type": "performance", "date_start": "2005", "date_end": null, "date_precision": "approximate", "venue_id": null, "description": "Referenced in project brief; NO supporting source found yet", "status": "lead", "notes": null, "venue": null, "city": null, "state": null, "citations": []}, {"id": 5, "title": "Ironbound Blues released", "event_type": "release", "date_start": "2007", "date_end": null, "date_precision": "year", "venue_id": null, "description": "9 originals, 6 covers", "status": "confirmed", "notes": null, "venue": null, "city": null, "state": null, "citations": [{"source_id": "S-WB-2008-08", "quote": null, "claim_status": "confirmed"}]}, {"id": 6, "title": "Weekly Friday residency, The Ragin' Cajun", "event_type": "residency", "date_start": "2007-02", "date_end": "2011-08", "date_precision": "month", "venue_id": 2, "description": "Listed on gig pages from Feb 2007 through Aug 2011 (span of evidence, not exact dates)", "status": "confirmed", "notes": null, "venue": "The Ragin' Cajun", "city": "Belmar", "state": "NJ", "citations": [{"source_id": "S-WB-2007-02", "quote": null, "claim_status": "confirmed"}, {"source_id": "S-WB-2011-08", "quote": null, "claim_status": "confirmed"}]}, {"id": 4, "title": "Concert at Bayonne Library", "event_type": "performance", "date_start": "2007-02-10", "date_end": null, "date_precision": "day", "venue_id": 8, "description": "2-4pm concert", "status": "confirmed", "notes": null, "venue": "Bayonne Public Library", "city": "Bayonne", "state": "NJ", "citations": [{"source_id": "S-WB-2007-02", "quote": null, "claim_status": "confirmed"}]}, {"id": 8, "title": "Milford Music Festival — The Muir House", "event_type": "performance", "date_start": "2007-06-09", "date_end": null, "date_precision": "day", "venue_id": 9, "description": null, "status": "confirmed", "notes": null, "venue": "The Muir House", "city": "Milford", "state": "PA", "citations": [{"source_id": "S-WB-2007-06", "quote": null, "claim_status": "confirmed"}]}, {"id": 7, "title": "Weekly Wednesday residency, 16 Prospect", "event_type": "residency", "date_start": "2008-08", "date_end": "2011-08", "date_precision": "month", "venue_id": 3, "description": "Listed Aug 2008 through Aug 2011 (span of evidence)", "status": "confirmed", "notes": null, "venue": "16 Prospect Wine Bar and Bistro", "city": "Westfield", "state": "NJ", "citations": [{"source_id": "S-WB-2008-08", "quote": null, "claim_status": "confirmed"}, {"source_id": "S-WB-2011-08", "quote": null, "claim_status": "confirmed"}]}, {"id": 9, "title": "Busking — Trinity Concerts, NYC", "event_type": "performance", "date_start": "2008-08-20", "date_end": null, "date_precision": "day", "venue_id": 13, "description": "Broadway and Wall St, 1-2:30", "status": "confirmed", "notes": null, "venue": "Trinity Concerts (busking)", "city": "New York", "state": "NY", "citations": [{"source_id": "S-WB-2008-08", "quote": null, "claim_status": "confirmed"}]}, {"id": 10, "title": "The Water Wheel Cafe (3-piece)", "event_type": "performance", "date_start": "2009-05-02", "date_end": null, "date_precision": "day", "venue_id": 10, "description": null, "status": "confirmed", "notes": null, "venue": "The Water Wheel Cafe", "city": "Milford", "state": "PA", "citations": [{"source_id": "S-WB-2009-05", "quote": null, "claim_status": "confirmed"}]}, {"id": 14, "title": "Performance at 'BHT' (July 2012)", "event_type": "performance", "date_start": "2012-07", "date_end": null, "date_precision": "month", "venue_id": null, "description": "Video descriptions say 'BHT, July 4, 2012' and 'BHT, July 14, 2012'; 'BHT' not identified.", "status": "lead", "notes": null, "venue": null, "city": null, "state": null, "citations": [{"source_id": "S-YT-SEARCH", "quote": null, "claim_status": "lead"}]}, {"id": 15, "title": "Session at Ruby's (2014)", "event_type": "performance", "date_start": "2014", "date_end": null, "date_precision": "year", "venue_id": null, "description": "'BooGleRiZers at Ruby's 2014' — pre-udu-jam session connected to Frank Giorgini's udu workshop; location not identified.", "status": "confirmed", "notes": null, "venue": null, "city": null, "state": null, "citations": [{"source_id": "S-YT-SEARCH", "quote": null, "claim_status": "confirmed"}]}, {"id": 11, "title": "Salem Roadhouse Cafe", "event_type": "performance", "date_start": "2017-08-12", "date_end": null, "date_precision": "day", "venue_id": 14, "description": "Benefit for Union County YWCA Domestic Violence program; 'played the Roadhouse before, each time to a full house'", "status": "confirmed", "notes": null, "venue": "Salem Roadhouse Cafe", "city": "Union", "state": "NJ", "citations": [{"source_id": "S-UNION-2017", "quote": null, "claim_status": "confirmed"}]}, {"id": 13, "title": "McLynn's live videos (uploaded 2008-06)", "event_type": "performance", "date_start": null, "date_end": null, "date_precision": "approximate", "venue_id": 5, "description": "Live performance filmed at McLynn's, Springfield NJ; recorded on or before 2008-06-04 (upload date). Exact date unknown.", "status": "confirmed", "notes": null, "venue": "McLynn's", "city": "Springfield", "state": "NJ", "citations": [{"source_id": "S-YT-CHANNEL", "quote": null, "claim_status": "confirmed"}]}], "photos": [{"id": "M-000002", "media_type": "photo", "category": "members", "title": "Member portrait: Richard DiPaolo", "local_path": "media/photos/members/c2008-website-member-portrait-richard-dipaolo.jpg", "date_created": "c. 2008", "date_precision": "approximate", "source_id": "S-WB-BANDSITE", "original_url": "http://www.booglerizers.com/images/richie.jpg", "retrieved_from_url": "https://web.archive.org/web/20110207120534id_/http://www.booglerizers.com/images/richie.jpg", "confidence": "high", "significance": "Band-site member portrait", "notes": "Wayback capture 20110207120534. Web-resolution copy from band website; originals may exist with band members.", "is_thumbnail": 0, "original": "img/c2008-website-member-portrait-richard-dipaolo.jpg", "src": "img/c2008-website-member-portrait-richard-dipaolo-unframed-enlarged-4x.jpg", "enlarged": true, "orig_size": "139×84", "people": [{"full_name": "Richard DiPaolo", "basis": "labelled 'Richard DiPaolo' beside photo on band site 2008-2011"}]}, {"id": "M-000003", "media_type": "photo", "category": "members", "title": "Member portrait: Brian Maloy", "local_path": "media/photos/members/c2008-website-member-portrait-brian-maloy.jpg", "date_created": "c. 2008", "date_precision": "approximate", "source_id": "S-WB-BANDSITE", "original_url": "http://www.booglerizers.com/images/brian.jpg", "retrieved_from_url": "https://web.archive.org/web/20110903212843id_/http://www.booglerizers.com/images/brian.jpg", "confidence": "high", "significance": "Band-site member portrait", "notes": "Wayback capture 20110903212843. Web-resolution copy from band website; originals may exist with band members.", "is_thumbnail": 0, "original": "img/c2008-website-member-portrait-brian-maloy.jpg", "src": "img/c2008-website-member-portrait-brian-maloy-unframed-enlarged-4x.jpg", "enlarged": true, "orig_size": "139×84", "people": [{"full_name": "Brian Maloy", "basis": "labelled 'Brian Maloy' beside photo on band site 2008-2011"}]}, {"id": "M-000004", "media_type": "photo", "category": "members", "title": "Member portrait: Jay Nolan", "local_path": "media/photos/members/c2008-website-member-portrait-jay-nolan.jpg", "date_created": "c. 2008", "date_precision": "approximate", "source_id": "S-WB-BANDSITE", "original_url": "http://www.booglerizers.com/images/jay.jpg", "retrieved_from_url": "https://web.archive.org/web/20120122023731id_/http://www.booglerizers.com/images/jay.jpg", "confidence": "medium", "significance": "Band-site member portrait", "notes": "Wayback capture 20120122023731. Web-resolution copy from band website; originals may exist with band members. Enlargement shows TWO people (both seated, one at a microphone); which one is Jay Nolan is not established by the source.", "is_thumbnail": 0, "original": "img/c2008-website-member-portrait-jay-nolan.jpg", "src": "img/c2008-website-member-portrait-jay-nolan-unframed-enlarged-4x.jpg", "enlarged": true, "orig_size": "139×84", "people": [{"full_name": "Jay Nolan", "basis": "labelled 'Jay Nolan' beside photo on band site 2008-2011; photo shows two people — individual not identified"}]}, {"id": "M-000005", "media_type": "photo", "category": "members", "title": "Member portrait: Bob Gainey", "local_path": "media/photos/members/c2008-website-member-portrait-bob-gainey.jpg", "date_created": "c. 2008", "date_precision": "approximate", "source_id": "S-WB-BANDSITE", "original_url": "http://www.booglerizers.com/images/bob.jpg", "retrieved_from_url": "https://web.archive.org/web/20110207120546id_/http://www.booglerizers.com/images/bob.jpg", "confidence": "high", "significance": "Band-site member portrait", "notes": "Wayback capture 20110207120546. Web-resolution copy from band website; originals may exist with band members.", "is_thumbnail": 0, "original": "img/c2008-website-member-portrait-bob-gainey.jpg", "src": "img/c2008-website-member-portrait-bob-gainey-unframed-enlarged-4x.jpg", "enlarged": true, "orig_size": "139×84", "people": [{"full_name": "Bob Gainey", "basis": "labelled 'Bob Gainey' beside photo on band site 2008-2011"}]}, {"id": "M-000006", "media_type": "photo", "category": "members", "title": "Member portrait: Gerry Yoselevich", "local_path": "media/photos/members/c2008-website-member-portrait-gerry-yoselevich.jpg", "date_created": "c. 2008", "date_precision": "approximate", "source_id": "S-WB-BANDSITE", "original_url": "http://www.booglerizers.com/images/gerry.jpg", "retrieved_from_url": "https://web.archive.org/web/20110903044421id_/http://www.booglerizers.com/images/gerry.jpg", "confidence": "high", "significance": "Band-site member portrait", "notes": "Wayback capture 20110903044421. Web-resolution copy from band website; originals may exist with band members.", "is_thumbnail": 0, "original": "img/c2008-website-member-portrait-gerry-yoselevich.jpg", "src": "img/c2008-website-member-portrait-gerry-yoselevich-unframed-enlarged-4x.jpg", "enlarged": true, "orig_size": "139×84", "people": [{"full_name": "Gerry Yoselevich", "basis": "labelled 'Gerry Yoselevich' beside photo on band site 2008-2011"}]}, {"id": "M-000007", "media_type": "photo", "category": "band", "title": "Band photo — five members, indoors at night (2008+ site)", "local_path": "media/photos/band/c2008-website-main-band-photo.jpg", "date_created": "c. 2008", "date_precision": "approximate", "source_id": "S-WB-BANDSITE", "original_url": "http://www.booglerizers.com/images/mainPic.jpg", "retrieved_from_url": "https://web.archive.org/web/20110207120515id_/http://www.booglerizers.com/images/mainPic.jpg", "confidence": "medium", "significance": "Lead photo of the redesigned site", "notes": "Wayback capture 20110207120515. Web-resolution copy from band website; originals may exist with band members. Five people, two holding mandolin and archtop guitar. Site lists five members alongside; individual names not mapped to positions.", "is_thumbnail": 0, "original": "img/c2008-website-main-band-photo.jpg", "src": "img/c2008-website-main-band-photo-unframed-enlarged-2x.jpg", "enlarged": true, "orig_size": "517×242", "people": []}, {"id": "M-000008", "media_type": "photo", "category": "band", "title": "Band photo outdoors with washboard (2005 site)", "local_path": "media/photos/band/c2005-website-band-photo-boys.jpg", "date_created": "c. 2005", "date_precision": "approximate", "source_id": "S-WB-BANDSITE", "original_url": "http://www.booglerizers.com/images/boys.jpg", "retrieved_from_url": "https://web.archive.org/web/20050406083436id_/http://www.booglerizers.com/images/boys.jpg", "confidence": "medium", "significance": "Band photo from the 2005 home page", "notes": "Wayback capture 20050406083436. Web-resolution copy from band website; originals may exist with band members. Six people outdoors in winter; also used on home1.gif. Identities not mapped.", "is_thumbnail": 0, "original": "img/c2005-website-band-photo-boys.jpg", "src": "img/c2005-website-band-photo-boys-enlarged-3x.jpg", "enlarged": true, "orig_size": "189×158", "people": []}, {"id": "M-000009", "media_type": "photo", "category": "live", "title": "Photo collage — 'pics' page (early site)", "local_path": "media/photos/band/c2003-website-photos-page-image.jpg", "date_created": "c. 2003", "date_precision": "approximate", "source_id": "S-WB-BANDSITE", "original_url": "http://www.booglerizers.com/pictures/pics.jpg", "retrieved_from_url": "https://web.archive.org/web/20070228191730id_/http://www.booglerizers.com/pictures/pics.jpg", "confidence": "low", "significance": "Main image of the early 'pics' page", "notes": "Wayback capture 20070228191730. Web-resolution copy from band website; originals may exist with band members. Collage of ~20 small performance photos, indoor and outdoor. Contains multiple people; not identified.", "is_thumbnail": 0, "original": "img/c2003-website-photos-page-image.jpg", "src": "img/c2003-website-photos-page-image-enlarged-2x.jpg", "enlarged": true, "orig_size": "559×191", "people": []}, {"id": "M-000010", "media_type": "photo", "category": "live", "title": "Photo collage — 'part timers' (early site)", "local_path": "media/photos/band/c2003-website-part-timers-photo.jpg", "date_created": "c. 2003", "date_precision": "approximate", "source_id": "S-WB-BANDSITE", "original_url": "http://www.booglerizers.com/pictures/part%20timers/all.jpg", "retrieved_from_url": "https://web.archive.org/web/20070228051048id_/http://www.booglerizers.com/pictures/part%20timers/all.jpg", "confidence": "low", "significance": "From 'part timers' folder; may show guest/part-time players", "notes": "Wayback capture 20070228051048. Web-resolution copy from band website; originals may exist with band members. Collage of ~16 portraits, presumably guest/part-time musicians per folder name. Not identified.", "is_thumbnail": 0, "original": "img/c2003-website-part-timers-photo.jpg", "src": "img/c2003-website-part-timers-photo-enlarged-2x.jpg", "enlarged": true, "orig_size": "559×214", "people": []}, {"id": "M-000018", "media_type": "photo", "category": "live", "title": "Live collage — outdoor festival with Jersey Shore Jazz & Blues Foundation banner (jsjbf.org)", "local_path": "media/photos/live/c2003-website-live-collage-jersey-shore-jazz-blues-festival.gif", "date_created": "c. 2003-2005", "date_precision": "approximate", "source_id": "S-WB-BANDSITE", "original_url": "http://www.booglerizers.com/band.gif", "retrieved_from_url": "https://web.archive.org/web/20050207185849id_/http://www.booglerizers.com/band.gif", "confidence": "medium", "significance": "Early site graphic; may contain band text/photo", "notes": "Wayback capture 20050207185849. Web-resolution copy from band website; originals may exist with band members. Six performers on stage (guitar, banjo/guitar, harmonica, tuba, clarinet, electric guitar); identities not confirmed", "is_thumbnail": 0, "original": "img/c2003-website-live-collage-jersey-shore-jazz-blues-festival.gif", "src": "img/c2003-website-live-collage-jersey-shore-jazz-blues-festival-enlarged-2x.jpg", "enlarged": true, "orig_size": "550×150", "people": []}, {"id": "M-000021", "media_type": "photo", "category": "live", "title": "Live photo — indoor venue (possibly The Water Wheel Cafe, Milford PA)", "local_path": "media/photos/live/c2005-website-live-indoor-venue-possibly-water-wheel-cafe.gif", "date_created": "c. 2005", "date_precision": "approximate", "source_id": "S-WB-BANDSITE", "original_url": "http://www.booglerizers.com/wwheel.gif", "retrieved_from_url": "https://web.archive.org/web/20050406055024id_/http://www.booglerizers.com/wwheel.gif", "confidence": "low", "significance": "Possibly Waterwheel album/venue graphic", "notes": "Wayback capture 20050406055024. Web-resolution copy from band website; originals may exist with band members. Filename 'wwheel.gif' suggests Water Wheel Cafe; venue NOT confirmed", "is_thumbnail": 0, "original": "img/c2005-website-live-indoor-venue-possibly-water-wheel-cafe.gif", "src": "img/c2005-website-live-indoor-venue-possibly-water-wheel-cafe-enlarged-3x.jpg", "enlarged": true, "orig_size": "240×180", "people": []}, {"id": "M-000016", "media_type": "clipping", "category": "review", "title": "Green Man Review of Extra Crispy (David Kidney) — image", "local_path": "media/newspaper-clippings/c2000-green-man-review-extra-crispy-scan.jpg", "date_created": "c. 2000-2003", "date_precision": "approximate", "source_id": "S-WB-BANDSITE", "original_url": "http://www.booglerizers.com/reviews/green-man.jpg", "retrieved_from_url": "https://web.archive.org/web/20040410194715id_/http://www.booglerizers.com/reviews/green-man.jpg", "confidence": "high", "significance": "Review image as posted on the band's reviews page", "notes": "Wayback capture 20040410194715. Web-resolution copy from band website; originals may exist with band members.", "is_thumbnail": 0, "original": "img/c2000-green-man-review-extra-crispy-scan.jpg", "src": "img/c2000-green-man-review-extra-crispy-scan-enlarged-2x.jpg", "enlarged": true, "orig_size": "417×436", "people": []}, {"id": "M-000017", "media_type": "document", "category": "website-graphic", "title": "Band biography (early site, rendered as image)", "local_path": "media/documents/c2003-website-bio-graphic.gif", "date_created": "c. 2003-2005", "date_precision": "approximate", "source_id": "S-WB-BANDSITE", "original_url": "http://www.booglerizers.com/bio.gif", "retrieved_from_url": "https://web.archive.org/web/20050207191929id_/http://www.booglerizers.com/bio.gif", "confidence": "medium", "significance": "Early site rendered the band bio as an image", "notes": "Wayback capture 20050207191929. Web-resolution copy from band website; originals may exist with band members. Full early bio. Names founding members, Franco Price, guests Barry Mitterhoff, Frank Christian, Edy Toussaint, Ron Baumann.", "is_thumbnail": 0, "original": "img/c2003-website-bio-graphic.gif", "src": "img/c2003-website-bio-graphic-enlarged-2x.jpg", "enlarged": true, "orig_size": "550×542", "people": []}, {"id": "M-000019", "media_type": "document", "category": "website-graphic", "title": "Home page graphic with logo, band photo and bio (early site)", "local_path": "media/documents/c2003-website-home-graphic.gif", "date_created": "c. 2003", "date_precision": "approximate", "source_id": "S-WB-BANDSITE", "original_url": "http://www.booglerizers.com/home1.gif", "retrieved_from_url": "https://web.archive.org/web/20031225142936id_/http://www.booglerizers.com/home1.gif", "confidence": "medium", "significance": "Early home-page graphic", "notes": "Wayback capture 20031225142936. Web-resolution copy from band website; originals may exist with band members.", "is_thumbnail": 0, "original": "img/c2003-website-home-graphic.gif", "src": "img/c2003-website-home-graphic-enlarged-2x.jpg", "enlarged": true, "orig_size": "549×320", "people": []}, {"id": "M-000020", "media_type": "document", "category": "website-graphic", "title": "MP3 page with three album covers and track list (early site)", "local_path": "media/documents/c2004-website-mp3s-graphic.gif", "date_created": "c. 2004-2005", "date_precision": "approximate", "source_id": "S-WB-BANDSITE", "original_url": "http://www.booglerizers.com/mp3s.gif", "retrieved_from_url": "https://web.archive.org/web/20050901060041id_/http://www.booglerizers.com/mp3s.gif", "confidence": "medium", "significance": "Graphic from the (lost) MP3 download page", "notes": "Wayback capture 20050901060041. Web-resolution copy from band website; originals may exist with band members. Shows At Home (indep., March 24, 1997), Extra Crispy (Sept. 12, 2000), 'Live at the Waterwheel' (Coming Soon).", "is_thumbnail": 0, "original": "img/c2004-website-mp3s-graphic.gif", "src": "img/c2004-website-mp3s-graphic-enlarged-2x.jpg", "enlarged": true, "orig_size": "549×200", "people": []}], "videos": [{"id": "M-000035", "media_type": "audio", "title": "Fool to Love You", "original_url": "https://www.youtube.com/watch?v=S8QBNlAJhVU", "date_created": null, "creator": "YouTube: The Booglerizers - Topic", "confidence": "high", "significance": "Official streaming upload via CD Baby distribution", "notes": "Channel: The Booglerizers - Topic (http://www.youtube.com/channel/UCrs8DejxQW22X_l-vuGsF4Q). Uploaded 2015-09-01T10:00:46-07:00. Length 203s. Description: 'Provided to YouTube by CDBaby\\n\\nFool to Love You · The Booglerizers\\n\\nExtra Crispy\\n\\n℗ 2000 Richard Dipaolo\\n\\nReleased on: 2000-01-01\\n\\nAuto-generated by YouTube.'. Link only — not downloaded (platform terms).", "event_id": null, "thumb": "img/youtube-S8QBNlAJhVU-thumbnail.jpg", "description": "Provided to YouTube by CDBaby  Fool to Love You · The Booglerizers  Extra Crispy  ℗ 2000 Richard Dipaolo  Released on: 2000-01-01  Auto-generated by YouTube.", "channel": "The Booglerizers - Topic"}, {"id": "M-000050", "media_type": "audio", "title": "Peanut Box", "original_url": "https://www.youtube.com/watch?v=wAL_vz16rPg", "date_created": null, "creator": "YouTube: The Booglerizers - Topic", "confidence": "high", "significance": "Official streaming upload via CD Baby distribution", "notes": "Channel: The Booglerizers - Topic (http://www.youtube.com/channel/UCrs8DejxQW22X_l-vuGsF4Q). Uploaded 2015-09-01T10:21:32-07:00. Length 54s. Description: 'Provided to YouTube by CDBaby\\n\\nPeanut Box · The Booglerizers\\n\\nIronbound Blues\\n\\n℗ 2007 Richard Dipaolo\\n\\nReleased on: 2007-01-01\\n\\nAuto-generated by YouTube.'. Link only — not downloaded (platform terms).", "event_id": null, "thumb": "img/youtube-wAL_vz16rPg-thumbnail.jpg", "description": "Provided to YouTube by CDBaby  Peanut Box · The Booglerizers  Ironbound Blues  ℗ 2007 Richard Dipaolo  Released on: 2007-01-01  Auto-generated by YouTube.", "channel": "The Booglerizers - Topic"}, {"id": "M-000037", "media_type": "video", "title": "The Booglerizers - She Can't Stop Dreaming of Elvis", "original_url": "https://www.youtube.com/watch?v=XE9dFinK_LI", "date_created": "2007-11-28", "creator": "YouTube: booglerizers", "confidence": "high", "significance": "Recorded on or before upload date; upload date is NOT the performance date", "notes": "Channel: booglerizers (http://www.youtube.com/@booglerizers). Uploaded 2007-11-28T09:29:40-08:00. Length 208s. Description: 'booglerizers.com'. Link only — not downloaded (platform terms).", "event_id": null, "thumb": "img/youtube-XE9dFinK_LI-thumbnail.jpg", "description": "booglerizers.com", "channel": "booglerizers"}, {"id": "M-000048", "media_type": "video", "title": "The Booglerizers - Poor Boy/Nearer my God to Thee", "original_url": "https://www.youtube.com/watch?v=uCOAVIm5UZs", "date_created": "2008-06-03", "creator": "YouTube: booglerizers", "confidence": "high", "significance": "Recorded on or before upload date; upload date is NOT the performance date", "notes": "Channel: booglerizers (http://www.youtube.com/@booglerizers). Uploaded 2008-06-03T22:09:20-07:00. Length 191s. Description: \"The Booglerizers, Live! at McLynn's in Springfield, NJ.\\r\\n\\r\\nwww.booglerizers.com\". Link only — not downloaded (platform terms).", "event_id": 13, "thumb": "img/youtube-uCOAVIm5UZs-thumbnail.jpg", "description": "", "channel": "booglerizers"}, {"id": "M-000001", "media_type": "video", "title": "The Booglerizers - Down and Blue", "original_url": "https://www.youtube.com/watch?v=c8xJR9vr2Kg", "date_created": "2008-06-04", "creator": "YouTube: booglerizers", "confidence": "high", "significance": "Recorded on or before upload date; upload date is NOT the performance date", "notes": "Channel: booglerizers (http://www.youtube.com/@booglerizers). Uploaded 2008-06-04T00:02:16-07:00. Length 137s. Description: \"The Booglerizers, Live! at McLynn's in Springfield, NJ.\\r\\n\\r\\nwww.booglerizers.com\". Link only — not downloaded (platform terms).", "event_id": 13, "thumb": "img/youtube-c8xJR9vr2Kg-thumbnail.jpg", "description": "", "channel": "booglerizers"}, {"id": "M-000033", "media_type": "video", "title": "The Booglerizers - \"beedle-um-bum\"", "original_url": "https://www.youtube.com/watch?v=HQtHBRyA0ds", "date_created": "2008-06-04", "creator": "YouTube: booglerizers", "confidence": "high", "significance": "Recorded on or before upload date; upload date is NOT the performance date", "notes": "Channel: booglerizers (http://www.youtube.com/@booglerizers). Uploaded 2008-06-04T01:15:13-07:00. Length 138s. Description: \"The Booglerizers, Live! at McLynn's in Springfield, NJ.\\r\\n\\r\\nwww.booglerizers.com\". Link only — not downloaded (platform terms).", "event_id": 13, "thumb": "img/youtube-HQtHBRyA0ds-thumbnail.jpg", "description": "", "channel": "booglerizers"}, {"id": "M-000052", "media_type": "video", "title": "Booglerizers - \"In The Night\"", "original_url": "https://www.youtube.com/watch?v=wIe4tHbzAnI", "date_created": "2009-02-22", "creator": "YouTube: booglerizers", "confidence": "high", "significance": "Recorded on or before upload date; upload date is NOT the performance date", "notes": "Channel: booglerizers (http://www.youtube.com/@booglerizers). Uploaded 2009-02-22T19:05:21-08:00. Length 252s. Description: \"Check us out on iTunes!\\r\\n\\r\\nThe Booglerizers, Live! at McLynn's in Springfield, NJ.\". Link only — not downloaded (platform terms).", "event_id": 13, "thumb": "img/youtube-wIe4tHbzAnI-thumbnail.jpg", "description": "", "channel": "booglerizers"}, {"id": "M-000023", "media_type": "video", "title": "The Booglerizers, \"Just Because\"", "original_url": "https://www.youtube.com/watch?v=1kVdYfkHGKU", "date_created": "2012-07-25", "creator": "YouTube: Robert Gainey", "confidence": "high", "significance": "Recorded on or before upload date; upload date is NOT the performance date", "notes": "Channel: Robert Gainey (http://www.youtube.com/@booglerbob). Uploaded 2012-07-25T13:05:26-07:00. Length 210s. Description: 'BHT, July,`4,2012'. Link only — not downloaded (platform terms).", "event_id": 14, "thumb": "img/youtube-1kVdYfkHGKU-thumbnail.jpg", "description": "BHT, July,`4,2012", "channel": "Robert Gainey"}, {"id": "M-000044", "media_type": "video", "title": "The Booglerizers, \"Taxidermy\"", "original_url": "https://www.youtube.com/watch?v=iOJv7fIKxN0", "date_created": "2012-07-25", "creator": "YouTube: Robert Gainey", "confidence": "high", "significance": "Recorded on or before upload date; upload date is NOT the performance date", "notes": "Channel: Robert Gainey (http://www.youtube.com/@booglerbob). Uploaded 2012-07-25T13:31:02-07:00. Length 254s. Description: 'BHT, July 14,2012'. Link only — not downloaded (platform terms).", "event_id": 14, "thumb": "img/youtube-iOJv7fIKxN0-thumbnail.jpg", "description": "BHT, July 14,2012", "channel": "Robert Gainey"}, {"id": "M-000046", "media_type": "video", "title": "The Booglerizers", "original_url": "https://www.youtube.com/watch?v=mS2HGOAHyQg", "date_created": "2013-01-12", "creator": "YouTube: Gerry Yoselevich", "confidence": "high", "significance": "Recorded on or before upload date; upload date is NOT the performance date", "notes": "Channel: Gerry Yoselevich (http://www.youtube.com/@gerryyoselevich8046). Uploaded 2013-01-12T22:31:42-08:00. Length 192s. Description: 'Etta James\\nLayin Beside You \\n1/12/13.'. Link only — not downloaded (platform terms).", "event_id": null, "thumb": "img/youtube-mS2HGOAHyQg-thumbnail.jpg", "description": "Etta James Layin Beside You  1/12/13.", "channel": "Gerry Yoselevich"}, {"id": "M-000027", "media_type": "video", "title": "Booglerizers", "original_url": "https://www.youtube.com/watch?v=D4FqgSSj9Qc", "date_created": "2013-02-11", "creator": "YouTube: B G", "confidence": "medium", "significance": "Recorded on or before upload date; upload date is NOT the performance date", "notes": "Channel: B G (http://www.youtube.com/@lickysixx). Uploaded 2013-02-11T04:56:07-08:00. Length 169s. Description: 'Brad and Richie of the BOOGLERIZERS doing a live acoustic BLIND FAITH cover'. Link only — not downloaded (platform terms). Channel 'B G' (@lickysixx) owner not identified; mentions 'Brad and Richie'/'Rich and Brad'.", "event_id": null, "thumb": "img/youtube-D4FqgSSj9Qc-thumbnail.jpg", "description": "Brad and Richie of the BOOGLERIZERS doing a live acoustic BLIND FAITH cover", "channel": "B G"}, {"id": "M-000029", "media_type": "video", "title": "Booglerizers Live", "original_url": "https://www.youtube.com/watch?v=E3dnsU1Ss5k", "date_created": "2013-04-01", "creator": "YouTube: B G", "confidence": "medium", "significance": "Recorded on or before upload date; upload date is NOT the performance date", "notes": "Channel: B G (http://www.youtube.com/@lickysixx). Uploaded 2013-04-01T19:21:20-07:00. Length 230s. Description: 'Booglerizer Rich and Brad live at the Ragin Cajun Belmar NJ'. Link only — not downloaded (platform terms). Channel 'B G' (@lickysixx) owner not identified; mentions 'Brad and Richie'/'Rich and Brad'.", "event_id": 6, "thumb": "img/youtube-E3dnsU1Ss5k-thumbnail.jpg", "description": "Booglerizer Rich and Brad live at the Ragin Cajun Belmar NJ", "channel": "B G"}, {"id": "M-000041", "media_type": "video", "title": "Booglerizers LIVE at the Ragin Cajun", "original_url": "https://www.youtube.com/watch?v=ab6Z6RUxLVE", "date_created": "2013-04-25", "creator": "YouTube: B G", "confidence": "medium", "significance": "Recorded on or before upload date; upload date is NOT the performance date", "notes": "Channel: B G (http://www.youtube.com/@lickysixx). Uploaded 2013-04-25T21:14:32-07:00. Length 203s. Description: 'Booglerizers LIVE at the Ragin Cajun\\n\\nBELMAR NJ'. Link only — not downloaded (platform terms). Channel 'B G' (@lickysixx) owner not identified; mentions 'Brad and Richie'/'Rich and Brad'.", "event_id": 6, "thumb": "img/youtube-ab6Z6RUxLVE-thumbnail.jpg", "description": "Booglerizers LIVE at the Ragin Cajun  BELMAR NJ", "channel": "B G"}, {"id": "M-000025", "media_type": "video", "title": "Booglerizers", "original_url": "https://www.youtube.com/watch?v=2QL0KHvmZGE", "date_created": "2013-05-19", "creator": "YouTube: B G", "confidence": "medium", "significance": "Recorded on or before upload date; upload date is NOT the performance date", "notes": "Channel: B G (http://www.youtube.com/@lickysixx). Uploaded 2013-05-19T21:15:10-07:00. Length 226s. Description: '\"Lou Anne\"'. Link only — not downloaded (platform terms). Channel 'B G' (@lickysixx) owner not identified; mentions 'Brad and Richie'/'Rich and Brad'.", "event_id": null, "thumb": "img/youtube-2QL0KHvmZGE-thumbnail.jpg", "description": "\"Lou Anne\"", "channel": "B G"}, {"id": "M-000031", "media_type": "video", "title": "BooGleRiZers at Ruby's 2014", "original_url": "https://www.youtube.com/watch?v=EDtluUbdL-s", "date_created": "2015-06-13", "creator": "YouTube: BowòmNòstwòm", "confidence": "medium", "significance": "Recorded on or before upload date; upload date is NOT the performance date", "notes": "Channel: BowòmNòstwòm (http://www.youtube.com/@bowomnostwom). Uploaded 2015-06-13T12:35:57-07:00. Length 1436s. Description: 'Pre Udu Jam session.\\nFor the past 25 years, Frank Giorgini, a master clay artist, had been teaching an annual traditional Nigerian pottery workshop where participants learn how to make Udu drums.'. Link only — not downloaded (platform terms).", "event_id": 15, "thumb": "img/youtube-EDtluUbdL-s-thumbnail.jpg", "description": "Pre Udu Jam session. For the past 25 years, Frank Giorgini, a master clay artist, had been teaching an annual traditional Nigerian pottery workshop where participants learn how to make Udu drums.", "channel": "BowòmNòstwòm"}, {"id": "M-000039", "media_type": "video", "title": "Horses Sing None of It  246 The Booglerizers 8 22 00", "original_url": "https://www.youtube.com/watch?v=XNMxvPdEpII", "date_created": "2016-09-05", "creator": "YouTube: Horses Sing None of It", "confidence": "high", "significance": "Recorded on or before upload date; upload date is NOT the performance date", "notes": "Channel: Horses Sing None of It (http://www.youtube.com/@HSNOI). Uploaded 2016-09-05T14:59:45-07:00. Length 1684s. Description: 'friendly trio playing very sly originals in a traditional. jugband-blues kinda groove, from easy swaying to foot-stompers, great finger-picked guitar cool mandolin fills - solos and raging blues harp back vlevet gravel-like vocals'. Link only — not downloaded (platform terms).", "event_id": 2, "thumb": "img/youtube-XNMxvPdEpII-thumbnail.jpg", "description": "friendly trio playing very sly originals in a traditional. jugband-blues kinda groove, from easy swaying to foot-stompers, great finger-picked guitar cool mandolin fills - solos and raging blues harp back vlevet gravel-like vocals", "channel": "Horses Sing None of It"}], "sources": [{"id": "S-ALLMUSIC-EC", "title": "AllMusic — Extra Crispy", "url": "https://www.allmusic.com/album/extra-crispy-mw0000322559", "archived_url": null, "source_type": "database", "publisher": "AllMusic", "published_date": null, "reliability": "secondary", "notes": "Track list, credits, recording location"}, {"id": "S-AMAZON-IB", "title": "Amazon product image for Ironbound Blues (ASIN B000PTJ6DI)", "url": "https://images-na.ssl-images-amazon.com/images/P/B000PTJ6DI.01._SCLZZZZZZZ_.jpg", "archived_url": null, "source_type": "database", "publisher": "Amazon", "published_date": null, "reliability": "secondary", "notes": "491x500 cover image; used to verify cover art"}, {"id": "S-CDBABY-IB", "title": "CD Baby — The Booglerizers: Ironbound Blues", "url": "http://cdbaby.com/cd/booglerizers", "archived_url": "https://web.archive.org/web/20120118062118/http://www.cdbaby.com/cd/booglerizers", "source_type": "database", "publisher": "CD Baby", "published_date": "2007-2012", "reliability": "secondary", "notes": "Captures 2007-09, 2009-05, 2012-01 saved. Track list w/ durations, label Snackman Records, UPC 700261212753, customer reviews"}, {"id": "S-FOLKPROJ", "title": "The Folk Project — HSNOI show list", "url": "https://folkproject.org/hsnoi-shows/", "archived_url": null, "source_type": "listing", "publisher": "The Folk Project", "published_date": null, "reliability": "secondary", "notes": "Show #245, 2000-08-22"}, {"id": "S-ROOTSTIME", "title": "RootsTime.be — CD reviews October 2007 (part 2): The Booglarizers – Ironbound Blues", "url": "http://www.rootstime.be/CD%20REVIEWS/2007/2007-OCTOBER2.htm", "archived_url": "https://web.archive.org/web/20220127150249/http://www.rootstime.be/CD%20REVIEWS/2007/2007-OCTOBER2.htm", "source_type": "review", "publisher": "RootsTime (Belgium)", "published_date": "2007-10", "reliability": "secondary", "notes": "Dutch-language review signed (RON). Band name misspelled 'Booglarizers' in heading."}, {"id": "S-UNION-2017", "title": "Union Township calendar — Booglerizers at the Salem Roadhouse Cafe", "url": "https://www.uniontownship.com/Calendar.aspx?EID=3322", "archived_url": null, "source_type": "listing", "publisher": "Township of Union, NJ", "published_date": "2017", "reliability": "secondary", "notes": null}, {"id": "S-WB-2003-REV", "title": "Band site reviews page (Apr 2003)", "url": "http://www.booglerizers.com/reviews.htm", "archived_url": "https://web.archive.org/web/20030418040634/http://www.booglerizers.com:80/reviews.htm", "source_type": "band_website", "publisher": "The Booglerizers", "published_date": "c. 2003", "reliability": "primary", "notes": "Full Green Man Review text; La Hora del Blues; French review"}, {"id": "S-WB-2004-05", "title": "Band site home (May 2004)", "url": "http://booglerizers.com/", "archived_url": "https://web.archive.org/web/20040509142922/http://booglerizers.com/", "source_type": "band_website", "publisher": "The Booglerizers", "published_date": "2004", "reliability": "primary", "notes": null}, {"id": "S-WB-2005-02", "title": "Band site home/bio (Feb 2005)", "url": "http://booglerizers.com/index.htm", "archived_url": "https://web.archive.org/web/20050205185251/http://booglerizers.com/index.htm", "source_type": "band_website", "publisher": "The Booglerizers", "published_date": "2005", "reliability": "primary", "notes": null}, {"id": "S-WB-2007-02", "title": "Gigs page (Feb 2007)", "url": "http://www.booglerizers.com/gigs.htm", "archived_url": "https://web.archive.org/web/20070224163121/http://www.booglerizers.com/gigs.htm", "source_type": "band_website", "publisher": "The Booglerizers", "published_date": "2007-02", "reliability": "primary", "notes": null}, {"id": "S-WB-2007-06", "title": "Gigs page (Jun 2007)", "url": "http://www.booglerizers.com/gigs.htm", "archived_url": "https://web.archive.org/web/20070626101005/http://www.booglerizers.com/gigs.htm", "source_type": "band_website", "publisher": "The Booglerizers", "published_date": "2007-06", "reliability": "primary", "notes": null}, {"id": "S-WB-2007-09", "title": "Gigs page (Sep 2007)", "url": "http://www.booglerizers.com/gigs.htm", "archived_url": "https://web.archive.org/web/20070911211539/http://www.booglerizers.com/gigs.htm", "source_type": "band_website", "publisher": "The Booglerizers", "published_date": "2007-09", "reliability": "primary", "notes": null}, {"id": "S-WB-2008-08", "title": "Redesigned band site (Aug 2008)", "url": "http://www.booglerizers.com/index.htm", "archived_url": "https://web.archive.org/web/20080827213439/http://www.booglerizers.com/index.htm", "source_type": "band_website", "publisher": "The Booglerizers", "published_date": "2008-08", "reliability": "primary", "notes": null}, {"id": "S-WB-2008-12", "title": "Band site home (Dec 2008)", "url": "http://www.booglerizers.com/", "archived_url": "https://web.archive.org/web/20081211102706/http://www.booglerizers.com/", "source_type": "band_website", "publisher": "The Booglerizers", "published_date": "2008-12", "reliability": "primary", "notes": null}, {"id": "S-WB-2009-03", "title": "Band site home (Mar 2009)", "url": "http://www.booglerizers.com/", "archived_url": "https://web.archive.org/web/20090318023325/http://www.booglerizers.com/", "source_type": "band_website", "publisher": "The Booglerizers", "published_date": "2009-03", "reliability": "primary", "notes": null}, {"id": "S-WB-2009-05", "title": "Band site home (May 2009)", "url": "http://www.booglerizers.com/", "archived_url": "https://web.archive.org/web/20090504143827/http://www.booglerizers.com/", "source_type": "band_website", "publisher": "The Booglerizers", "published_date": "2009-05", "reliability": "primary", "notes": null}, {"id": "S-WB-2011-08", "title": "Band site home (Aug 2011)", "url": "http://www.booglerizers.com/", "archived_url": "https://web.archive.org/web/20110819063806/http://www.booglerizers.com/", "source_type": "band_website", "publisher": "The Booglerizers", "published_date": "2011-08", "reliability": "primary", "notes": null}, {"id": "S-WB-BANDSITE", "title": "booglerizers.com — band website (Wayback, 2003-2012 captures)", "url": "http://www.booglerizers.com/", "archived_url": "https://web.archive.org/web/2008*/booglerizers.com", "source_type": "band_website", "publisher": "The Booglerizers", "published_date": "2003-2012", "reliability": "primary", "notes": "Domain was owned by unrelated parties from 2013; use pre-2013 captures only."}, {"id": "S-WB-GRAPHICS", "title": "Band site text graphics (bio.gif, home1.gif, mp3s.gif), c. 2003-2005", "url": "http://www.booglerizers.com/bio.gif", "archived_url": "https://web.archive.org/web/20050207191929id_/http://www.booglerizers.com/bio.gif", "source_type": "band_website", "publisher": "The Booglerizers", "published_date": "c. 2003-2005", "reliability": "primary", "notes": "Early site rendered its bio and discography as images; text transcribed by reading the images"}, {"id": "S-YT-1", "title": "YouTube — The Booglerizers - Down and Blue (channel @booglerizers)", "url": "https://www.youtube.com/watch?v=c8xJR9vr2Kg", "archived_url": null, "source_type": "video_platform", "publisher": "YouTube", "published_date": null, "reliability": "primary", "notes": null}, {"id": "S-YT-CHANNEL", "title": "YouTube channel @booglerizers (band's own)", "url": "https://www.youtube.com/@booglerizers", "archived_url": null, "source_type": "video_platform", "publisher": "YouTube", "published_date": "2007-2009", "reliability": "primary", "notes": "Channel created 2007-11-26; 5 videos"}, {"id": "S-YT-SEARCH", "title": "YouTube search 'booglerizers' + per-video metadata", "url": "https://www.youtube.com/results?search_query=booglerizers", "archived_url": null, "source_type": "video_platform", "publisher": "YouTube", "published_date": null, "reliability": "secondary", "notes": "16 videos across 7 channels"}], "leads": [{"title": "YouTube channel 'B G' (@lickysixx)", "url": "https://www.youtube.com/@lickysixx", "snippet": "4 Booglerizers videos 2013; 'Brad and Richie'", "relevance_notes": "Owner unidentified. 'Brad' performs with Richie (DiPaolo?) — new name, verify.", "status": "new"}, {"title": "'BHT' July 2012 performances", "url": "https://www.youtube.com/watch?v=1kVdYfkHGKU", "snippet": "BHT, July 4/14, 2012", "relevance_notes": "Identify venue 'BHT'.", "status": "new"}, {"title": "Ruby's 2014 / Frank Giorgini udu workshop", "url": "https://www.youtube.com/watch?v=EDtluUbdL-s", "snippet": "Pre Udu Jam session", "relevance_notes": "Identify Ruby's location; connection to clay udu used by band (2008 bio).", "status": "new"}, {"title": "Knitting Factory 2005 performance", "url": "knittingfactory.com 2005", "snippet": null, "relevance_notes": "From project brief; no evidence found yet.", "status": "new"}]};
+
+function el(tag, attrs, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === "class") n.className = v; else if (k === "text") n.textContent = v; else n.setAttribute(k, v);
+  }
+  for (const c of kids.flat()) if (c != null && c !== false) n.append(c.nodeType ? c : document.createTextNode(String(c)));
+  return n;
+}
+const safeUrl = u => (typeof u === "string" && /^https:\/\//.test(u)) ? u : null;
+function link(url, text) { const s = safeUrl(url); return s ? el("a", { href: s, target: "_blank", rel: "noopener" }, text) : el("span", {}, text); }
+const badge = (k, txt) => el("span", { class: "badge b-" + k }, txt || k);
+const srcById = Object.fromEntries(ARCHIVE.sources.map(s => [s.id, s]));
+function srcLink(id) {
+  const s = srcById[id]; if (!s) return el("span", { class: "mono" }, id);
+  return link(safeUrl(s.url) || safeUrl(s.archived_url) || "#sources", id);
+}
+function cites(list) {
+  const ids = [...new Set((list || []).map(c => c.source_id))];
+  if (!ids.length) return el("span", { class: "mono muted" }, "no source yet");
+  const w = el("span", { class: "mono muted" }, "src ");
+  ids.forEach((id, i) => { if (i) w.append(", "); w.append(srcLink(id)); });
+  return w;
+}
+function fmtDate(d, p) {
+  if (!d) return p === "unknown" ? "date unknown" : "—";
+  const M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const m = /^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?/.exec(d); if (!m) return d;
+  let s = m[3] ? `${M[+m[2]-1]} ${+m[3]}, ${m[1]}` : m[2] ? `${M[+m[2]-1]} ${m[1]}` : m[1];
+  return p === "approximate" ? "c. " + s : s;
+}
+
+/* ---------- render archive ---------- */
+document.getElementById("built").textContent = ARCHIVE.built;
+const t = document.getElementById("tally");
+[["people", ARCHIVE.people.length], ["records", ARCHIVE.releases.length], ["events", ARCHIVE.events.length],
+ ["images", ARCHIVE.photos.length], ["videos", ARCHIVE.videos.length], ["sources", ARCHIVE.sources.length]]
+  .forEach(([k, v]) => t.append(el("div", {}, el("b", {}, v), el("span", { class: "label" }, k))));
+
+const viewerEl = document.getElementById("viewer");
+function openViewer(src, alt, ...capNodes) {
+  const vi = document.getElementById("viewer-img"); vi.src = src; vi.alt = alt;
+  document.getElementById("viewer-cap").replaceChildren(...capNodes);
+  try { viewerEl.showModal(); } catch (e) { viewerEl.setAttribute("open", ""); }
+}
+function enlNote(p) {
+  if (!p.enlarged) return null;
+  const b = el("button", { class: "cbtn", type: "button" }, "View original");
+  b.addEventListener("click", () => openViewer(p.original, p.title + " (original)",
+    el("div", { class: "mono muted" }, `Original as recovered: ${p.orig_size} px · ${p.id}`)));
+  return el("span", { class: "enl" }, `Enlarged for display from a ${p.orig_size} px original `, b);
+}
+const band = ARCHIVE.photos.find(p => /five members/i.test(p.title));
+if (band) document.getElementById("band-photo").append(
+  el("img", { src: band.src, alt: "The Booglerizers, five members posing with mandolin and archtop guitar, c. 2008" }),
+  el("figcaption", { class: "meta-row" }, el("span", { class: "mono muted" }, `The band, c. 2008 · from the band's website · ${band.id}`), enlNote(band)));
+const hero = ARCHIVE.photos.find(p => /washboard/i.test(p.title)) || ARCHIVE.photos[0];
+if (hero) document.getElementById("story-fig").append(
+  el("img", { src: hero.src, alt: hero.title, loading: "lazy" }),
+  el("figcaption", { class: "meta-row" }, el("span", { class: "mono muted" }, `${hero.title} · ${hero.id} · src ${hero.source_id}`), enlNote(hero)));
+
+const tl = document.getElementById("tl");
+for (const e of ARCHIVE.events) {
+  const range = e.date_end ? `${fmtDate(e.date_start, e.date_precision)} – ${fmtDate(e.date_end, e.date_precision)}` : fmtDate(e.date_start, e.date_precision);
+  const place = [e.venue, [e.city, e.state].filter(Boolean).join(", ")].filter(Boolean).join(" · ");
+  const item = el("article", { class: "tl-item", id: "ev-" + e.id });
+  item.append(el("div", { class: "tl-date" }, range),
+    el("div", { class: "tl-body" },
+      el("div", { class: "tl-top" }, el("h3", {}, e.title), badge(e.status)),
+      place ? el("div", { class: "muted", style: "font-size:var(--step--1)" }, place) : null,
+      e.description ? el("p", { style: "font-size:var(--step--1)" }, e.description) : null,
+      el("div", { class: "meta-row" }, cites(e.citations))));
+  tl.append(item);
+}
+
+const pm = document.getElementById("people-members"), po = document.getElementById("people-others");
+for (const p of ARCHIVE.people) {
+  const card = el("article", { class: "person", id: "person-" + p.id });
+  const ph = el("div", { class: "ph" }, p.photo ? el("img", { src: p.photo, alt: `${p.full_name}, photo from the band website`, loading: "lazy" })
+                                                : el("span", { class: "none", "aria-hidden": "true" }, p.full_name.split(" ").map(w => w[0]).join("").slice(0, 2)));
+  const role = (p.role || "").replace("member (founding)", "founding member");
+  card.append(ph, el("div", { class: "bd" },
+    el("div", { class: "label" }, role),
+    el("h3", {}, p.full_name),
+    p.instruments.length ? el("div", { class: "inst" }, p.instruments.join(", ")) : null,
+    p.years_active ? el("div", { class: "mono muted" }, p.years_active) : null,
+    p.name_variants.filter(v => v !== p.full_name).length ? el("div", { class: "muted", style: "font-size:0.8rem" }, "Also spelled: " + p.name_variants.join("; ")) : null,
+    p.photo_note ? el("p", { class: "enl" }, p.photo_note) : null,
+    p.notes ? el("p", { class: "muted", style: "font-size:0.85rem" }, p.notes) : null,
+    el("div", { class: "meta-row" }, /member/.test(p.role) ? null : cites(p.citations))));
+  (/member/.test(p.role) ? pm : po).append(card);
+}
+
+const recs = document.getElementById("recs");
+for (const r of ARCHIVE.releases) {
+  const title = r.title === "Waterwheel" ? "Live at the Waterwheel" : r.title;
+  const box = el("article", { class: "record", id: "rec-" + r.id });
+  const cover = el("div", { class: "cover" }, r.cover ? el("img", { src: r.cover, alt: `${title} cover art`, loading: "lazy" }) : el("span", { class: "label" }, "no cover"));
+  const ids = Object.entries(r.identifiers || {}).map(([k, v]) => `${k.replace("amazon_asin", "ASIN").toUpperCase()} ${v}`).join(" · ");
+  const info = el("div", { class: "info" },
+    el("div", { class: "label" }, [fmtDate(r.release_date, r.date_precision), r.format, r.label].filter(Boolean).join(" · ")),
+    el("h3", { style: "font-family:var(--font-display);font-weight:400;font-size:var(--step-2)" }, title),
+    r.recording_location ? el("div", { class: "muted", style: "font-size:var(--step--1)" }, "Recorded at " + r.recording_location + (r.duration ? " · " + r.duration : "")) : null,
+    r.notes ? el("p", { style: "font-size:var(--step--1)" }, r.notes) : null,
+    ids ? el("div", { class: "mono muted" }, ids) : null);
+  if (r.tracks.length) {
+    const ol = el("ul", { class: "tracks" });
+    r.tracks.forEach(tr => ol.append(el("li", {}, el("span", { class: "n" }, tr.position ?? "·"), el("span", { class: "t" }, tr.title), el("span", { class: "d" }, tr.duration || ""))));
+    info.append(ol);
+    if (r.tracks.some(tr => tr.position == null)) info.append(el("div", { class: "muted", style: "font-size:0.8rem" }, "· = partial list, track position unknown"));
+  }
+  const listen = (r.listening_links || []).map(u => link(u, "Listen on YouTube Music"));
+  info.append(el("div", { class: "meta-row" }, cites(r.citations), ...listen));
+  box.append(el("div", { style: "display:grid;gap:6px;align-content:start" }, cover,
+    r.cover_enlarged ? el("span", { class: "enl" }, "Enlarged from a 68 px web thumbnail; no larger copy found yet.") : null,
+    r.cover_note ? el("span", { class: "enl" }, r.cover_note) : null));
+  recs.append(box);
+}
+
+const pics = document.getElementById("pics"), viewer = viewerEl;
+document.getElementById("viewer-close").addEventListener("click", () => viewer.close());
+viewer.addEventListener("click", e => { if (e.target === viewer) viewer.close(); });
+for (const p of ARCHIVE.photos) {
+  const fig = el("figure", { class: "photo", id: "img-" + p.id, style: "margin:0" });
+  const btn = el("button", { class: "open", type: "button", "aria-label": "View larger: " + p.title }, el("img", { src: p.src, alt: p.title, loading: "lazy" }));
+  const who = (p.people || []).map(x => x.full_name).join(", ");
+  const cap = () => el("div", { class: "cap" },
+    el("div", {}, p.title),
+    el("div", { class: "meta-row" }, el("span", { class: "mono muted" }, `${p.id} · ${fmtDate(p.date_created, p.date_precision)}`), badge(p.confidence, p.confidence + " confidence")),
+    who ? el("div", { class: "muted" }, "Identified: " + who + " (labelled on band site)") : null,
+    el("div", { class: "meta-row" }, el("span", { class: "mono muted" }, "src "), srcLink(p.source_id), link(p.retrieved_from_url, "Wayback copy")),
+    enlNote(p));
+  btn.addEventListener("click", () => openViewer(p.src, p.title, cap(),
+    p.notes ? el("p", { class: "muted", style: "font-size:0.8rem;margin-top:6px" }, p.notes) : ""));
+  fig.append(btn, cap());
+  pics.append(fig);
+}
+
+const vids = document.getElementById("vids");
+for (const v of ARCHIVE.videos) {
+  const card = el("article", { class: "video", id: "vid-" + v.id });
+  const a = el("a", { class: "th", href: safeUrl(v.original_url), target: "_blank", rel: "noopener", "aria-label": "Watch on YouTube: " + v.title },
+    v.thumb ? el("img", { src: v.thumb, alt: "", loading: "lazy" }) : null);
+  card.append(a,
+    el("h3", { style: "font-size:var(--step-0)" }, link(v.original_url, v.title)),
+    el("div", { class: "meta-row" }, el("span", { class: "mono muted" }, `${v.channel} · ${v.media_type === "audio" ? "official audio" : "uploaded " + (v.date_created || "?")}`)),
+    v.description ? el("p", { class: "desc" }, v.description.length > 220 ? v.description.slice(0, 220) + "…" : v.description) : null,
+    v.media_type === "audio" ? el("p", { class: "enl" }, "Picture: the album's official cover, as supplied by CD Baby. It matches the cover on the band's own website.") : null,
+    );
+  vids.append(card);
+}
+
+const sb = document.getElementById("src-body");
+for (const s of ARCHIVE.sources) {
+  const url = safeUrl(s.url) || safeUrl(s.archived_url);
+  sb.append(el("tr", { id: "src-" + s.id }, el("td", { class: "id" }, s.id), el("td", {}, url ? link(url, s.title) : s.title,
+    s.archived_url && safeUrl(s.archived_url) && s.archived_url !== url ? el("span", {}, " · ", link(s.archived_url, "archived")) : null),
+    el("td", {}, s.source_type), el("td", { class: "mono" }, s.published_date || "")));
+}
+const ld = document.getElementById("leads");
+for (const l of ARCHIVE.leads) {
+  const card = el("article", { class: "lead" }, el("strong", {}, l.title), l.relevance_notes ? el("span", {}, l.relevance_notes) : null,
+    safeUrl(l.url) ? link(l.url, "Look at the evidence") : null);
+  ld.append(card);
+}
+
+/* ---------- pages ---------- */
+const PAGES = { history: "history", guests: "guests" };
+function route() {
+  const h = decodeURIComponent((location.hash || "").slice(1));
+  const page = PAGES[h] || "main";
+  document.querySelectorAll("section[data-view]").forEach(sec => { sec.hidden = sec.dataset.view !== page; });
+  document.querySelectorAll("nav.rail a[data-page]").forEach(a => {
+    const target = a.getAttribute("href").slice(1);
+    a.classList.toggle("on", page !== "main" ? target === h : false);
+  });
+  if (page !== "main") { window.scrollTo(0, 0); return; }
+  const target = h && document.getElementById(h);
+  if (target) requestAnimationFrame(() => target.scrollIntoView());
+}
+window.addEventListener("hashchange", route);
+route();
+
+/* ---------- live features ---------- */
+const subsBox = document.getElementById("subs");
+const form = document.getElementById("give"), sendBtn = document.getElementById("c-send"), statusEl = document.getElementById("c-status"), notice = document.getElementById("give-notice");
+let db = null, user = null, assets = null, canWrite = null, canEdit = false, myId = null, latest = [];
+const KIND = { memory: "Memory", correction: "Correction", gig: "Gig or event", photo: "Photos / documents", recording: "Recording or video", lead: "Lead" };
+
+function setReadOnly(msg) {
+  notice.hidden = false; notice.textContent = msg;
+  form.querySelectorAll("input, select, textarea, button").forEach(x => x.disabled = true);
+}
+
+async function renderSubs() {
+  const list = latest.filter(d => d.status !== "hidden" || canEdit);
+  if (!list.length) { subsBox.replaceChildren(el("p", { class: "muted", style: "font-size:var(--step--1)" }, "Nothing yet. The first memory, photo or correction you send will appear here.")); return; }
+  let names = {};
+  try { if (user) names = await user.profiles([...new Set(list.map(d => d.authorId).filter(Boolean))]); } catch (e) {}
+  subsBox.replaceChildren(...list.map(d => {
+    const nm = (names[d.authorId] && names[d.authorId].name) || "Someone";
+    const card = el("article", { class: "sub", id: "sub-" + d.id });
+    const st = d.status === "accepted" ? badge("confirmed", "added to archive") : d.status === "hidden" ? badge("low", "hidden") : badge("medium", "awaiting review");
+    card.append(
+      el("div", { class: "meta-row" }, el("strong", {}, KIND[d.kind] || "Contribution"), st),
+      el("div", { class: "mono muted" }, [nm, d.when, d.where].filter(Boolean).join(" · ")),
+      d.text ? el("div", { class: "txt" }, d.text) : null,
+      safeUrl(d.link) ? link(d.link, d.link) : null);
+    const imgs = (d.files || []).filter(f => typeof f.id === "string" && /^[\w-]+$/.test(f.id));
+    if (imgs.length) card.append(el("div", { class: "imgs" }, imgs.map(f => /^image\//.test(f.type || "")
+      ? el("a", { href: "/_blob/" + f.id, target: "_blank", rel: "noopener" }, el("img", { src: "/_blob/" + f.id, alt: "Contributed image", loading: "lazy" }))
+      : el("a", { href: "/_blob/" + f.id, target: "_blank", rel: "noopener", class: "mono" }, "Attached file"))));
+    const row = el("div", { class: "mod" });
+    if (canEdit) {
+      for (const [s, label] of [["accepted", "Mark added"], ["new", "Back to review"], ["hidden", "Hide"]]) {
+        if (d.status === s) continue;
+        const b = el("button", { class: "cbtn", type: "button" }, label);
+        b.addEventListener("click", async () => { b.disabled = true; try { await db.doc("contributions/" + d.id).update({ status: s }); } catch (e) { b.disabled = false; } });
+        row.append(b);
+      }
+    }
+    card.append(row);
+    return card;
+  }));
+}
+
+form.addEventListener("submit", async ev => {
+  ev.preventDefault();
+  if (!db) return;
+  const text = document.getElementById("c-text").value.trim();
+  const files = [...(document.getElementById("c-files").files || [])].slice(0, 6);
+  if (!text && !files.length) { statusEl.textContent = "Add some details or a file before sending."; return; }
+  const lnk = document.getElementById("c-link").value.trim();
+  if (lnk && !/^https?:\/\//.test(lnk)) { statusEl.textContent = "Links need to start with http:// or https://."; return; }
+  sendBtn.disabled = true; statusEl.textContent = files.length ? "Uploading files…" : "Sending…";
+  const uploaded = [];
+  try {
+    for (const f of files) {
+      if (!assets) break;
+      const r = await assets.upload(f, { type: f.type || undefined });
+      uploaded.push({ id: r.id, type: r.contentType, name: f.name.slice(0, 120) });
+    }
+    await db.collection("contributions").add({
+      kind: document.getElementById("c-kind").value, text: text.slice(0, 4000),
+      when: document.getElementById("c-when").value.trim().slice(0, 80), where: document.getElementById("c-where").value.trim().slice(0, 120),
+      link: lnk.slice(0, 500), files: uploaded, authorId: myId, createdAt: new Date().toISOString(), status: "new" });
+    form.reset(); statusEl.textContent = "Thank you. Your contribution is in the review queue.";
+  } catch (e) {
+    const code = e && e.code;
+    statusEl.textContent = code === "unsupported_type" || code === "too_large" ? (e.message || "That file can't be uploaded.")
+      : code === "invalid_argument" || code === "not_granted" ? "Your access to this page is read-only, so this wasn't saved. Ask the archive owner for contributor access."
+      : "That didn't send. Your text is still here; try again in a moment.";
+  } finally { sendBtn.disabled = false; }
+});
+
+(async () => {
+  const c = window.claude;
+  if (!c || !c.use) {
+    // Self-hosted copy: no shared storage here, so send contributors to the live archive.
+    const live = "https://claude.ai/artifact/2vzmvA2DqPC9YsaDTca1Gw#contribute";
+    subsBox.replaceChildren(el("p", { class: "muted", style: "font-size:var(--step--1)" }, "Submissions are collected on the live archive."));
+    notice.hidden = false; notice.replaceChildren("This copy of the archive is read-only. To send memories, corrections or photos, use the ", link(live, "contribution form on the live archive"), ".");
+    form.querySelectorAll("input, select, textarea, button").forEach(x => x.disabled = true);
+    return;
+  }
+
+
+  const [dbApi, userApi, assetsApi] = await Promise.all([c.use("db"), c.use("user"), c.use("assets")]);
+  db = dbApi; user = userApi; assets = assetsApi;
+  if (assets) document.getElementById("c-files-field").hidden = false;
+  if (!db) { subsBox.replaceChildren(el("p", { class: "muted", style: "font-size:var(--step--1)" }, "Sign in to see contributions.")); setReadOnly("Sign in to claude.ai to contribute."); return; }
+  if (user) {
+    try { myId = await user.id(); } catch (e) {}
+    try { canEdit = await user.canEdit(); } catch (e) {}
+    try { canWrite = await user.can("data.write"); } catch (e) {}
+    if (canWrite === false) setReadOnly("You can read this archive but not save contributions with your current access. To add what you know, ask the archive's owner for contributor access.");
+  }
+  const timer = setTimeout(() => { if (!latest.length) subsBox.replaceChildren(el("p", { class: "muted", style: "font-size:var(--step--1)" }, "Contributions are taking a while to load.")); }, 10000);
+  db.collection("contributions").orderBy("createdAt", "desc").limit(300).onSnapshot(snap => {
+    clearTimeout(timer);
+    latest = snap.docs.map(d => Object.assign({ id: d.id }, d.data()));
+    renderSubs();
+  }, () => { clearTimeout(timer); subsBox.replaceChildren(el("p", { class: "muted", style: "font-size:var(--step--1)" }, "Contributions couldn't be loaded right now.")); });
+})();
+</script>
+
+</body>
+</html>
