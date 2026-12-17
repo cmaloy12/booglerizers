@@ -332,6 +332,7 @@ function el(tag, attrs, ...kids) {
   for (const c of kids.flat()) if (c != null && c !== false) n.append(c.nodeType ? c : document.createTextNode(String(c)));
   return n;
 }
+function put(parent, ...kids) { parent.append(...kids.flat().filter(k => k != null && k !== false)); return parent; }
 const safeUrl = u => (typeof u === "string" && /^https:\/\//.test(u)) ? u : null;
 function link(url, text) { const s = safeUrl(url); return s ? el("a", { href: s, target: "_blank", rel: "noopener" }, text) : el("span", {}, text); }
 const badge = (k, txt) => el("span", { class: "badge b-" + k }, txt || k);
@@ -402,7 +403,7 @@ const pm = document.getElementById("people-members"), po = document.getElementBy
 for (const p of ARCHIVE.people) {
   const card = el("article", { class: "person", id: "person-" + p.id });
   const ph = el("div", { class: "ph" }, p.photo ? el("img", { src: p.photo, alt: `${p.full_name}, photo from the band website`, loading: "lazy" })
-                                                : el("span", { class: "none", "aria-hidden": "true" }, p.full_name.split(" ").map(w => w[0]).join("").slice(0, 2)));
+                                                : el("img", { src: "img/placeholder-person.svg", alt: "No photo of " + p.full_name + " yet (placeholder silhouette)" }));
   const role = (p.role || "").replace("member (founding)", "founding member");
   card.append(ph, el("div", { class: "bd" },
     el("div", { class: "label" }, role),
@@ -411,6 +412,7 @@ for (const p of ARCHIVE.people) {
     p.years_active ? el("div", { class: "mono muted" }, p.years_active) : null,
     p.name_variants.filter(v => v !== p.full_name).length ? el("div", { class: "muted", style: "font-size:0.8rem" }, "Also spelled: " + p.name_variants.join("; ")) : null,
     p.photo_note ? el("p", { class: "enl" }, p.photo_note) : null,
+    !p.photo && /member/.test(p.role) ? el("p", { class: "enl" }, "Placeholder: no photo of " + p.full_name.split(" ")[0] + " has been found yet. ", el("a", { href: "#contribute" }, "Have one?")) : null,
     p.notes ? el("p", { class: "muted", style: "font-size:0.85rem" }, p.notes) : null,
     el("div", { class: "meta-row" }, /member/.test(p.role) ? null : cites(p.citations))));
   (/member/.test(p.role) ? pm : po).append(card);
@@ -466,7 +468,7 @@ for (const v of ARCHIVE.videos) {
   const card = el("article", { class: "video", id: "vid-" + v.id });
   const a = el("a", { class: "th", href: safeUrl(v.original_url), target: "_blank", rel: "noopener", "aria-label": "Watch on YouTube: " + v.title },
     v.thumb ? el("img", { src: v.thumb, alt: "", loading: "lazy" }) : null);
-  card.append(a,
+  put(card, a,
     el("h3", { style: "font-size:var(--step-0)" }, link(v.original_url, v.title)),
     el("div", { class: "meta-row" }, el("span", { class: "mono muted" }, `${v.channel} · ${v.media_type === "audio" ? "official audio" : "uploaded " + (v.date_created || "?")}`)),
     v.description ? el("p", { class: "desc" }, v.description.length > 220 ? v.description.slice(0, 220) + "…" : v.description) : null,
@@ -526,7 +528,7 @@ async function renderSubs() {
     const nm = (names[d.authorId] && names[d.authorId].name) || "Someone";
     const card = el("article", { class: "sub", id: "sub-" + d.id });
     const st = d.status === "accepted" ? badge("confirmed", "added to archive") : d.status === "hidden" ? badge("low", "hidden") : badge("medium", "awaiting review");
-    card.append(
+    put(card,
       el("div", { class: "meta-row" }, el("strong", {}, KIND[d.kind] || "Contribution"), st),
       el("div", { class: "mono muted" }, [nm, d.when, d.where].filter(Boolean).join(" · ")),
       d.text ? el("div", { class: "txt" }, d.text) : null,
