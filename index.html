@@ -536,7 +536,8 @@ for (const l of ARCHIVE.leads) {
 const PAGES = { history: "history", guests: "guests", admin: "admin" };
 function route() {
   let h = decodeURIComponent((location.hash || "").slice(1));
-  if (!h && new URLSearchParams(location.search).has("admin")) h = "admin";
+  const qs = new URLSearchParams(location.search);
+  if (!h && (qs.has("admin") || qs.has("code"))) h = "admin";
   const page = PAGES[h] || "main";
   document.querySelectorAll("section[data-view]").forEach(sec => { sec.hidden = sec.dataset.view !== page; });
   document.querySelectorAll("nav.rail a[data-page]").forEach(a => {
@@ -722,7 +723,7 @@ if (!supa) {
   });
   $("adm-out").addEventListener("click", async () => { await supa.auth.signOut(); showAdmin(null); });
   supa.auth.onAuthStateChange((event, session) => {
-    if (event === "SIGNED_IN" && new URLSearchParams(location.search).has("code")) history.replaceState(null, "", location.pathname + "#admin");
+    if (event === "SIGNED_IN" && new URLSearchParams(location.search).has("code")) { history.replaceState(null, "", location.pathname + "#admin"); route(); }
     if (event === "SIGNED_IN" || event === "SIGNED_OUT" || event === "INITIAL_SESSION") showAdmin(session);
   });
 }
