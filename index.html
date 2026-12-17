@@ -282,21 +282,22 @@ html { scroll-behavior: smooth; }
             </select>
           </div>
           <div class="field">
-            <label for="c-text">Details</label>
+            <label for="c-text">Your memory or story</label>
             <textarea id="c-text" maxlength="5000" placeholder="Who, what, when, where. Say how you know (you were there, you took the photo, you read it in the paper)."></textarea>
           </div>
           <div class="two">
-            <div class="field"><label for="c-when">When (approximate is fine)</label><input type="text" id="c-when" maxlength="80" placeholder="e.g. summer 2004"></div>
-            <div class="field"><label for="c-where">Where</label><input type="text" id="c-where" maxlength="120" placeholder="e.g. McLynn's, Springfield"></div>
+            <div class="field"><label for="c-when">When (optional, approximate is fine)</label><input type="text" id="c-when" maxlength="80" placeholder="e.g. summer 2004"></div>
+            <div class="field"><label for="c-where">Where (optional)</label><input type="text" id="c-where" maxlength="120" placeholder="e.g. McLynn's, Springfield"></div>
           </div>
           <div class="field"><label for="c-link">Link (optional)</label><input type="url" id="c-link" maxlength="500" placeholder="https://"></div>
           <div class="field">
             <label for="c-files">Photos or PDFs (optional, up to 6, 10 MB each)</label>
             <input type="file" id="c-files" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,application/pdf" multiple>
           </div>
-          <label class="consent" for="c-consent"><input type="checkbox" id="c-consent"> I took these photos or have permission to share them, and I agree that what I send may be shown on this site.</label>
+          <label class="consent" for="c-consent" id="c-consent-row" hidden><input type="checkbox" id="c-consent"> I took these photos or have permission to share them.</label>
           <div class="hp" aria-hidden="true"><label for="c-website">Leave this empty</label><input type="text" id="c-website" tabindex="-1" autocomplete="off"></div>
           <button class="btn" type="submit" id="c-send">Share it</button>
+          <p class="hint">By sharing, you agree that what you send may be shown on this site.</p>
           <p class="status-line" id="c-status" role="status"></p>
         </form>
       </div>
@@ -602,6 +603,7 @@ async function loadApproved() {
 }
 
 /* ----- public: submit ----- */
+$("c-files").addEventListener("change", () => { $("c-consent-row").hidden = !$("c-files").files.length; });
 const safeName = n => n.replace(/[^A-Za-z0-9._-]+/g, "_").slice(-80) || "file";
 form.addEventListener("submit", async ev => {
   ev.preventDefault();
@@ -612,11 +614,11 @@ form.addEventListener("submit", async ev => {
   const files = [...($("c-files").files || [])];
   const problem = !name ? "Please add your name."
     : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? "Please add a valid email address so the editor can reach you."
-    : !body && !files.length ? "Add some details or a photo before sending."
+    : !body && !files.length ? "Please write a few words about your memory."
     : lnk && !/^https?:\/\//i.test(lnk) ? "Links need to start with http:// or https://."
     : files.length > 6 ? "Please send at most 6 files at a time."
     : files.some(f => f.size > 10 * 1024 * 1024) ? "Each file must be 10 MB or smaller."
-    : !$("c-consent").checked ? "Please tick the box to confirm you can share this." : "";
+    : files.length && !$("c-consent").checked ? "Please tick the box to confirm you can share these photos." : "";
   if (problem) { statusEl.textContent = problem; return; }
   sendBtn.disabled = true;
   const id = crypto.randomUUID(), photos = [];
@@ -633,7 +635,7 @@ form.addEventListener("submit", async ev => {
       id, name, email, kind: $("c-kind").value, body, approx_when: v("c-when") || null, place: v("c-where") || null,
       link: lnk || null, photos, consent: true });
     if (error) throw new Error("That didn't send.");
-    form.reset();
+    form.reset(); $("c-consent-row").hidden = true;
     statusEl.textContent = "Thank you for sharing. It will appear here once the archive's editor has read it.";
   } catch (e) {
     statusEl.textContent = (e && e.message ? e.message + " " : "") + "Your text is still here; please try again in a moment.";
