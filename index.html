@@ -210,7 +210,7 @@ html { scroll-behavior: smooth; }
     <div class="label">Community archive · New Jersey · est. before 1997</div>
     <h1>The <span>Boogler</span>izers</h1>
     <p class="tagline">Acoustic blues, ragtime and jug-band music: fingerstyle guitar, mandolin, harmonica, washboard and a tuba at the bottom of the sound.</p>
-    <p class="disclaimer">An independent effort to preserve the band's history. This is not the band's official site. Every fact below links to its source; anything unproven is marked <span class="badge b-lead">lead</span> until someone can confirm it. If you were there, played with them, or have photos, please <a href="#contribute">add what you know</a>.</p>
+    <p class="disclaimer">An independent effort to preserve the band's history. This is not the band's official site. Every fact below links to its source; anything unproven is marked <span class="badge b-lead">lead</span> until someone can confirm it. If you were there, played with them, or have photos, please <a href="#contribute">share a memory</a>.</p>
     <div class="tally" id="tally"></div>
   </div>
 </header>
@@ -220,7 +220,7 @@ html { scroll-behavior: smooth; }
     <a href="#members" data-page="main">The Band</a><a href="#videos" data-page="main">Videos</a><a href="#records" data-page="main">Records</a><a href="#photos" data-page="main">Photos</a><a href="#sources" data-page="main">Sources</a>
     <span class="rail-sep" aria-hidden="true"></span>
     <a href="#history" data-page="history">Story &amp; Timeline</a><a href="#guests" data-page="guests">Guests &amp; Associates</a>
-    <a href="#contribute" class="cta" data-page="main">Contribute</a>
+    <a href="#contribute" class="cta" data-page="main">Share a Memory</a>
   </div>
 </nav>
 
@@ -256,20 +256,20 @@ html { scroll-behavior: smooth; }
   </section>
 
   <section id="contribute" data-view="main">
-    <div class="sec-head"><h2>Contribute</h2><p>Memories, corrections, gig dates, photos, recordings, flyers. Everything is reviewed by the archive's editor before it appears here.</p></div>
+    <div class="sec-head"><h2>Share a Memory</h2><p>Have a story about Brian and the band? A night you were at a gig, a photo, a recording, or something we got wrong. Everything is read by the archive's editor before it appears here.</p></div>
     <div class="contrib">
       <div>
         <div class="give elsewhere" id="give-elsewhere" hidden>
-          <h3>Share what you know</h3>
-          <p>Memories, photos and corrections are collected on the public archive site. It takes a minute and needs no account.</p>
-          <a class="btn" id="give-elsewhere-link" target="_blank" rel="noopener">Open the contribution form</a>
+          <h3>Share a memory</h3>
+          <p>Stories, photos and memories of Brian and the band are collected on the public archive site. It takes a minute and needs no account.</p>
+          <a class="btn" id="give-elsewhere-link" target="_blank" rel="noopener">Share a memory</a>
         </div>
         <form class="give" id="give" novalidate hidden>
           <div class="two">
             <div class="field"><label for="c-name">Your name</label><input type="text" id="c-name" maxlength="100" autocomplete="name" required></div>
             <div class="field"><label for="c-email">Your email</label><input type="email" id="c-email" maxlength="200" autocomplete="email" required></div>
           </div>
-          <p class="hint">Your name is shown with your contribution if it's approved. Your email is only seen by the archive's editor, in case there's a question.</p>
+          <p class="hint">Your name is shown with what you share once it's been read. Your email is only seen by the archive's editor, in case there's a question.</p>
           <div class="field">
             <label for="c-kind">What are you adding?</label>
             <select id="c-kind">
@@ -296,13 +296,13 @@ html { scroll-behavior: smooth; }
           </div>
           <label class="consent" for="c-consent"><input type="checkbox" id="c-consent"> I took these photos or have permission to share them, and I agree that what I send may be shown on this site.</label>
           <div class="hp" aria-hidden="true"><label for="c-website">Leave this empty</label><input type="text" id="c-website" tabindex="-1" autocomplete="off"></div>
-          <button class="btn" type="submit" id="c-send">Send for review</button>
+          <button class="btn" type="submit" id="c-send">Share it</button>
           <p class="status-line" id="c-status" role="status"></p>
         </form>
       </div>
       <div>
-        <div class="label" style="margin-bottom:10px">From the community</div>
-        <div class="subs" id="subs"><p class="muted" style="font-size:var(--step--1)">Approved contributions will appear here.</p></div>
+        <div class="label" style="margin-bottom:10px">Shared by friends and fans</div>
+        <div class="subs" id="subs"><p class="muted" style="font-size:var(--step--1)">Shared memories will appear here once they've been read.</p></div>
       </div>
     </div>
   </section>
@@ -328,7 +328,7 @@ html { scroll-behavior: smooth; }
     <div class="people" id="people-others"></div>
   </section>
   <section id="admin" data-view="admin">
-    <div class="sec-head"><h2>Review submissions</h2><p>For the archive's editor. Approved entries appear under "From the community"; emails are never shown publicly.</p></div>
+    <div class="sec-head"><h2>Review submissions</h2><p>For the archive's editor. Approved entries appear under "Shared by friends and fans"; emails are never shown publicly.</p></div>
     <p class="notice" id="adm-unavailable" hidden>Reviewing works on the public archive site, cmaloy12.github.io/booglerizers.</p>
     <form class="give" id="adm-login" novalidate hidden style="max-width:440px">
       <div class="field"><label for="adm-email">Admin email</label><input type="email" id="adm-email" autocomplete="email" required></div>
@@ -357,7 +357,7 @@ html { scroll-behavior: smooth; }
 <footer>
   <div class="wrap">
     <p>The Booglerizers Archive · compiled <span id="built"></span> from the Internet Archive, AllMusic, CD Baby, The Folk Project, RootsTime, Township of Union and YouTube.</p>
-    <p>Photos and recordings remain the property of the band and their creators. To have something corrected or removed, send it through the Contribute form. <a href="#admin">Editor sign-in</a></p>
+    <p>Photos and recordings remain the property of the band and their creators. To have something corrected or removed, use Share a Memory. <a href="#admin">Editor sign-in</a></p>
   </div>
 </footer>
 
@@ -576,14 +576,14 @@ async function signedUrls(paths) {
 function photoStrip(paths, urls) {
   const items = paths.filter(pth => urls[pth]).map(pth => /\.pdf$/i.test(pth)
     ? el("a", { href: urls[pth], target: "_blank", rel: "noopener", class: "mono" }, "PDF attachment")
-    : el("a", { href: urls[pth], target: "_blank", rel: "noopener" }, el("img", { src: urls[pth], alt: "Contributed photo", loading: "lazy" })));
+    : el("a", { href: urls[pth], target: "_blank", rel: "noopener" }, el("img", { src: urls[pth], alt: "Shared photo", loading: "lazy" })));
   return items.length ? el("div", { class: "imgs" }, items) : null;
 }
 
 function contributionCard(d, urls, extra) {
   const when = [d.approx_when, d.place].filter(Boolean).join(" · ");
   return put(el("article", { class: "sub" }),
-    el("div", { class: "meta-row" }, el("strong", {}, KIND[d.kind] || "Contribution"), extra && extra.badge),
+    el("div", { class: "meta-row" }, el("strong", {}, KIND[d.kind] || "Memory"), extra && extra.badge),
     el("div", { class: "mono muted" }, [d.name, when, new Date(d.created_at).toLocaleDateString()].filter(Boolean).join(" · ")),
     extra && extra.who,
     d.body ? el("div", { class: "txt" }, d.body) : null,
@@ -595,8 +595,8 @@ function contributionCard(d, urls, extra) {
 /* ----- public: approved contributions ----- */
 async function loadApproved() {
   const { data, error } = await supa.rpc("approved_contributions");
-  if (error) { subsBox.replaceChildren(small("Contributions couldn't be loaded right now.")); return; }
-  if (!data.length) { subsBox.replaceChildren(small("Nothing here yet. Approved memories, photos and corrections will appear here.")); return; }
+  if (error) { subsBox.replaceChildren(small("Shared memories couldn't be loaded right now.")); return; }
+  if (!data.length) { subsBox.replaceChildren(small("Nothing here yet. Be the first to share a memory of Brian and the band.")); return; }
   const urls = await signedUrls(data.flatMap(d => d.photos || []));
   subsBox.replaceChildren(...data.map(d => contributionCard(d, urls)));
 }
@@ -607,7 +607,7 @@ form.addEventListener("submit", async ev => {
   ev.preventDefault();
   if (!supa) return;
   const v = id => $(id).value.trim();
-  if ($("c-website").value) { form.reset(); statusEl.textContent = "Thank you. Your contribution is waiting for review."; return; }
+  if ($("c-website").value) { form.reset(); statusEl.textContent = "Thank you for sharing. It will appear here once the archive's editor has read it."; return; }
   const name = v("c-name"), email = v("c-email"), body = v("c-text"), lnk = v("c-link");
   const files = [...($("c-files").files || [])];
   const problem = !name ? "Please add your name."
@@ -634,7 +634,7 @@ form.addEventListener("submit", async ev => {
       link: lnk || null, photos, consent: true });
     if (error) throw new Error("That didn't send.");
     form.reset();
-    statusEl.textContent = "Thank you. Your contribution is waiting for review and will appear here once it's approved.";
+    statusEl.textContent = "Thank you for sharing. It will appear here once the archive's editor has read it.";
   } catch (e) {
     statusEl.textContent = (e && e.message ? e.message + " " : "") + "Your text is still here; please try again in a moment.";
   } finally { sendBtn.disabled = false; }
@@ -707,7 +707,7 @@ if (!supa) {
   const box = $("give-elsewhere");
   box.hidden = false;
   $("give-elsewhere-link").setAttribute("href", PUBLIC_SITE + "#contribute");
-  subsBox.replaceChildren(small("Approved contributions are shown on the public archive site."));
+  subsBox.replaceChildren(small("Shared memories are shown on the public archive site."));
   $("adm-unavailable").hidden = false;
 } else {
   form.hidden = false;
