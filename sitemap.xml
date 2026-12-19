@@ -1,4 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://booglerizers.com/</loc><lastmod>2026-12-19</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://booglerizers.com/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://booglerizers.com/img/1997-at-home-cover-website-thumbnail-enlarged-4x.jpg</image:loc></image:image>
+    <image:image><image:loc>https://booglerizers.com/img/c2000-green-man-review-extra-crispy-scan-enlarged-2x.jpg</image:loc></image:image>
+    <image:image><image:loc>https://booglerizers.com/img/c2003-website-bio-graphic-enlarged-2x.jpg</image:loc></image:image>
+    <image:image><image:loc>https://booglerizers.com/img/c2003-website-home-graphic-enlarged-2x.jpg</image:loc></image:image>
+    <image:image><image:loc>https://booglerizers.com/img/c2003-website-live-collage-jersey-shore-jazz-blues-festival-enlarged-2x.jpg</image:loc></image:image>
+    <image:image><image:loc>https://booglerizers.com/img/c2003-website-part-timers-photo-enlarged-2x.jpg</image:loc></image:image>
+    <image:image><image:loc>https://booglerizers.com/img/c2003-website-photos-page-image-enlarged-2x.jpg</image:loc></image:image>
+    <image:image><image:loc>https://booglerizers.com/img/c2004-website-mp3s-graphic-enlarged-2x.jpg</image:loc></image:image>
+    <image:image><image:loc>https://booglerizers.com/img/c2005-website-band-photo-boys-enlarged-3x.jpg</image:loc></image:image>
+    <image:image><image:loc>https://booglerizers.com/img/c2005-website-live-indoor-venue-possibly-water-wheel-cafe-enlarged-3x.jpg</image:loc></image:image>
+    <image:image><image:loc>https://booglerizers.com/img/c2008-website-main-band-photo-unframed-enlarged-2x.jpg</image:loc></image:image>
+    <image:image><image:loc>https://booglerizers.com/img/c2008-website-member-portrait-bob-gainey-unframed-enlarged-4x.jpg</image:loc></image:image>
+    <image:image><image:loc>https://booglerizers.com/img/c2008-website-member-portrait-brian-maloy-unframed-enlarged-4x.jpg</image:loc></image:image>
+    <image:image><image:loc>https://booglerizers.com/img/c2008-website-member-portrait-gerry-yoselevich-unframed-enlarged-4x.jpg</image:loc></image:image>
+    <image:image><image:loc>https://booglerizers.com/img/c2008-website-member-portrait-jay-nolan-unframed-enlarged-4x.jpg</image:loc></image:image>
+    <image:image><image:loc>https://booglerizers.com/img/c2008-website-member-portrait-richard-dipaolo-unframed-enlarged-4x.jpg</image:loc></image:image>
+    <image:image><image:loc>https://booglerizers.com/img/extra-crispy-cover-720.jpg</image:loc></image:image>
+    <image:image><image:loc>https://booglerizers.com/img/ironbound-blues-cover-720.jpg</image:loc></image:image>
+    <image:image><image:loc>https://booglerizers.com/img/og-band-2008.jpg</image:loc></image:image>
+    <image:image><image:loc>https://booglerizers.com/img/undated-waterwheel-live-cover-website-thumbnail-enlarged-4x.jpg</image:loc></image:image>
+  </url>
 </urlset>
