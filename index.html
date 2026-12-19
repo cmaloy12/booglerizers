@@ -202,12 +202,17 @@ textarea { min-height: 120px; resize: vertical; }
 .btn { font: inherit; font-family: var(--font-body); font-size: var(--step-0); font-weight: 600; background: var(--accent); color: var(--accent-ink); border: 0; padding: 12px 24px; min-height: 48px; border-radius: 4px; cursor: pointer; justify-self: start; }
 .btn-alt { background: transparent; color: var(--accent); border: 2px solid var(--accent); padding: 10px 22px; }
 a.btn { display: inline-flex; align-items: center; text-decoration: none; }
-.remember { padding-block: 32px 8px; }
-.remember-box { border: 2px solid var(--accent); background: var(--sheet); border-radius: 6px; padding: 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: center; }
-.remember-box.with-playlist { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.tribute { background: var(--ink); color: var(--paper); padding-block: 28px; scroll-margin-top: 84px; }
+.tribute-grid { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px 32px; align-items: center; }
+.tribute-grid.with-playlist { grid-template-columns: auto minmax(0, 1.1fr) minmax(0, 1fr); }
+.tribute-photo { width: 244px; height: auto; max-width: 100%; border: 3px solid var(--paper); border-radius: 4px; }
+.tribute .btn-alt { color: var(--paper); border-color: var(--paper); }
+.tribute a:not(.btn) { color: var(--paper); }
+.listen { display: grid; gap: 8px; }
+.listen p { font-size: var(--step--1); }
 .remember-text { display: grid; gap: 14px; max-width: 62ch; }
-.remember-text h2 { font-size: var(--step-2); }
-.remember-text p { font-size: var(--step-1); line-height: 1.5; }
+.remember-text h2 { font-size: var(--step-3); }
+.remember-text p { font-size: var(--step-1); line-height: 1.5; max-width: 52ch; }
 .remember-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .playlist { width: 100%; height: 352px; border: 0; border-radius: 12px; }
 .btn[disabled] { opacity: 0.55; cursor: not-allowed; }
@@ -245,10 +250,13 @@ footer .wrap { padding-block: 24px 40px; font-size: var(--step--1); color: var(-
 
 /* Tablets: photo goes under the name so the name keeps its size. */
 @media (max-width: 64em) {
+  .tribute-grid.with-playlist { grid-template-columns: auto minmax(0, 1fr); }
+  .tribute-grid.with-playlist .listen { grid-column: 1 / -1; }
   .mast-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 47.5em) {
-  .remember-box, .remember-box.with-playlist { grid-template-columns: minmax(0, 1fr); padding: 18px; }
+  .tribute-grid, .tribute-grid.with-playlist { grid-template-columns: minmax(0, 1fr); }
+  .tribute-photo { width: 200px; }
   nav.rail { position: static; }
   nav.rail a.cta { margin-left: 0; }
   .rail-sep { display: none; }
@@ -275,6 +283,21 @@ html { scroll-behavior: smooth; }
   </div>
 </nav>
 
+<section class="tribute" id="remember" aria-labelledby="remember-title">
+  <div class="wrap tribute-grid with-playlist">
+    <img class="tribute-photo" src="img/c2008-website-member-portrait-brian-maloy-unframed-enlarged-4x.jpg" width="488" height="272" alt="Brian Maloy, photo from the band's website, about 2008">
+    <div class="remember-text">
+      <h2 id="remember-title">Remembering Brian Maloy</h2>
+      <p>Brian Maloy, a founding member of The Booglerizers, passed away in December 2026. If you knew him, played music with him or came to the shows, please share a memory of him, or suggest a song to play at his remembrance.</p>
+      <div class="remember-actions">
+        <a class="btn" href="#contribute" data-kind="memory">Share a memory of Brian</a>
+        <a class="btn btn-alt" href="#contribute" data-kind="song">Suggest a song for Brian</a>
+      </div>
+    </div>
+    <div class="listen"><iframe class="playlist" title="Songs for Brian's remembrance (Spotify playlist)" src="https://open.spotify.com/embed/playlist/0M8X4e7vRGPq9TRFpoIVEY?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe><p>Songs for Brian. <a href="https://open.spotify.com/playlist/0M8X4e7vRGPq9TRFpoIVEY" target="_blank" rel="noopener">Open the playlist in Spotify</a></p></div>
+  </div>
+</section>
+
 <header class="mast">
   <div class="wrap mast-grid">
     <div class="mast-text">
@@ -286,19 +309,6 @@ html { scroll-behavior: smooth; }
 </header>
 
 <main class="wrap" id="main" tabindex="-1">
-  <section data-view="main" id="remember" class="remember">
-    <div class="remember-box">
-      <div class="remember-text">
-        <h2>Remembering Brian Maloy</h2>
-        <p>Brian Maloy, a founding member of The Booglerizers, passed away in December 2026. If you knew him, played music with him or came to the shows, please share a memory of him, or suggest a song to play at his remembrance.</p>
-        <div class="remember-actions">
-          <a class="btn" href="#contribute" data-kind="memory">Share a memory of Brian</a>
-          <a class="btn btn-alt" href="#contribute" data-kind="song">Suggest a song for Brian</a>
-        </div>
-      </div>
-      
-    </div>
-  </section>
   <section data-view="main" id="members">
     <div class="sec-head"><h2>The Band</h2></div>
     <div class="people" id="people-members"><article class="person" id="person-1"><div class="ph"><img src="img/c2008-website-member-portrait-richard-dipaolo-unframed-enlarged-4x.jpg" alt="Richard DiPaolo, photo from the band website" loading="lazy"></div><div class="bd"><div class="label">founding member</div><h3>Richard DiPaolo</h3><div class="inst">vocals, guitar, harmonica, kazoo, jug</div><div class="mono muted">c. 1997–2017+</div><div class="meta-row"></div></div></article><article class="person" id="person-2"><div class="ph"><img src="img/c2008-website-member-portrait-brian-maloy-unframed-enlarged-4x.jpg" alt="Brian Maloy, photo from the band website" loading="lazy"></div><div class="bd"><div class="label">founding member</div><h3>Brian Maloy</h3><div class="inst">mandolin, acoustic guitar (flatpick/fingerpick), banjolin, electric guitar, vocals</div><div class="mono muted">c. 2000–2011</div><div class="meta-row"></div></div></article><article class="person" id="person-3"><div class="ph"><img src="img/c2008-website-member-portrait-jay-nolan-unframed-enlarged-4x.jpg" alt="Jay Nolan, photo from the band website" loading="lazy"></div><div class="bd"><div class="label">founding member</div><h3>Jay Nolan</h3><div class="inst">harmonica</div><div class="mono muted">c. 2000–2011</div><p class="enl">This photo from the band site shows two people; which one is Jay isn't known.</p><div class="meta-row"></div></div></article><article class="person" id="person-4"><div class="ph"><img src="img/c2008-website-member-portrait-bob-gainey-unframed-enlarged-4x.jpg" alt="Bob Gainey, photo from the band website" loading="lazy"></div><div class="bd"><div class="label">member</div><h3>Bob Gainey</h3><div class="inst">drums, snare, washboard, spoons, thimbles, vocals</div><div class="mono muted">c. 2000–2011</div><div class="meta-row"></div></div></article><article class="person" id="person-5"><div class="ph"><img src="img/c2008-website-member-portrait-gerry-yoselevich-unframed-enlarged-4x.jpg" alt="Gerry Yoselevich, photo from the band website" loading="lazy"></div><div class="bd"><div class="label">member</div><h3>Gerry Yoselevich</h3><div class="inst">tuba, trombone (T-bone), bass trumpet</div><div class="mono muted">c. 2000–2011</div><div class="meta-row"></div></div></article><article class="person" id="person-10"><div class="ph"><img src="img/placeholder-person.svg" alt="No photo of Franco Price yet (placeholder silhouette)"></div><div class="bd"><div class="label">member</div><h3>Franco Price</h3><div class="inst">clarinet, alto sax, soprano sax, tenor sax, electric guitar, flute</div><div class="mono muted">c. 2003-2005</div><p class="enl">No photo of Franco yet. <a href="#contribute">Have one?</a></p><div class="meta-row"></div></div></article></div>
