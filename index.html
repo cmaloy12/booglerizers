@@ -137,6 +137,7 @@ blockquote { margin: 0; padding-left: 16px; border-left: 3px solid var(--accent)
 .person .bd { padding: 14px; display: grid; gap: 6px; align-content: start; }
 .person .inst { font-size: var(--step--1); }
 .group-label { margin: 28px 0 12px; }
+.intro { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 32px; align-items: start; }
 .band-photo { margin: 0; display: grid; gap: 8px; }
 .band-photo img { width: auto; height: auto; max-width: 100%; border: 1px solid var(--rule); background: var(--sheet); }
 .enl { font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); }
@@ -215,6 +216,7 @@ footer { margin-top: 64px; border-top: 3px solid var(--ink); }
 footer .wrap { padding-block: 24px 40px; font-size: var(--step--1); color: var(--muted); display: grid; gap: 6px; }
 
 @media (max-width: 760px) {
+  .intro { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .story, .contrib { grid-template-columns: minmax(0, 1fr); }
   .tl-item { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .record { grid-template-columns: minmax(0, 1fr); }
@@ -241,6 +243,7 @@ html { scroll-behavior: smooth; }
     <div class="label">Community archive · New Jersey · est. before 1997</div>
     <h1>The <span>Boogler</span>izers</h1>
     <p class="tagline">Acoustic blues, ragtime and jug-band music: fingerstyle guitar, mandolin, harmonica, washboard and a tuba at the bottom of the sound.</p>
+    <div class="intro">
     <figure class="band-photo" id="band-photo"><img src="img/c2008-website-main-band-photo-unframed.jpg" width="473" height="217" alt="The Booglerizers, five members posing with mandolin and archtop guitar, c. 2008"><figcaption class="meta-row"><span class="mono muted">The band, c. 2008 · from the band's website</span></figcaption></figure>
     <section id="about" class="about">
       <h2>About this archive</h2>
@@ -255,6 +258,7 @@ html { scroll-behavior: smooth; }
       </div>
       </details>
     </section>
+    </div>
     <div class="tally" id="tally"><div><b>11</b><span class="label">people</span></div><div><b>4</b><span class="label">records</span></div><div><b>15</b><span class="label">events</span></div><div><b>15</b><span class="label">images</span></div><div><b>16</b><span class="label">videos</span></div><div><b>22</b><span class="label">sources</span></div></div>
   </div>
 </header>
