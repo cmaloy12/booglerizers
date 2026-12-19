@@ -73,6 +73,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .tagline { font-size: var(--step-1); max-width: 46ch; }
 .disclaimer { font-size: var(--step--1); color: var(--muted); max-width: 70ch; }
 .about { max-width: 70ch; display: grid; gap: 8px; padding-block: 0; }
+.more summary { cursor: pointer; color: var(--accent); font-size: var(--step--1); width: max-content; max-width: 100%; list-style: none; text-decoration: underline; text-underline-offset: 2px; }
+.more summary::-webkit-details-marker { display: none; }
+.more summary::after { content: " \25B8"; display: inline-block; text-decoration: none; }
+.more[open] summary::after { content: " \25BE"; }
+.more .when-open, .more[open] .when-closed { display: none; }
+.more[open] .when-open { display: inline; }
+.more-body { display: grid; gap: 8px; margin-top: 8px; }
 .about h2 { font-family: var(--font-mono); font-weight: 400; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
 .faq { display: grid; gap: 22px; max-width: 70ch; }
 .faq article { display: grid; gap: 6px; }
@@ -109,7 +116,7 @@ section { padding-block: 56px 8px; scroll-margin-top: 56px; }
 .story { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 32px; align-items: start; }
 .story .prose { display: grid; gap: 14px; max-width: 64ch; }
 .story figure { margin: 0; display: grid; gap: 8px; }
-.story figure img { width: 100%; border: 1px solid var(--rule); }
+.story figure img { width: 100%; height: auto; border: 1px solid var(--rule); }
 blockquote { margin: 0; padding-left: 16px; border-left: 3px solid var(--accent); font-style: italic; }
 .cite { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); font-style: normal; }
 
@@ -130,8 +137,8 @@ blockquote { margin: 0; padding-left: 16px; border-left: 3px solid var(--accent)
 .person .bd { padding: 14px; display: grid; gap: 6px; align-content: start; }
 .person .inst { font-size: var(--step--1); }
 .group-label { margin: 28px 0 12px; }
-.band-photo { margin: 0 0 28px; display: grid; gap: 8px; }
-.band-photo img { width: 100%; max-width: 100%; border: 1px solid var(--rule); background: var(--sheet); }
+.band-photo { margin: 0; display: grid; gap: 8px; }
+.band-photo img { width: 100%; height: auto; max-width: 100%; border: 1px solid var(--rule); background: var(--sheet); }
 .enl { font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); }
 
 /* Records */
@@ -225,14 +232,20 @@ html { scroll-behavior: smooth; }
     <div class="label">Community archive · New Jersey · est. before 1997</div>
     <h1>The <span>Boogler</span>izers</h1>
     <p class="tagline">Acoustic blues, ragtime and jug-band music: fingerstyle guitar, mandolin, harmonica, washboard and a tuba at the bottom of the sound.</p>
+    <figure class="band-photo" id="band-photo"><img src="img/c2008-website-main-band-photo-unframed-enlarged-2x.jpg" width="946" height="434" alt="The Booglerizers, five members posing with mandolin and archtop guitar, c. 2008"><figcaption class="meta-row"><span class="mono muted">The band, c. 2008 · from the band's website · M-000007</span><span class="enl">Enlarged for display from a 517×242 px original <button class="cbtn" type="button">View original</button></span></figcaption></figure>
     <section id="about" class="about">
       <h2>About this archive</h2>
       <p>The Booglerizers were founded by Richard DiPaolo, Brian Maloy and Jay Nolan. Richard and Brian were best friends, and their friendship was at the heart of the band.</p>
+      <details class="more" id="about-more">
+      <summary><span class="when-closed">Read more about this archive</span><span class="when-open">Show less</span></summary>
+      <div class="more-body">
       <p>Dan DiPaolo, Richard's son, designed the band's original website. When booglerizers.com went offline, much of what you see here was recovered from his work through the Internet Archive.</p>
       <p>After Brian passed in December 2026, his son Chris Maloy brought the site back as a home for the band's music and for the memories of everyone who played with them, booked them or came to the shows.</p>
       <p>Richard still performs solo around New Jersey. <a href="https://www.facebook.com/richard.dipaolo.3/" rel="noopener" target="_blank">Follow Richard on Facebook</a> for upcoming shows.</p>
+      <p class="disclaimer">Every fact on this site links to its source; anything unproven is marked <span class="badge b-lead">lead</span> until someone can confirm it. If you were there, played with them, or have photos, please <a href="#contribute">share a memory</a>.</p>
+      </div>
+      </details>
     </section>
-    <p class="disclaimer">Every fact below links to its source; anything unproven is marked <span class="badge b-lead">lead</span> until someone can confirm it. If you were there, played with them, or have photos, please <a href="#contribute">share a memory</a>.</p>
     <div class="tally" id="tally"><div><b>11</b><span class="label">people</span></div><div><b>4</b><span class="label">records</span></div><div><b>15</b><span class="label">events</span></div><div><b>15</b><span class="label">images</span></div><div><b>16</b><span class="label">videos</span></div><div><b>22</b><span class="label">sources</span></div></div>
   </div>
 </header>
@@ -249,7 +262,6 @@ html { scroll-behavior: smooth; }
 <main class="wrap">
   <section data-view="main" id="members">
     <div class="sec-head"><h2>The Band</h2><p>Names are paired with photos only where the band's own site labelled them. Spellings vary between sources; every variant is kept.</p></div>
-    <figure class="band-photo" id="band-photo"><img src="img/c2008-website-main-band-photo-unframed-enlarged-2x.jpg" width="946" height="434" alt="The Booglerizers, five members posing with mandolin and archtop guitar, c. 2008"><figcaption class="meta-row"><span class="mono muted">The band, c. 2008 · from the band's website · M-000007</span><span class="enl">Enlarged for display from a 517×242 px original <button class="cbtn" type="button">View original</button></span></figcaption></figure>
     <div class="people" id="people-members"><article class="person" id="person-1"><div class="ph"><img src="img/c2008-website-member-portrait-richard-dipaolo-unframed-enlarged-4x.jpg" alt="Richard DiPaolo, photo from the band website" loading="lazy"></div><div class="bd"><div class="label">founding member</div><h3>Richard DiPaolo</h3><div class="inst">vocals, guitar, harmonica, kazoo, jug</div><div class="mono muted">c. 1997–2017+</div><div class="muted" style="font-size:0.8rem">Also spelled: Richie; Richard Di Paolo; Richard Dipaolo</div><p class="muted" style="font-size:0.85rem">Songwriter of the originals; handles bookings; art direction on Extra Crispy</p><div class="meta-row"></div></div></article><article class="person" id="person-2"><div class="ph"><img src="img/c2008-website-member-portrait-brian-maloy-unframed-enlarged-4x.jpg" alt="Brian Maloy, photo from the band website" loading="lazy"></div><div class="bd"><div class="label">founding member</div><h3>Brian Maloy</h3><div class="inst">mandolin, acoustic guitar (flatpick/fingerpick), banjolin, electric guitar, vocals</div><div class="mono muted">c. 2000–2011</div><div class="muted" style="font-size:0.8rem">Also spelled: Brian Malloy</div><p class="muted" style="font-size:0.85rem">Spelled 'Malloy' in Green Man Review; 'Maloy' on band site</p><div class="meta-row"></div></div></article><article class="person" id="person-3"><div class="ph"><img src="img/c2008-website-member-portrait-jay-nolan-unframed-enlarged-4x.jpg" alt="Jay Nolan, photo from the band website" loading="lazy"></div><div class="bd"><div class="label">founding member</div><h3>Jay Nolan</h3><div class="inst">harmonica</div><div class="mono muted">c. 2000–2011</div><p class="enl">This photo from the band site shows two people; which one is Jay isn't known.</p><div class="meta-row"></div></div></article><article class="person" id="person-4"><div class="ph"><img src="img/c2008-website-member-portrait-bob-gainey-unframed-enlarged-4x.jpg" alt="Bob Gainey, photo from the band website" loading="lazy"></div><div class="bd"><div class="label">member</div><h3>Bob Gainey</h3><div class="inst">drums, snare, washboard, spoons, thimbles, vocals</div><div class="mono muted">c. 2000–2011</div><div class="muted" style="font-size:0.8rem">Also spelled: Bob Gainer</div><p class="muted" style="font-size:0.85rem">Spelled 'Gainer' in Green Man Review; 'Gainey' on band site</p><div class="meta-row"></div></div></article><article class="person" id="person-5"><div class="ph"><img src="img/c2008-website-member-portrait-gerry-yoselevich-unframed-enlarged-4x.jpg" alt="Gerry Yoselevich, photo from the band website" loading="lazy"></div><div class="bd"><div class="label">member</div><h3>Gerry Yoselevich</h3><div class="inst">tuba, trombone (T-bone), bass trumpet</div><div class="mono muted">c. 2000–2011</div><div class="muted" style="font-size:0.8rem">Also spelled: Gerry Yoselivich; Gerry YOSELEVICH</div><p class="muted" style="font-size:0.85rem">Site uses both 'Yoselevich' and 'Yoselivich'</p><div class="meta-row"></div></div></article><article class="person" id="person-10"><div class="ph"><img src="img/placeholder-person.svg" alt="No photo of Franco Price yet (placeholder silhouette)"></div><div class="bd"><div class="label">member</div><h3>Franco Price</h3><div class="inst">clarinet, alto sax, soprano sax, tenor sax, electric guitar, flute</div><div class="mono muted">c. 2003-2005</div><p class="enl">Placeholder: no photo of Franco has been found yet. <a href="#contribute">Have one?</a></p><p class="muted" style="font-size:0.85rem">Described as multi-instrumentalist in early bio</p><div class="meta-row"></div></div></article></div>
   </section>
   <section data-view="main" id="videos">
