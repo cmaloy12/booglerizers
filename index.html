@@ -141,7 +141,7 @@ p, figcaption, .lead { text-wrap: pretty; }
 .person .inst { font-size: var(--step--1); }
 .group-label { margin: 28px 0 12px; }
 .band-photo { margin: 0; display: grid; gap: 8px; }
-.band-photo img { width: auto; height: auto; max-width: 100%; border: 1px solid var(--rule); background: var(--sheet); }
+.band-photo img { width: 590px; height: auto; max-width: 100%; border: 1px solid var(--rule); background: var(--sheet); }
 .enl { font-family: var(--font-mono); font-size: var(--step-small); color: var(--muted); }
 
 /* Records */
@@ -263,7 +263,7 @@ html { scroll-behavior: smooth; }
       <h1>The <span>Boogler</span>izers</h1>
       <p class="tagline">New Jersey acoustic blues, ragtime and jug-band music: fingerstyle guitar, mandolin, harmonica, washboard and a tuba at the bottom of the sound.</p>
     </div>
-    <figure class="band-photo" id="band-photo"><img src="img/c2008-website-main-band-photo-unframed.jpg" fetchpriority="high" width="473" height="217" alt="The Booglerizers, five members posing with mandolin and archtop guitar, c. 2008"></figure>
+    <figure class="band-photo" id="band-photo"><img src="img/c2008-website-main-band-photo-unframed.jpg" srcset="img/c2008-website-main-band-photo-unframed.jpg 473w, img/c2008-website-main-band-photo-unframed-enlarged-2x.jpg 946w" sizes="(max-width: 64em) 100vw, 590px" fetchpriority="high" width="473" height="217" alt="The Booglerizers, five members posing with mandolin and archtop guitar, c. 2008"></figure>
   </div>
 </header>
 
@@ -489,7 +489,7 @@ function enlNote(p) {
 }
 const band = ARCHIVE.photos.find(p => /five members/i.test(p.title));
 if (band) document.getElementById("band-photo").append(
-  el("img", { src: band.native_src || band.src, fetchpriority: "high", width: band.native_w || band.w, height: band.native_h || band.h, alt: "The Booglerizers, five members posing with mandolin and archtop guitar, c. 2008" }));
+  el("img", { src: band.native_src || band.src, srcset: band.native_src ? `${band.native_src} ${band.native_w}w, ${band.src} ${band.w}w` : null, sizes: "(max-width: 64em) 100vw, 590px", fetchpriority: "high", width: band.native_w || band.w, height: band.native_h || band.h, alt: "The Booglerizers, five members posing with mandolin and archtop guitar, c. 2008" }));
 const hero = ARCHIVE.photos.find(p => /washboard/i.test(p.title)) || ARCHIVE.photos[0];
 if (hero) document.getElementById("story-fig").append(
   el("img", { src: hero.src, width: hero.w, height: hero.h, alt: hero.title, loading: "lazy" }),
