@@ -80,9 +80,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .faq { display: grid; gap: 22px; max-width: 70ch; }
 .faq article { display: grid; gap: 6px; }
 .faq h3 { font-size: var(--step-1); }
-.tally { display: flex; flex-wrap: wrap; gap: 8px 22px; }
-.tally div { display: flex; gap: 6px; align-items: baseline; }
-.tally b { font-family: var(--font-display); font-weight: 400; font-size: var(--step-1); font-variant-numeric: tabular-nums; }
 
 /* Section rail */
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
@@ -265,7 +262,6 @@ html { scroll-behavior: smooth; }
     <div class="mast-text">
       <h1>The <span>Boogler</span>izers</h1>
       <p class="tagline">New Jersey acoustic blues, ragtime and jug-band music: fingerstyle guitar, mandolin, harmonica, washboard and a tuba at the bottom of the sound.</p>
-      <div class="tally" id="tally"><div><b>11</b><span class="label">people</span></div><div><b>4</b><span class="label">records</span></div><div><b>15</b><span class="label">events</span></div><div><b>15</b><span class="label">images</span></div><div><b>16</b><span class="label">videos</span></div><div><b>22</b><span class="label">sources</span></div></div>
     </div>
     <figure class="band-photo" id="band-photo"><img src="img/c2008-website-main-band-photo-unframed.jpg" fetchpriority="high" width="473" height="217" alt="The Booglerizers, five members posing with mandolin and archtop guitar, c. 2008"></figure>
   </div>
@@ -472,13 +468,9 @@ function fmtDate(d, p) {
 
 /* ---------- render archive ---------- */
 // The build pre-renders these for crawlers that don't run JavaScript; clear them so the script draws them fresh.
-["built", "tally", "band-photo", "story-fig", "tl", "people-members", "people-others", "recs", "pics", "vids", "src-body", "leads"]
+["built", "band-photo", "story-fig", "tl", "people-members", "people-others", "recs", "pics", "vids", "src-body", "leads"]
   .forEach(id => document.getElementById(id)?.replaceChildren());
 document.getElementById("built").textContent = ARCHIVE.built;
-const t = document.getElementById("tally");
-[["people", ARCHIVE.people.length], ["records", ARCHIVE.releases.length], ["events", ARCHIVE.events.length],
- ["images", ARCHIVE.photos.length], ["videos", ARCHIVE.videos.length], ["sources", ARCHIVE.sources.length]]
-  .forEach(([k, v]) => t.append(el("div", {}, el("b", {}, v), el("span", { class: "label" }, k))));
 
 const viewerEl = document.getElementById("viewer");
 function openViewer(src, alt, ...capNodes) {
