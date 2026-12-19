@@ -69,31 +69,25 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 /* Masthead */
 .mast { border-bottom: 3px solid var(--ink); background: var(--sheet); }
-.mast .wrap { padding-block: 40px 28px; display: grid; gap: 18px; }
-.mast h1 { font-family: var(--font-display); font-weight: 400; font-size: var(--step-4); line-height: 0.95; letter-spacing: -0.01em; }
+.mast .wrap { padding-block: 24px 22px; }
+.mast-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 40px; align-items: center; }
+.mast-text { display: grid; gap: 14px; align-content: center; }
+.mast h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.3rem, 5vw, 3.6rem); line-height: 0.95; letter-spacing: -0.01em; }
 .mast h1 span { color: var(--accent); }
-.tagline { font-size: var(--step-1); max-width: 46ch; }
+.tagline { font-size: var(--step-0); max-width: 44ch; }
 .disclaimer { font-size: var(--step--1); color: var(--muted); max-width: 70ch; }
-.about { max-width: 70ch; display: grid; gap: 8px; padding-block: 0; }
-.more summary { cursor: pointer; color: var(--accent); font-size: var(--step-0); padding-block: 10px; min-height: 44px; width: max-content; max-width: 100%; list-style: none; text-decoration: underline; text-underline-offset: 2px; }
-.more summary::-webkit-details-marker { display: none; }
-.more summary::after { content: ""; display: inline-block; width: 0.4em; height: 0.4em; margin-left: 0.45em; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-0.12em) rotate(-45deg); transition: transform 0.15s ease-out; }
-.more[open] summary::after { transform: translateY(-0.25em) rotate(45deg); }
-.more .when-open, .more[open] .when-closed { display: none; }
-.more[open] .when-open { display: inline; }
-.more-body { display: grid; gap: 8px; margin-top: 8px; }
-.about h2 { font-family: var(--font-mono); font-weight: 400; font-size: var(--step-small); text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
+.about-body { display: grid; gap: 14px; max-width: 65ch; }
 .faq { display: grid; gap: 22px; max-width: 70ch; }
 .faq article { display: grid; gap: 6px; }
 .faq h3 { font-size: var(--step-1); }
 .tally { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 .tally div { display: flex; gap: 6px; align-items: baseline; }
-.tally b { font-family: var(--font-display); font-weight: 400; font-size: var(--step-2); font-variant-numeric: tabular-nums; }
+.tally b { font-family: var(--font-display); font-weight: 400; font-size: var(--step-1); font-variant-numeric: tabular-nums; }
 
 /* Section rail */
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
 nav.rail { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--rule); }
-nav.rail .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; padding-block: 6px; }
+nav.rail .wrap { max-width: 1320px; display: flex; flex-wrap: wrap; align-items: center; gap: 2px; padding-block: 6px; }
 nav.rail a { font-family: var(--font-body); font-size: var(--step-0); font-weight: 600; color: var(--ink); text-decoration: none; padding: 10px 10px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 4px; white-space: nowrap; }
 nav.rail a:hover { background: var(--sheet); }
 nav.rail a.cta { background: var(--accent); color: var(--accent-ink); margin-left: auto; }
@@ -149,7 +143,6 @@ p, figcaption, .lead { text-wrap: pretty; }
 .person .bd { padding: 14px; display: grid; gap: 6px; align-content: start; }
 .person .inst { font-size: var(--step--1); }
 .group-label { margin: 28px 0 12px; }
-.intro { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 32px; align-items: start; }
 .band-photo { margin: 0; display: grid; gap: 8px; }
 .band-photo img { width: auto; height: auto; max-width: 100%; border: 1px solid var(--rule); background: var(--sheet); }
 .enl { font-family: var(--font-mono); font-size: var(--step-small); color: var(--muted); }
@@ -240,7 +233,7 @@ footer .wrap { padding-block: 24px 40px; font-size: var(--step--1); color: var(-
   nav.rail { position: static; }
   nav.rail a.cta { margin-left: 0; }
   .rail-sep { display: none; }
-  .intro { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .mast-grid { grid-template-columns: minmax(0, 1fr); }
   .story, .contrib { grid-template-columns: minmax(0, 1fr); }
   .tl-item { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .record { grid-template-columns: minmax(0, 1fr); }
@@ -258,33 +251,19 @@ html { scroll-behavior: smooth; }
   <div class="wrap">
     <a href="#members" data-page="main">The Band</a><a href="#videos" data-page="main">Videos</a><a href="#records" data-page="main">Records</a><a href="#photos" data-page="main">Photos</a><a href="#faq" data-page="main">FAQ</a><a href="#sources" data-page="main">Sources</a>
     <span class="rail-sep" aria-hidden="true"></span>
-    <a href="#history" data-page="history">Story &amp; Timeline</a><a href="#guests" data-page="guests">Guests &amp; Associates</a>
+    <a href="#history" data-page="history">Story &amp; Timeline</a><a href="#guests" data-page="guests">Guests &amp; Associates</a><a href="#about" data-page="about">About</a>
     <a href="#contribute" class="cta" data-page="main">Share a Memory</a>
   </div>
 </nav>
 
 <header class="mast">
-  <div class="wrap">
-    <div class="label">Community archive · New Jersey · est. before 1997</div>
-    <h1>The <span>Boogler</span>izers</h1>
-    <p class="tagline">Acoustic blues, ragtime and jug-band music: fingerstyle guitar, mandolin, harmonica, washboard and a tuba at the bottom of the sound.</p>
-    <div class="intro">
-    <figure class="band-photo" id="band-photo"><img src="img/c2008-website-main-band-photo-unframed.jpg" fetchpriority="high" width="473" height="217" alt="The Booglerizers, five members posing with mandolin and archtop guitar, c. 2008"><figcaption class="meta-row"><span class="mono muted">The band, c. 2008 · from the band's website</span></figcaption></figure>
-    <section id="about" class="about">
-      <h2>About this archive</h2>
-      <p>The Booglerizers were founded by Richard DiPaolo, Brian Maloy and Jay Nolan. Richard and Brian were best friends, and their friendship was at the heart of the band.</p>
-      <details class="more" id="about-more">
-      <summary><span class="when-closed">Read more about this archive</span><span class="when-open">Show less</span></summary>
-      <div class="more-body">
-      <p>Dan DiPaolo, Richard's son, designed the band's original website. When booglerizers.com went offline, much of what you see here was recovered from his work through the Internet Archive.</p>
-      <p>After Brian passed in December 2026, his son Chris Maloy brought the site back as a home for the band's music and for the memories of everyone who played with them, booked them or came to the shows.</p>
-      <p>Richard still performs solo around New Jersey. <a href="https://www.facebook.com/richard.dipaolo.3/" rel="noopener" target="_blank">Follow Richard on Facebook</a> for upcoming shows.</p>
-      <p class="disclaimer">Every fact on this site links to its source; anything unproven is marked <span class="badge b-lead">Not yet confirmed</span> until someone can confirm it. If you were there, played with them, or have photos, please <a href="#contribute">share a memory</a>.</p>
-      </div>
-      </details>
-    </section>
+  <div class="wrap mast-grid">
+    <div class="mast-text">
+      <h1>The <span>Boogler</span>izers</h1>
+      <p class="tagline">New Jersey acoustic blues, ragtime and jug-band music: fingerstyle guitar, mandolin, harmonica, washboard and a tuba at the bottom of the sound.</p>
+      <div class="tally" id="tally"><div><b>11</b><span class="label">people</span></div><div><b>4</b><span class="label">records</span></div><div><b>15</b><span class="label">events</span></div><div><b>15</b><span class="label">images</span></div><div><b>16</b><span class="label">videos</span></div><div><b>22</b><span class="label">sources</span></div></div>
     </div>
-    <div class="tally" id="tally"><div><b>11</b><span class="label">people</span></div><div><b>4</b><span class="label">records</span></div><div><b>15</b><span class="label">events</span></div><div><b>15</b><span class="label">images</span></div><div><b>16</b><span class="label">videos</span></div><div><b>22</b><span class="label">sources</span></div></div>
+    <figure class="band-photo" id="band-photo"><img src="img/c2008-website-main-band-photo-unframed.jpg" fetchpriority="high" width="473" height="217" alt="The Booglerizers, five members posing with mandolin and archtop guitar, c. 2008"><figcaption class="meta-row"><span class="mono muted">The band, c. 2008 · from the band's website</span></figcaption></figure>
   </div>
 </header>
 
@@ -399,6 +378,16 @@ html { scroll-behavior: smooth; }
   <section data-view="history" id="timeline">
     <div class="sec-head"><h2>Timeline</h2><p>Dates are only as precise as the sources. Residencies show the span of evidence, not the real start and end.</p></div>
     <div class="timeline" id="tl"><article class="tl-item" id="ev-1"><div class="tl-date">Mar 24, 1997</div><div class="tl-body"><div class="tl-top"><h3>At Home released</h3></div><p class="small">Debut album, independent release (date per c. 2004 MP3 page; conflicts with 2008 site)</p><div class="meta-row"><span class="src muted">Source: <a href="https://web.archive.org/web/20080827213439/http://www.booglerizers.com/index.htm" target="_blank" rel="noopener">band website, Aug 2008</a></span></div></div></article><article class="tl-item" id="ev-2"><div class="tl-date">Aug 22, 2000</div><div class="tl-body"><div class="tl-top"><h3>The Folk Project HSNOI show #246</h3></div><div class="muted small">The Folk Project (HSNOI series) · NJ</div><p class="small">"friendly trio playing very sly originals in a traditional jugband-blues kinda groove"</p><div class="meta-row"><span class="src muted">Source: <a href="https://folkproject.org/hsnoi-shows/" target="_blank" rel="noopener">The Folk Project</a></span></div></div></article><article class="tl-item" id="ev-3"><div class="tl-date">Sep 12, 2000</div><div class="tl-body"><div class="tl-top"><h3>Extra Crispy released</h3></div><p class="small">13 original songs</p><div class="meta-row"><span class="src muted">Source: <a href="https://www.allmusic.com/album/extra-crispy-mw0000322559" target="_blank" rel="noopener">AllMusic</a></span></div></div></article><article class="tl-item" id="ev-12"><div class="tl-date">c. 2005</div><div class="tl-body"><div class="tl-top"><h3>Knitting Factory performance</h3><span class="badge b-lead">Not yet confirmed</span></div><p class="small">Referenced in project brief; NO supporting source found yet</p><div class="meta-row"><span class="src muted">No source yet</span></div></div></article><article class="tl-item" id="ev-5"><div class="tl-date">2007</div><div class="tl-body"><div class="tl-top"><h3>Ironbound Blues released</h3></div><p class="small">9 originals, 6 covers</p><div class="meta-row"><span class="src muted">Source: <a href="https://web.archive.org/web/20080827213439/http://www.booglerizers.com/index.htm" target="_blank" rel="noopener">band website, Aug 2008</a></span></div></div></article><article class="tl-item" id="ev-6"><div class="tl-date">Feb 2007 – Aug 2011</div><div class="tl-body"><div class="tl-top"><h3>Weekly Friday residency, The Ragin' Cajun</h3></div><div class="muted small">The Ragin' Cajun · Belmar, NJ</div><p class="small">Listed on gig pages from Feb 2007 through Aug 2011 (span of evidence, not exact dates)</p><div class="meta-row"><span class="src muted">Sources: <a href="https://web.archive.org/web/20070224163121/http://www.booglerizers.com/gigs.htm" target="_blank" rel="noopener">band website, Feb 2007</a>; <a href="https://web.archive.org/web/20110819063806/http://www.booglerizers.com/" target="_blank" rel="noopener">band website, Aug 2011</a></span></div></div></article><article class="tl-item" id="ev-4"><div class="tl-date">Feb 10, 2007</div><div class="tl-body"><div class="tl-top"><h3>Concert at Bayonne Library</h3></div><div class="muted small">Bayonne Public Library · Bayonne, NJ</div><p class="small">2-4pm concert</p><div class="meta-row"><span class="src muted">Source: <a href="https://web.archive.org/web/20070224163121/http://www.booglerizers.com/gigs.htm" target="_blank" rel="noopener">band website, Feb 2007</a></span></div></div></article><article class="tl-item" id="ev-8"><div class="tl-date">Jun 9, 2007</div><div class="tl-body"><div class="tl-top"><h3>Milford Music Festival — The Muir House</h3></div><div class="muted small">The Muir House · Milford, PA</div><div class="meta-row"><span class="src muted">Source: <a href="https://web.archive.org/web/20070626101005/http://www.booglerizers.com/gigs.htm" target="_blank" rel="noopener">band website, Jun 2007</a></span></div></div></article><article class="tl-item" id="ev-7"><div class="tl-date">Aug 2008 – Aug 2011</div><div class="tl-body"><div class="tl-top"><h3>Weekly Wednesday residency, 16 Prospect</h3></div><div class="muted small">16 Prospect Wine Bar and Bistro · Westfield, NJ</div><p class="small">Listed Aug 2008 through Aug 2011 (span of evidence)</p><div class="meta-row"><span class="src muted">Sources: <a href="https://web.archive.org/web/20080827213439/http://www.booglerizers.com/index.htm" target="_blank" rel="noopener">band website, Aug 2008</a>; <a href="https://web.archive.org/web/20110819063806/http://www.booglerizers.com/" target="_blank" rel="noopener">band website, Aug 2011</a></span></div></div></article><article class="tl-item" id="ev-9"><div class="tl-date">Aug 20, 2008</div><div class="tl-body"><div class="tl-top"><h3>Busking — Trinity Concerts, NYC</h3></div><div class="muted small">Trinity Concerts (busking) · New York, NY</div><p class="small">Broadway and Wall St, 1-2:30</p><div class="meta-row"><span class="src muted">Source: <a href="https://web.archive.org/web/20080827213439/http://www.booglerizers.com/index.htm" target="_blank" rel="noopener">band website, Aug 2008</a></span></div></div></article><article class="tl-item" id="ev-10"><div class="tl-date">May 2, 2009</div><div class="tl-body"><div class="tl-top"><h3>The Water Wheel Cafe (3-piece)</h3></div><div class="muted small">The Water Wheel Cafe · Milford, PA</div><div class="meta-row"><span class="src muted">Source: <a href="https://web.archive.org/web/20090504143827/http://www.booglerizers.com/" target="_blank" rel="noopener">band website, May 2009</a></span></div></div></article><article class="tl-item" id="ev-14"><div class="tl-date">Jul 2012</div><div class="tl-body"><div class="tl-top"><h3>Performance at 'BHT' (July 2012)</h3><span class="badge b-lead">Not yet confirmed</span></div><p class="small">Video descriptions say 'BHT, July 4, 2012' and 'BHT, July 14, 2012'; 'BHT' not identified.</p><div class="meta-row"><span class="src muted">Source: <a href="https://www.youtube.com/results?search_query=booglerizers" target="_blank" rel="noopener">YouTube</a></span></div></div></article><article class="tl-item" id="ev-15"><div class="tl-date">2014</div><div class="tl-body"><div class="tl-top"><h3>Session at Ruby's (2014)</h3></div><p class="small">'BooGleRiZers at Ruby's 2014' — pre-udu-jam session connected to Frank Giorgini's udu workshop; location not identified.</p><div class="meta-row"><span class="src muted">Source: <a href="https://www.youtube.com/results?search_query=booglerizers" target="_blank" rel="noopener">YouTube</a></span></div></div></article><article class="tl-item" id="ev-11"><div class="tl-date">Aug 12, 2017</div><div class="tl-body"><div class="tl-top"><h3>Salem Roadhouse Cafe</h3></div><div class="muted small">Salem Roadhouse Cafe · Union, NJ</div><p class="small">Benefit for Union County YWCA Domestic Violence program; 'played the Roadhouse before, each time to a full house'</p><div class="meta-row"><span class="src muted">Source: <a href="https://www.uniontownship.com/Calendar.aspx?EID=3322" target="_blank" rel="noopener">Township of Union, NJ</a></span></div></div></article><article class="tl-item" id="ev-13"><div class="tl-date">—</div><div class="tl-body"><div class="tl-top"><h3>McLynn's live videos (uploaded 2008-06)</h3></div><div class="muted small">McLynn's · Springfield, NJ</div><p class="small">Live performance filmed at McLynn's, Springfield NJ; recorded on or before 2008-06-04 (upload date). Exact date unknown.</p><div class="meta-row"><span class="src muted">Source: <a href="https://www.youtube.com/@booglerizers" target="_blank" rel="noopener">YouTube</a></span></div></div></article></div>
+  </section>
+  <section id="about" data-view="about">
+    <div class="sec-head"><h2>About this archive</h2></div>
+    <div class="about-body">
+      <p>The Booglerizers were founded by Richard DiPaolo, Brian Maloy and Jay Nolan. Richard and Brian were best friends, and their friendship was at the heart of the band.</p>
+      <p>Dan DiPaolo, Richard's son, designed the band's original website. When booglerizers.com went offline, much of what you see here was recovered from his work through the Internet Archive.</p>
+      <p>After Brian passed in December 2026, his son Chris Maloy brought the site back as a home for the band's music and for the memories of everyone who played with them, booked them or came to the shows.</p>
+      <p>Richard still performs solo around New Jersey. <a href="https://www.facebook.com/richard.dipaolo.3/" rel="noopener" target="_blank">Follow Richard on Facebook</a> for upcoming shows.</p>
+      <p class="disclaimer">Every fact on this site links to its source; anything unproven is marked <span class="badge b-lead">Not yet confirmed</span> until someone can confirm it. If you were there, played with them, or have photos, please <a href="#contribute">share a memory</a>.</p>
+    </div>
   </section>
   <section id="guests" data-view="guests">
     <div class="sec-head"><h2>Guests &amp; Associates</h2><p>Musicians who recorded or played with the band, and people who helped behind the scenes. Membership is not implied.</p></div>
@@ -621,7 +610,7 @@ for (const l of ARCHIVE.leads) {
 }
 
 /* ---------- pages ---------- */
-const PAGES = { history: "history", guests: "guests", admin: "admin" };
+const PAGES = { history: "history", guests: "guests", about: "about", admin: "admin" };
 function route() {
   let h = decodeURIComponent((location.hash || "").slice(1));
   const qs = new URLSearchParams(location.search);
