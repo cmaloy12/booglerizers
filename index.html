@@ -232,7 +232,7 @@ html { scroll-behavior: smooth; }
     <div class="label">Community archive · New Jersey · est. before 1997</div>
     <h1>The <span>Boogler</span>izers</h1>
     <p class="tagline">Acoustic blues, ragtime and jug-band music: fingerstyle guitar, mandolin, harmonica, washboard and a tuba at the bottom of the sound.</p>
-    <figure class="band-photo" id="band-photo"><img src="img/c2008-website-main-band-photo-unframed-enlarged-2x.jpg" width="946" height="434" alt="The Booglerizers, five members posing with mandolin and archtop guitar, c. 2008"><figcaption class="meta-row"><span class="mono muted">The band, c. 2008 · from the band's website · M-000007</span><span class="enl">Enlarged for display from a 517×242 px original <button class="cbtn" type="button">View original</button></span></figcaption></figure>
+    <figure class="band-photo" id="band-photo"><img src="img/c2008-website-main-band-photo-unframed-enlarged-2x.jpg" width="946" height="434" alt="The Booglerizers, five members posing with mandolin and archtop guitar, c. 2008"><figcaption class="meta-row"><span class="mono muted">The band, c. 2008 · from the band's website</span></figcaption></figure>
     <section id="about" class="about">
       <h2>About this archive</h2>
       <p>The Booglerizers were founded by Richard DiPaolo, Brian Maloy and Jay Nolan. Richard and Brian were best friends, and their friendship was at the heart of the band.</p>
@@ -473,7 +473,7 @@ function enlNote(p) {
 const band = ARCHIVE.photos.find(p => /five members/i.test(p.title));
 if (band) document.getElementById("band-photo").append(
   el("img", { src: band.src, width: band.w, height: band.h, alt: "The Booglerizers, five members posing with mandolin and archtop guitar, c. 2008" }),
-  el("figcaption", { class: "meta-row" }, el("span", { class: "mono muted" }, `The band, c. 2008 · from the band's website · ${band.id}`), enlNote(band)));
+  el("figcaption", { class: "meta-row" }, el("span", { class: "mono muted" }, "The band, c. 2008 · from the band's website")));
 const hero = ARCHIVE.photos.find(p => /washboard/i.test(p.title)) || ARCHIVE.photos[0];
 if (hero) document.getElementById("story-fig").append(
   el("img", { src: hero.src, width: hero.w, height: hero.h, alt: hero.title, loading: "lazy" }),
