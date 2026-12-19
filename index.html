@@ -200,6 +200,16 @@ textarea { min-height: 120px; resize: vertical; }
 .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12em), 1fr)); gap: 12px; align-items: end; }
 .field { min-width: 0; }
 .btn { font: inherit; font-family: var(--font-body); font-size: var(--step-0); font-weight: 600; background: var(--accent); color: var(--accent-ink); border: 0; padding: 12px 24px; min-height: 48px; border-radius: 4px; cursor: pointer; justify-self: start; }
+.btn-alt { background: transparent; color: var(--accent); border: 2px solid var(--accent); padding: 10px 22px; }
+a.btn { display: inline-flex; align-items: center; text-decoration: none; }
+.remember { padding-block: 32px 8px; }
+.remember-box { border: 2px solid var(--accent); background: var(--sheet); border-radius: 6px; padding: 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: center; }
+.remember-box.with-playlist { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.remember-text { display: grid; gap: 14px; max-width: 62ch; }
+.remember-text h2 { font-size: var(--step-2); }
+.remember-text p { font-size: var(--step-1); line-height: 1.5; }
+.remember-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.playlist { width: 100%; height: 352px; border: 0; border-radius: 12px; }
 .btn[disabled] { opacity: 0.55; cursor: not-allowed; }
 .status-line { font-size: var(--step--1); min-height: 1.4em; }
 .notice { font-size: var(--step--1); background: var(--warn-bg); color: var(--ink); padding: 12px 14px; border-left: 3px solid var(--warn); }
@@ -238,6 +248,7 @@ footer .wrap { padding-block: 24px 40px; font-size: var(--step--1); color: var(-
   .mast-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 47.5em) {
+  .remember-box, .remember-box.with-playlist { grid-template-columns: minmax(0, 1fr); padding: 18px; }
   nav.rail { position: static; }
   nav.rail a.cta { margin-left: 0; }
   .rail-sep { display: none; }
@@ -275,6 +286,19 @@ html { scroll-behavior: smooth; }
 </header>
 
 <main class="wrap" id="main" tabindex="-1">
+  <section data-view="main" id="remember" class="remember">
+    <div class="remember-box">
+      <div class="remember-text">
+        <h2>Remembering Brian Maloy</h2>
+        <p>Brian Maloy, a founding member of The Booglerizers, passed away in December 2026. If you knew him, played music with him or came to the shows, please share a memory of him, or suggest a song to play at his remembrance.</p>
+        <div class="remember-actions">
+          <a class="btn" href="#contribute" data-kind="memory">Share a memory of Brian</a>
+          <a class="btn btn-alt" href="#contribute" data-kind="song">Suggest a song for Brian</a>
+        </div>
+      </div>
+      
+    </div>
+  </section>
   <section data-view="main" id="members">
     <div class="sec-head"><h2>The Band</h2></div>
     <div class="people" id="people-members"><article class="person" id="person-1"><div class="ph"><img src="img/c2008-website-member-portrait-richard-dipaolo-unframed-enlarged-4x.jpg" alt="Richard DiPaolo, photo from the band website" loading="lazy"></div><div class="bd"><div class="label">founding member</div><h3>Richard DiPaolo</h3><div class="inst">vocals, guitar, harmonica, kazoo, jug</div><div class="mono muted">c. 1997–2017+</div><div class="meta-row"></div></div></article><article class="person" id="person-2"><div class="ph"><img src="img/c2008-website-member-portrait-brian-maloy-unframed-enlarged-4x.jpg" alt="Brian Maloy, photo from the band website" loading="lazy"></div><div class="bd"><div class="label">founding member</div><h3>Brian Maloy</h3><div class="inst">mandolin, acoustic guitar (flatpick/fingerpick), banjolin, electric guitar, vocals</div><div class="mono muted">c. 2000–2011</div><div class="meta-row"></div></div></article><article class="person" id="person-3"><div class="ph"><img src="img/c2008-website-member-portrait-jay-nolan-unframed-enlarged-4x.jpg" alt="Jay Nolan, photo from the band website" loading="lazy"></div><div class="bd"><div class="label">founding member</div><h3>Jay Nolan</h3><div class="inst">harmonica</div><div class="mono muted">c. 2000–2011</div><p class="enl">This photo from the band site shows two people; which one is Jay isn't known.</p><div class="meta-row"></div></div></article><article class="person" id="person-4"><div class="ph"><img src="img/c2008-website-member-portrait-bob-gainey-unframed-enlarged-4x.jpg" alt="Bob Gainey, photo from the band website" loading="lazy"></div><div class="bd"><div class="label">member</div><h3>Bob Gainey</h3><div class="inst">drums, snare, washboard, spoons, thimbles, vocals</div><div class="mono muted">c. 2000–2011</div><div class="meta-row"></div></div></article><article class="person" id="person-5"><div class="ph"><img src="img/c2008-website-member-portrait-gerry-yoselevich-unframed-enlarged-4x.jpg" alt="Gerry Yoselevich, photo from the band website" loading="lazy"></div><div class="bd"><div class="label">member</div><h3>Gerry Yoselevich</h3><div class="inst">tuba, trombone (T-bone), bass trumpet</div><div class="mono muted">c. 2000–2011</div><div class="meta-row"></div></div></article><article class="person" id="person-10"><div class="ph"><img src="img/placeholder-person.svg" alt="No photo of Franco Price yet (placeholder silhouette)"></div><div class="bd"><div class="label">member</div><h3>Franco Price</h3><div class="inst">clarinet, alto sax, soprano sax, tenor sax, electric guitar, flute</div><div class="mono muted">c. 2003-2005</div><p class="enl">No photo of Franco yet. <a href="#contribute">Have one?</a></p><div class="meta-row"></div></div></article></div>
@@ -317,7 +341,7 @@ html { scroll-behavior: smooth; }
   </section>
 
   <section id="contribute" data-view="main">
-    <div class="sec-head"><h2>Share a Memory</h2><p>Have a story about Brian and the band? A night you were at a gig, a photo, a recording, or something we got wrong. Everything is read by the archive's editor before it appears here.</p></div>
+    <div class="sec-head"><h2>Share a Memory</h2><p>Have a story about Brian and the band? A night you were at a gig, a photo, a recording, a song for his remembrance, or something we got wrong. Everything is read by the archive's editor before it appears here.</p></div>
     <div class="contrib">
       <div>
         <div class="give elsewhere" id="give-elsewhere" hidden>
@@ -335,6 +359,7 @@ html { scroll-behavior: smooth; }
             <label for="c-kind">What are you adding?</label>
             <select id="c-kind">
               <option value="memory">A memory or story</option>
+              <option value="song">A song for Brian's remembrance</option>
               <option value="correction">A correction</option>
               <option value="gig">A gig or event</option>
               <option value="photo">Photos, flyers or clippings</option>
@@ -342,8 +367,12 @@ html { scroll-behavior: smooth; }
               <option value="lead">A lead to follow up</option>
             </select>
           </div>
+          <div class="field" id="c-song-row" hidden>
+            <label for="c-song">Song, and who performs it</label>
+            <input type="text" id="c-song" maxlength="200" placeholder="e.g. Buckets of Rain, Bob Dylan">
+          </div>
           <div class="field">
-            <label for="c-text">Your memory or story</label>
+            <label for="c-text" id="c-text-label">Your memory or story</label>
             <p class="hint" id="c-text-hint">Who, what, when and where. Say how you know: you were there, you took the photo, or you read it in the paper.</p>
             <textarea id="c-text" maxlength="5000" aria-describedby="c-text-hint"></textarea>
           </div>
@@ -631,7 +660,7 @@ route();
 
 /* ---------- contributions (Supabase on the public site) ---------- */
 const PUBLIC_SITE = "https://booglerizers.com/";
-const KIND = { memory: "Memory", correction: "Correction", gig: "Gig or event", photo: "Photos / documents", recording: "Recording or video", lead: "Lead" };
+const KIND = { memory: "Memory", song: "Song for Brian's remembrance", correction: "Correction", gig: "Gig or event", photo: "Photos / documents", recording: "Recording or video", lead: "Lead" };
 const BUCKET = "submissions";
 const $ = id => document.getElementById(id);
 const subsBox = $("subs"), form = $("give"), sendBtn = $("c-send"), statusEl = $("c-status");
@@ -680,6 +709,20 @@ async function loadApproved() {
 }
 
 /* ----- public: submit ----- */
+// "A song for Brian's remembrance" asks for the song and makes the story box optional.
+function showKind() {
+  const song = $("c-kind").value === "song";
+  $("c-song-row").hidden = !song;
+  $("c-text-label").textContent = song ? "Why this song? (optional)" : "Your memory or story";
+  $("c-text-hint").textContent = song ? "A line about what it meant to Brian, or to you." : "Who, what, when and where. Say how you know: you were there, you took the photo, or you read it in the paper.";
+  $("c-link").previousElementSibling.textContent = song ? "Link to the song (optional, e.g. Spotify or YouTube)" : "Link (optional)";
+}
+$("c-kind").addEventListener("change", showKind);
+// The buttons in "Remembering Brian Maloy" open the form ready for a memory or a song.
+document.querySelectorAll("[data-kind]").forEach(a => a.addEventListener("click", () => {
+  $("c-kind").value = a.dataset.kind; showKind();
+  setTimeout(() => (a.dataset.kind === "song" ? $("c-song") : $("c-name")).focus({ preventScroll: true }), 400);
+}));
 $("c-files").addEventListener("change", () => { $("c-consent-row").hidden = !$("c-files").files.length; });
 const safeName = n => n.replace(/[^A-Za-z0-9._-]+/g, "_").slice(-80) || "file";
 form.addEventListener("submit", async ev => {
@@ -687,10 +730,13 @@ form.addEventListener("submit", async ev => {
   if (!supa) return;
   const v = id => $(id).value.trim();
   if ($("c-website").value) { form.reset(); statusEl.textContent = "Thank you for sharing. It will appear here once the archive's editor has read it."; return; }
-  const name = v("c-name"), email = v("c-email"), body = v("c-text"), lnk = v("c-link");
+  const isSong = $("c-kind").value === "song", song = v("c-song");
+  const name = v("c-name"), email = v("c-email"), lnk = v("c-link");
+  const body = isSong && song ? "Song: " + song + (v("c-text") ? "\n\n" + v("c-text") : "") : v("c-text");
   const files = [...($("c-files").files || [])];
   const problem = !name ? "Please add your name."
     : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? "Please add a valid email address so the editor can reach you."
+    : isSong && !song ? "Please add the song's name and who performs it."
     : !body && !files.length ? "Please write a few words about your memory."
     : lnk && !/^https?:\/\//i.test(lnk) ? "Links need to start with http:// or https://."
     : files.length > 6 ? "Please send at most 6 files at a time."
@@ -708,11 +754,15 @@ form.addEventListener("submit", async ev => {
       photos.push(path);
     }
     statusEl.textContent = "Sending…";
-    const { error } = await supa.from("submissions").insert({
-      id, name, email, kind: $("c-kind").value, body, approx_when: v("c-when") || null, place: v("c-where") || null,
-      link: lnk || null, photos, consent: true });
+    const row = { id, name, email, kind: $("c-kind").value, body, approx_when: v("c-when") || null, place: v("c-where") || null,
+      link: lnk || null, photos, consent: true };
+    let { error } = await supa.from("submissions").insert(row);
+    // If the database doesn't know the "song" kind yet, send it as a memory marked as a song suggestion.
+    if (error && error.code === "23514" && row.kind === "song") {
+      ({ error } = await supa.from("submissions").insert({ ...row, kind: "memory", body: "[Song suggestion for Brian's remembrance] " + body }));
+    }
     if (error) throw new Error("That didn't send.");
-    form.reset(); $("c-consent-row").hidden = true;
+    form.reset(); showKind(); $("c-consent-row").hidden = true;
     statusEl.textContent = "Thank you for sharing. It will appear here once the archive's editor has read it.";
   } catch (e) {
     statusEl.textContent = (e && e.message ? e.message + " " : "") + "Your text is still here; please try again in a moment.";
