@@ -205,7 +205,6 @@ textarea { min-height: 120px; resize: vertical; }
 a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 .tribute { background: var(--ink); color: var(--paper); padding-block: 28px; scroll-margin-top: 84px; }
 .tribute-grid { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px 32px; align-items: center; }
-.tribute-grid.with-playlist { grid-template-columns: auto minmax(0, 1.1fr) minmax(0, 1fr); }
 .tribute-photo { width: 244px; height: auto; max-width: 100%; border: 3px solid var(--paper); border-radius: 4px; }
 .tribute .btn-alt { color: var(--paper); border-color: var(--paper); }
 .tribute a:not(.btn) { color: var(--paper); }
@@ -215,7 +214,8 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 .remember-text h2 { font-size: var(--step-3); }
 .remember-text p { font-size: var(--step-1); line-height: 1.5; max-width: 52ch; }
 .remember-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.playlist { width: 100%; height: 352px; border: 0; border-radius: 12px; }
+.mast-media { display: grid; gap: 14px; width: 590px; max-width: 100%; }
+.playlist { width: 100%; height: 152px; border: 0; border-radius: 12px; }
 .btn[disabled] { opacity: 0.55; cursor: not-allowed; }
 .status-line { font-size: var(--step--1); min-height: 1.4em; }
 .notice { font-size: var(--step--1); background: var(--warn-bg); color: var(--ink); padding: 12px 14px; border-left: 3px solid var(--warn); }
@@ -251,12 +251,10 @@ footer .wrap { padding-block: 24px 40px; font-size: var(--step--1); color: var(-
 
 /* Tablets: photo goes under the name so the name keeps its size. */
 @media (max-width: 64em) {
-  .tribute-grid.with-playlist { grid-template-columns: auto minmax(0, 1fr); }
-  .tribute-grid.with-playlist .listen { grid-column: 1 / -1; }
   .mast-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 47.5em) {
-  .tribute-grid, .tribute-grid.with-playlist { grid-template-columns: minmax(0, 1fr); }
+  .tribute-grid { grid-template-columns: minmax(0, 1fr); }
   .tribute-photo { width: 200px; }
   nav.rail { position: static; }
   nav.rail a.cta { margin-left: 0; }
@@ -285,7 +283,7 @@ html { scroll-behavior: smooth; }
 </nav>
 
 <section class="tribute" id="remember" aria-labelledby="remember-title">
-  <div class="wrap tribute-grid with-playlist">
+  <div class="wrap tribute-grid">
     <img class="tribute-photo" src="img/c2008-website-member-portrait-brian-maloy-unframed-enlarged-4x.jpg" width="488" height="272" alt="Brian Maloy, photo from the band's website, about 2008">
     <div class="remember-text">
       <h2 id="remember-title">Remembering Brian Maloy</h2>
@@ -295,7 +293,6 @@ html { scroll-behavior: smooth; }
         <a class="btn btn-alt" href="#contribute" data-kind="song">Suggest a song for Brian</a>
       </div>
     </div>
-    <div class="listen"><iframe class="playlist" title="Songs for Brian's remembrance (Spotify playlist)" src="https://open.spotify.com/embed/playlist/0M8X4e7vRGPq9TRFpoIVEY?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe><p>Songs for Brian. <a href="https://open.spotify.com/playlist/0M8X4e7vRGPq9TRFpoIVEY" target="_blank" rel="noopener">Open the playlist in Spotify</a></p></div>
   </div>
 </section>
 
@@ -305,7 +302,10 @@ html { scroll-behavior: smooth; }
       <h1>The <span>Boogler</span>izers</h1>
       <p class="tagline">New Jersey acoustic blues, ragtime and jug-band music: fingerstyle guitar, mandolin, harmonica, washboard and a tuba at the bottom of the sound.</p>
     </div>
-    <figure class="band-photo" id="band-photo"><img src="img/c2008-website-main-band-photo-unframed.jpg" srcset="img/c2008-website-main-band-photo-unframed.jpg 473w, img/c2008-website-main-band-photo-unframed-enlarged-2x.jpg 946w" sizes="(max-width: 64em) 100vw, 590px" fetchpriority="high" width="473" height="217" alt="The Booglerizers, five members posing with mandolin and archtop guitar, c. 2008"></figure>
+    <div class="mast-media">
+      <figure class="band-photo" id="band-photo"><img src="img/c2008-website-main-band-photo-unframed.jpg" srcset="img/c2008-website-main-band-photo-unframed.jpg 473w, img/c2008-website-main-band-photo-unframed-enlarged-2x.jpg 946w" sizes="(max-width: 64em) 100vw, 590px" fetchpriority="high" width="473" height="217" alt="The Booglerizers, five members posing with mandolin and archtop guitar, c. 2008"></figure>
+      <div class="listen"><iframe class="playlist" title="Songs for Brian's remembrance (Spotify playlist)" src="https://open.spotify.com/embed/playlist/0M8X4e7vRGPq9TRFpoIVEY?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe><p>Songs for Brian. <a href="https://open.spotify.com/playlist/0M8X4e7vRGPq9TRFpoIVEY" target="_blank" rel="noopener">Open the playlist in Spotify</a></p></div>
+    </div>
   </div>
 </header>
 
