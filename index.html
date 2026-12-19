@@ -263,7 +263,7 @@ html { scroll-behavior: smooth; }
       <p class="tagline">New Jersey acoustic blues, ragtime and jug-band music: fingerstyle guitar, mandolin, harmonica, washboard and a tuba at the bottom of the sound.</p>
       <div class="tally" id="tally"><div><b>11</b><span class="label">people</span></div><div><b>4</b><span class="label">records</span></div><div><b>15</b><span class="label">events</span></div><div><b>15</b><span class="label">images</span></div><div><b>16</b><span class="label">videos</span></div><div><b>22</b><span class="label">sources</span></div></div>
     </div>
-    <figure class="band-photo" id="band-photo"><img src="img/c2008-website-main-band-photo-unframed.jpg" fetchpriority="high" width="473" height="217" alt="The Booglerizers, five members posing with mandolin and archtop guitar, c. 2008"><figcaption class="meta-row"><span class="mono muted">The band, c. 2008 · from the band's website</span></figcaption></figure>
+    <figure class="band-photo" id="band-photo"><img src="img/c2008-website-main-band-photo-unframed.jpg" fetchpriority="high" width="473" height="217" alt="The Booglerizers, five members posing with mandolin and archtop guitar, c. 2008"></figure>
   </div>
 </header>
 
@@ -493,8 +493,7 @@ function enlNote(p) {
 }
 const band = ARCHIVE.photos.find(p => /five members/i.test(p.title));
 if (band) document.getElementById("band-photo").append(
-  el("img", { src: band.native_src || band.src, fetchpriority: "high", width: band.native_w || band.w, height: band.native_h || band.h, alt: "The Booglerizers, five members posing with mandolin and archtop guitar, c. 2008" }),
-  el("figcaption", { class: "meta-row" }, el("span", { class: "mono muted" }, "The band, c. 2008 · from the band's website")));
+  el("img", { src: band.native_src || band.src, fetchpriority: "high", width: band.native_w || band.w, height: band.native_h || band.h, alt: "The Booglerizers, five members posing with mandolin and archtop guitar, c. 2008" }));
 const hero = ARCHIVE.photos.find(p => /washboard/i.test(p.title)) || ARCHIVE.photos[0];
 if (hero) document.getElementById("story-fig").append(
   el("img", { src: hero.src, width: hero.w, height: hero.h, alt: hero.title, loading: "lazy" }),
