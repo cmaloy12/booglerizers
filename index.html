@@ -24,12 +24,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
 <style>
+/* Readability: most visitors are in their 70s, so the base is 18px, small text stays at or above ~15px and controls are 44px+ tall. */
 /* Layout: a field-catalog for a roadhouse jug band — wide slab-type masthead, sticky section rail, entries set like archive cards with mono catalog IDs. */
 :root {
   --paper: #e9ebe6;      /* washboard zinc */
   --sheet: #f6f7f3;
   --ink: #1b211f;
-  --muted: #59625e;
+  --muted: #454d49;
   --rule: #c5ccc6;
   --accent: #a92e27;     /* Extra Crispy label red */
   --accent-ink: #ffffff;
@@ -41,18 +42,19 @@
   --font-display: "Alfa Slab One", "Rockwell", "Roboto Slab", Georgia, serif;
   --font-body: "Literata", "Iowan Old Style", Georgia, serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  --step--1: 0.84rem; --step-0: 1rem; --step-1: 1.2rem; --step-2: 1.55rem; --step-3: clamp(1.9rem, 4vw, 2.6rem); --step-4: clamp(2.6rem, 9vw, 5.6rem);
+  --step--1: 0.94rem; --step-0: 1rem; --step-small: 0.85rem; --step-1: 1.2rem; --step-2: 1.55rem; --step-3: clamp(1.9rem, 4vw, 2.6rem); --step-4: clamp(2.6rem, 9vw, 5.6rem);
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --paper: #131816; --sheet: #1b211f; --ink: #e5e9e5; --muted: #a2aba6; --rule: #36403c;
+  --paper: #131816; --sheet: #1b211f; --ink: #e5e9e5; --muted: #c3cbc6; --rule: #36403c;
   --accent: #e2645b; --accent-ink: #1b0b09; --burlap: #c9a463; --ok: #8fd0a4; --warn: #f0c46a; --warn-bg: #3a2f17; --ok-bg: #1c3426;
   color-scheme: dark; } }
 :root[data-theme="dark"] {
-  --paper: #131816; --sheet: #1b211f; --ink: #e5e9e5; --muted: #a2aba6; --rule: #36403c;
+  --paper: #131816; --sheet: #1b211f; --ink: #e5e9e5; --muted: #c3cbc6; --rule: #36403c;
   --accent: #e2645b; --accent-ink: #1b0b09; --burlap: #c9a463; --ok: #8fd0a4; --warn: #f0c46a; --warn-bg: #3a2f17; --ok-bg: #1c3426;
   color-scheme: dark; }
 
 * { box-sizing: border-box; }
+html { font-size: 112.5%; }
 body { background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: var(--step-0); line-height: 1.6; }
 .wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 h1, h2, h3 { text-wrap: balance; line-height: 1.15; margin: 0; }
@@ -63,7 +65,7 @@ a { color: var(--accent); text-underline-offset: 2px; }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .mono { font-family: var(--font-mono); font-size: var(--step--1); letter-spacing: 0.01em; }
 .muted { color: var(--muted); }
-.label { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
+.label { font-family: var(--font-mono); font-size: var(--step-small); text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
 
 /* Masthead */
 .mast { border-bottom: 3px solid var(--ink); background: var(--sheet); }
@@ -73,14 +75,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .tagline { font-size: var(--step-1); max-width: 46ch; }
 .disclaimer { font-size: var(--step--1); color: var(--muted); max-width: 70ch; }
 .about { max-width: 70ch; display: grid; gap: 8px; padding-block: 0; }
-.more summary { cursor: pointer; color: var(--accent); font-size: var(--step--1); width: max-content; max-width: 100%; list-style: none; text-decoration: underline; text-underline-offset: 2px; }
+.more summary { cursor: pointer; color: var(--accent); font-size: var(--step-0); padding-block: 10px; min-height: 44px; width: max-content; max-width: 100%; list-style: none; text-decoration: underline; text-underline-offset: 2px; }
 .more summary::-webkit-details-marker { display: none; }
 .more summary::after { content: " \25B8"; display: inline-block; text-decoration: none; }
 .more[open] summary::after { content: " \25BE"; }
 .more .when-open, .more[open] .when-closed { display: none; }
 .more[open] .when-open { display: inline; }
 .more-body { display: grid; gap: 8px; margin-top: 8px; }
-.about h2 { font-family: var(--font-mono); font-weight: 400; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
+.about h2 { font-family: var(--font-mono); font-weight: 400; font-size: var(--step-small); text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
 .faq { display: grid; gap: 22px; max-width: 70ch; }
 .faq article { display: grid; gap: 6px; }
 .faq h3 { font-size: var(--step-1); }
@@ -91,25 +93,25 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 /* Section rail */
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
 nav.rail { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--rule); }
-nav.rail .wrap { display: flex; gap: 4px; overflow-x: auto; padding-block: 8px; scrollbar-width: none; }
-nav.rail a { font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink); text-decoration: none; padding: 6px 10px; border-radius: 3px; white-space: nowrap; }
+nav.rail .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; padding-block: 6px; }
+nav.rail a { font-family: var(--font-body); font-size: var(--step-0); font-weight: 600; color: var(--ink); text-decoration: none; padding: 10px 10px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 4px; white-space: nowrap; }
 nav.rail a:hover { background: var(--sheet); }
 nav.rail a.cta { background: var(--accent); color: var(--accent-ink); margin-left: auto; }
 nav.rail a.on { background: var(--ink); color: var(--paper); }
-.rail-sep { flex: none; width: 1px; background: var(--rule); margin: 4px 6px; }
+.rail-sep { flex: none; width: 1px; align-self: stretch; background: var(--rule); margin: 8px 4px; }
 
-section { padding-block: 56px 8px; scroll-margin-top: 56px; }
+section { padding-block: 56px 8px; scroll-margin-top: 84px; }
 .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; border-bottom: 1px solid var(--rule); padding-bottom: 10px; margin-bottom: 24px; }
 .sec-head p { max-width: 60ch; color: var(--muted); font-size: var(--step--1); }
 
 /* Badges */
-.badge { display: inline-block; font-family: var(--font-mono); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; padding: 2px 7px; border-radius: 2px; border: 1px solid currentColor; white-space: nowrap; }
+.badge { display: inline-block; font-family: var(--font-mono); font-size: var(--step-small); text-transform: uppercase; letter-spacing: 0.08em; padding: 2px 7px; border-radius: 2px; border: 1px solid currentColor; white-space: nowrap; }
 .b-confirmed, .b-high { color: var(--ok); background: var(--ok-bg); border-color: transparent; }
 .b-inferred, .b-medium { color: var(--burlap); }
 .b-lead, .b-low { color: var(--warn); background: var(--warn-bg); border-color: transparent; }
 .b-thumb { color: var(--muted); }
 
-.cbtn { font: inherit; font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; background: none; border: 1px solid var(--rule); color: var(--muted); padding: 3px 8px; border-radius: 3px; cursor: pointer; }
+.cbtn { font: inherit; font-family: var(--font-body); font-size: var(--step--1); font-weight: 600; background: none; border: 1px solid var(--muted); color: var(--ink); padding: 8px 14px; min-height: 44px; border-radius: 4px; cursor: pointer; }
 .cbtn:hover { color: var(--ink); border-color: var(--ink); }
 
 /* Story */
@@ -118,12 +120,12 @@ section { padding-block: 56px 8px; scroll-margin-top: 56px; }
 .story figure { margin: 0; display: grid; gap: 8px; }
 .story figure img { width: 100%; height: auto; border: 1px solid var(--rule); }
 blockquote { margin: 0; padding-left: 16px; border-left: 3px solid var(--accent); font-style: italic; }
-.cite { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); font-style: normal; }
+.cite { font-family: var(--font-mono); font-size: var(--step-small); color: var(--muted); font-style: normal; }
 
 /* Timeline */
 .timeline { display: grid; gap: 0; }
 .tl-item { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 18px; padding-block: 16px; border-top: 1px solid var(--rule); }
-.tl-date { font-family: var(--font-mono); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.tl-date { font-family: var(--font-mono); font-size: var(--step-0); font-variant-numeric: tabular-nums; }
 .tl-body { display: grid; gap: 6px; min-width: 0; }
 .tl-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
 .meta-row { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
@@ -140,7 +142,7 @@ blockquote { margin: 0; padding-left: 16px; border-left: 3px solid var(--accent)
 .intro { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 32px; align-items: start; }
 .band-photo { margin: 0; display: grid; gap: 8px; }
 .band-photo img { width: auto; height: auto; max-width: 100%; border: 1px solid var(--rule); background: var(--sheet); }
-.enl { font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); }
+.enl { font-family: var(--font-mono); font-size: var(--step-small); color: var(--muted); }
 
 /* Records */
 .records { display: grid; gap: 28px; }
@@ -171,18 +173,21 @@ dialog.viewer .x { justify-self: end; }
 .video { display: grid; gap: 8px; align-content: start; }
 .video a.th { position: relative; display: block; aspect-ratio: 16 / 9; max-width: 100%; overflow: hidden; border: 1px solid var(--rule); background: var(--sheet); }
 .video a.th img { width: 100%; height: 100%; object-fit: cover; }
-.video a.th::after { content: "▶ YouTube"; position: absolute; left: 8px; bottom: 8px; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.06em; background: var(--accent); color: var(--accent-ink); padding: 2px 6px; }
+.video a.th::after { content: "▶ YouTube"; position: absolute; left: 8px; bottom: 8px; font-family: var(--font-mono); font-size: var(--step-small); letter-spacing: 0.04em; background: var(--accent); color: var(--accent-ink); padding: 4px 10px; }
 .video .desc { font-size: var(--step--1); color: var(--muted); }
 
 /* Contribute */
 .contrib { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
 form.give { background: var(--sheet); border: 1px solid var(--rule); border-top: 4px solid var(--accent); padding: 20px; display: grid; gap: 14px; }
 .field { display: grid; gap: 4px; }
-.field label { font-family: var(--font-mono); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
-input[type="text"], input[type="url"], select, textarea { font: inherit; font-size: var(--step--1); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 3px; padding: 8px 10px; width: 100%; }
+.field label { font-family: var(--font-body); font-size: var(--step-0); font-weight: 600; color: var(--ink); }
+input[type="text"], input[type="url"], input[type="email"], select, textarea { font: inherit; font-size: var(--step-0); color: var(--ink); background: var(--paper); border: 1px solid var(--muted); border-radius: 4px; padding: 12px 14px; min-height: 48px; width: 100%; }
+input[type="file"] { font: inherit; font-size: var(--step--1); padding: 10px 0; min-height: 48px; }
+input[type="file"]::file-selector-button { font: inherit; font-weight: 600; padding: 10px 16px; margin-right: 12px; border: 1px solid var(--muted); border-radius: 4px; background: var(--sheet); color: var(--ink); cursor: pointer; }
+.consent input { width: 22px; height: 22px; }
 textarea { min-height: 120px; resize: vertical; }
-.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.btn { font: inherit; font-family: var(--font-mono); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; background: var(--accent); color: var(--accent-ink); border: 0; padding: 10px 16px; border-radius: 3px; cursor: pointer; justify-self: start; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
+.btn { font: inherit; font-family: var(--font-body); font-size: var(--step-0); font-weight: 600; background: var(--accent); color: var(--accent-ink); border: 0; padding: 12px 24px; min-height: 48px; border-radius: 4px; cursor: pointer; justify-self: start; }
 .btn[disabled] { opacity: 0.55; cursor: not-allowed; }
 .status-line { font-size: var(--step--1); min-height: 1.4em; }
 .notice { font-size: var(--step--1); background: var(--warn-bg); color: var(--ink); padding: 12px 14px; border-left: 3px solid var(--warn); }
@@ -192,7 +197,7 @@ textarea { min-height: 120px; resize: vertical; }
 .sub .imgs { display: flex; flex-wrap: wrap; gap: 8px; }
 .sub .imgs img { width: 96px; height: 96px; object-fit: cover; border: 1px solid var(--rule); }
 .mod { display: flex; gap: 6px; flex-wrap: wrap; }
-.hint { font-size: 0.82rem; color: var(--muted); }
+.hint { font-size: var(--step--1); color: var(--muted); }
 .consent { display: flex; gap: 10px; align-items: flex-start; font-size: var(--step--1); }
 .consent input { margin-top: 4px; flex: none; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
@@ -200,14 +205,14 @@ textarea { min-height: 120px; resize: vertical; }
 .give.elsewhere .btn { text-decoration: none; }
 .cbtn.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .adm-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 16px; }
-.sub .who { font-size: 0.82rem; overflow-wrap: anywhere; }
+.sub .who { font-size: var(--step--1); overflow-wrap: anywhere; }
 .sub .note { width: 100%; min-height: 60px; }
 
 /* Sources */
 .tbl-wrap { overflow-x: auto; border: 1px solid var(--rule); background: var(--sheet); }
 table { border-collapse: collapse; width: 100%; font-size: var(--step--1); }
 th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
-th { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 500; }
+th { font-family: var(--font-mono); font-size: var(--step-small); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 500; }
 td.id { font-family: var(--font-mono); white-space: nowrap; }
 .leads { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-top: 24px; }
 .lead { border: 1px dashed var(--warn); padding: 14px; display: grid; gap: 6px; font-size: var(--step--1); }
@@ -216,6 +221,9 @@ footer { margin-top: 64px; border-top: 3px solid var(--ink); }
 footer .wrap { padding-block: 24px 40px; font-size: var(--step--1); color: var(--muted); display: grid; gap: 6px; }
 
 @media (max-width: 760px) {
+  nav.rail { position: static; }
+  nav.rail a.cta { margin-left: 0; }
+  .rail-sep { display: none; }
   .intro { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .story, .contrib { grid-template-columns: minmax(0, 1fr); }
   .tl-item { grid-template-columns: minmax(0, 1fr); gap: 4px; }
@@ -266,7 +274,7 @@ html { scroll-behavior: smooth; }
 <main class="wrap">
   <section data-view="main" id="members">
     <div class="sec-head"><h2>The Band</h2><p>Names are paired with photos only where the band's own site labelled them. Spellings vary between sources; every variant is kept.</p></div>
-    <div class="people" id="people-members"><article class="person" id="person-1"><div class="ph"><img src="img/c2008-website-member-portrait-richard-dipaolo-unframed-enlarged-4x.jpg" alt="Richard DiPaolo, photo from the band website" loading="lazy"></div><div class="bd"><div class="label">founding member</div><h3>Richard DiPaolo</h3><div class="inst">vocals, guitar, harmonica, kazoo, jug</div><div class="mono muted">c. 1997–2017+</div><div class="muted" style="font-size:0.8rem">Also spelled: Richie; Richard Di Paolo; Richard Dipaolo</div><p class="muted" style="font-size:0.85rem">Songwriter of the originals; handles bookings; art direction on Extra Crispy</p><div class="meta-row"></div></div></article><article class="person" id="person-2"><div class="ph"><img src="img/c2008-website-member-portrait-brian-maloy-unframed-enlarged-4x.jpg" alt="Brian Maloy, photo from the band website" loading="lazy"></div><div class="bd"><div class="label">founding member</div><h3>Brian Maloy</h3><div class="inst">mandolin, acoustic guitar (flatpick/fingerpick), banjolin, electric guitar, vocals</div><div class="mono muted">c. 2000–2011</div><div class="muted" style="font-size:0.8rem">Also spelled: Brian Malloy</div><p class="muted" style="font-size:0.85rem">Spelled 'Malloy' in Green Man Review; 'Maloy' on band site</p><div class="meta-row"></div></div></article><article class="person" id="person-3"><div class="ph"><img src="img/c2008-website-member-portrait-jay-nolan-unframed-enlarged-4x.jpg" alt="Jay Nolan, photo from the band website" loading="lazy"></div><div class="bd"><div class="label">founding member</div><h3>Jay Nolan</h3><div class="inst">harmonica</div><div class="mono muted">c. 2000–2011</div><p class="enl">This photo from the band site shows two people; which one is Jay isn't known.</p><div class="meta-row"></div></div></article><article class="person" id="person-4"><div class="ph"><img src="img/c2008-website-member-portrait-bob-gainey-unframed-enlarged-4x.jpg" alt="Bob Gainey, photo from the band website" loading="lazy"></div><div class="bd"><div class="label">member</div><h3>Bob Gainey</h3><div class="inst">drums, snare, washboard, spoons, thimbles, vocals</div><div class="mono muted">c. 2000–2011</div><div class="muted" style="font-size:0.8rem">Also spelled: Bob Gainer</div><p class="muted" style="font-size:0.85rem">Spelled 'Gainer' in Green Man Review; 'Gainey' on band site</p><div class="meta-row"></div></div></article><article class="person" id="person-5"><div class="ph"><img src="img/c2008-website-member-portrait-gerry-yoselevich-unframed-enlarged-4x.jpg" alt="Gerry Yoselevich, photo from the band website" loading="lazy"></div><div class="bd"><div class="label">member</div><h3>Gerry Yoselevich</h3><div class="inst">tuba, trombone (T-bone), bass trumpet</div><div class="mono muted">c. 2000–2011</div><div class="muted" style="font-size:0.8rem">Also spelled: Gerry Yoselivich; Gerry YOSELEVICH</div><p class="muted" style="font-size:0.85rem">Site uses both 'Yoselevich' and 'Yoselivich'</p><div class="meta-row"></div></div></article><article class="person" id="person-10"><div class="ph"><img src="img/placeholder-person.svg" alt="No photo of Franco Price yet (placeholder silhouette)"></div><div class="bd"><div class="label">member</div><h3>Franco Price</h3><div class="inst">clarinet, alto sax, soprano sax, tenor sax, electric guitar, flute</div><div class="mono muted">c. 2003-2005</div><p class="enl">Placeholder: no photo of Franco has been found yet. <a href="#contribute">Have one?</a></p><p class="muted" style="font-size:0.85rem">Described as multi-instrumentalist in early bio</p><div class="meta-row"></div></div></article></div>
+    <div class="people" id="people-members"><article class="person" id="person-1"><div class="ph"><img src="img/c2008-website-member-portrait-richard-dipaolo-unframed-enlarged-4x.jpg" alt="Richard DiPaolo, photo from the band website" loading="lazy"></div><div class="bd"><div class="label">founding member</div><h3>Richard DiPaolo</h3><div class="inst">vocals, guitar, harmonica, kazoo, jug</div><div class="mono muted">c. 1997–2017+</div><div class="muted" style="font-size:var(--step--1)">Also spelled: Richie; Richard Di Paolo; Richard Dipaolo</div><p class="muted" style="font-size:var(--step--1)">Songwriter of the originals; handles bookings; art direction on Extra Crispy</p><div class="meta-row"></div></div></article><article class="person" id="person-2"><div class="ph"><img src="img/c2008-website-member-portrait-brian-maloy-unframed-enlarged-4x.jpg" alt="Brian Maloy, photo from the band website" loading="lazy"></div><div class="bd"><div class="label">founding member</div><h3>Brian Maloy</h3><div class="inst">mandolin, acoustic guitar (flatpick/fingerpick), banjolin, electric guitar, vocals</div><div class="mono muted">c. 2000–2011</div><div class="muted" style="font-size:var(--step--1)">Also spelled: Brian Malloy</div><p class="muted" style="font-size:var(--step--1)">Spelled 'Malloy' in Green Man Review; 'Maloy' on band site</p><div class="meta-row"></div></div></article><article class="person" id="person-3"><div class="ph"><img src="img/c2008-website-member-portrait-jay-nolan-unframed-enlarged-4x.jpg" alt="Jay Nolan, photo from the band website" loading="lazy"></div><div class="bd"><div class="label">founding member</div><h3>Jay Nolan</h3><div class="inst">harmonica</div><div class="mono muted">c. 2000–2011</div><p class="enl">This photo from the band site shows two people; which one is Jay isn't known.</p><div class="meta-row"></div></div></article><article class="person" id="person-4"><div class="ph"><img src="img/c2008-website-member-portrait-bob-gainey-unframed-enlarged-4x.jpg" alt="Bob Gainey, photo from the band website" loading="lazy"></div><div class="bd"><div class="label">member</div><h3>Bob Gainey</h3><div class="inst">drums, snare, washboard, spoons, thimbles, vocals</div><div class="mono muted">c. 2000–2011</div><div class="muted" style="font-size:var(--step--1)">Also spelled: Bob Gainer</div><p class="muted" style="font-size:var(--step--1)">Spelled 'Gainer' in Green Man Review; 'Gainey' on band site</p><div class="meta-row"></div></div></article><article class="person" id="person-5"><div class="ph"><img src="img/c2008-website-member-portrait-gerry-yoselevich-unframed-enlarged-4x.jpg" alt="Gerry Yoselevich, photo from the band website" loading="lazy"></div><div class="bd"><div class="label">member</div><h3>Gerry Yoselevich</h3><div class="inst">tuba, trombone (T-bone), bass trumpet</div><div class="mono muted">c. 2000–2011</div><div class="muted" style="font-size:var(--step--1)">Also spelled: Gerry Yoselivich; Gerry YOSELEVICH</div><p class="muted" style="font-size:var(--step--1)">Site uses both 'Yoselevich' and 'Yoselivich'</p><div class="meta-row"></div></div></article><article class="person" id="person-10"><div class="ph"><img src="img/placeholder-person.svg" alt="No photo of Franco Price yet (placeholder silhouette)"></div><div class="bd"><div class="label">member</div><h3>Franco Price</h3><div class="inst">clarinet, alto sax, soprano sax, tenor sax, electric guitar, flute</div><div class="mono muted">c. 2003-2005</div><p class="enl">Placeholder: no photo of Franco has been found yet. <a href="#contribute">Have one?</a></p><p class="muted" style="font-size:var(--step--1)">Described as multi-instrumentalist in early bio</p><div class="meta-row"></div></div></article></div>
   </section>
   <section data-view="main" id="videos">
     <div class="sec-head"><h2>Videos</h2><p>Hosted on YouTube and linked, not copied. The upload date is the latest the performance could have happened, not the performance date.</p></div>
@@ -376,7 +384,7 @@ html { scroll-behavior: smooth; }
   </section>
   <section id="guests" data-view="guests">
     <div class="sec-head"><h2>Guests &amp; Associates</h2><p>Musicians who recorded or played with the band, and people who helped behind the scenes. Membership is not implied.</p></div>
-    <div class="people" id="people-others"><article class="person" id="person-6"><div class="ph"><img src="img/placeholder-person.svg" alt="No photo of Ron Bauman yet (placeholder silhouette)"></div><div class="bd"><div class="label">guest</div><h3>Ron Bauman</h3><div class="inst">harmonica</div><div class="mono muted">c. 2000</div><div class="muted" style="font-size:0.8rem">Also spelled: Ron Baumann</div><p class="muted" style="font-size:0.85rem">Harmonica on Extra Crispy; band membership not established</p><div class="meta-row"><span class="mono muted">src <a href="https://web.archive.org/web/20030418040634/http://www.booglerizers.com:80/reviews.htm" target="_blank" rel="noopener">S-WB-2003-REV</a>, <a href="https://www.allmusic.com/album/extra-crispy-mw0000322559" target="_blank" rel="noopener">S-ALLMUSIC-EC</a></span></div></div></article><article class="person" id="person-7"><div class="ph"><img src="img/placeholder-person.svg" alt="No photo of Edy Tousaint yet (placeholder silhouette)"></div><div class="bd"><div class="label">guest</div><h3>Edy Tousaint</h3><div class="inst">vocals</div><div class="mono muted">c. 2000</div><div class="muted" style="font-size:0.8rem">Also spelled: Edy Toussaint</div><p class="muted" style="font-size:0.85rem">Harmony vocal on 'Fool to Love You'</p><div class="meta-row"><span class="mono muted">src <a href="https://web.archive.org/web/20030418040634/http://www.booglerizers.com:80/reviews.htm" target="_blank" rel="noopener">S-WB-2003-REV</a></span></div></div></article><article class="person" id="person-8"><div class="ph"><img src="img/placeholder-person.svg" alt="No photo of Frank Christian yet (placeholder silhouette)"></div><div class="bd"><div class="label">guest</div><h3>Frank Christian</h3><div class="inst">electric guitar</div><div class="mono muted">c. 2000</div><p class="muted" style="font-size:0.85rem">Credited on Extra Crispy (AllMusic)</p><div class="meta-row"><span class="mono muted">src <a href="https://www.allmusic.com/album/extra-crispy-mw0000322559" target="_blank" rel="noopener">S-ALLMUSIC-EC</a></span></div></div></article><article class="person" id="person-11"><div class="ph"><img src="img/placeholder-person.svg" alt="No photo of Barry Mitterhoff yet (placeholder silhouette)"></div><div class="bd"><div class="label">guest</div><h3>Barry Mitterhoff</h3><div class="inst">mandolin</div><div class="mono muted">c. 2000</div><p class="muted" style="font-size:0.85rem">Guest mandolinist on Extra Crispy (early bio)</p><div class="meta-row"><span class="mono muted">src <a href="https://web.archive.org/web/20050207191929id_/http://www.booglerizers.com/bio.gif" target="_blank" rel="noopener">S-WB-GRAPHICS</a></span></div></div></article><article class="person" id="person-9"><div class="ph"><img src="img/placeholder-person.svg" alt="No photo of Daniel C. DiPaolo yet (placeholder silhouette)"></div><div class="bd"><div class="label">associate</div><h3>Daniel C. DiPaolo</h3><div class="mono muted">c. 2008</div><p class="muted" style="font-size:0.85rem">Website designer ('Site by'); not a band member</p><div class="meta-row"><span class="mono muted">src <a href="https://web.archive.org/web/20080827213439/http://www.booglerizers.com/index.htm" target="_blank" rel="noopener">S-WB-2008-08</a></span></div></div></article></div>
+    <div class="people" id="people-others"><article class="person" id="person-6"><div class="ph"><img src="img/placeholder-person.svg" alt="No photo of Ron Bauman yet (placeholder silhouette)"></div><div class="bd"><div class="label">guest</div><h3>Ron Bauman</h3><div class="inst">harmonica</div><div class="mono muted">c. 2000</div><div class="muted" style="font-size:var(--step--1)">Also spelled: Ron Baumann</div><p class="muted" style="font-size:var(--step--1)">Harmonica on Extra Crispy; band membership not established</p><div class="meta-row"><span class="mono muted">src <a href="https://web.archive.org/web/20030418040634/http://www.booglerizers.com:80/reviews.htm" target="_blank" rel="noopener">S-WB-2003-REV</a>, <a href="https://www.allmusic.com/album/extra-crispy-mw0000322559" target="_blank" rel="noopener">S-ALLMUSIC-EC</a></span></div></div></article><article class="person" id="person-7"><div class="ph"><img src="img/placeholder-person.svg" alt="No photo of Edy Tousaint yet (placeholder silhouette)"></div><div class="bd"><div class="label">guest</div><h3>Edy Tousaint</h3><div class="inst">vocals</div><div class="mono muted">c. 2000</div><div class="muted" style="font-size:var(--step--1)">Also spelled: Edy Toussaint</div><p class="muted" style="font-size:var(--step--1)">Harmony vocal on 'Fool to Love You'</p><div class="meta-row"><span class="mono muted">src <a href="https://web.archive.org/web/20030418040634/http://www.booglerizers.com:80/reviews.htm" target="_blank" rel="noopener">S-WB-2003-REV</a></span></div></div></article><article class="person" id="person-8"><div class="ph"><img src="img/placeholder-person.svg" alt="No photo of Frank Christian yet (placeholder silhouette)"></div><div class="bd"><div class="label">guest</div><h3>Frank Christian</h3><div class="inst">electric guitar</div><div class="mono muted">c. 2000</div><p class="muted" style="font-size:var(--step--1)">Credited on Extra Crispy (AllMusic)</p><div class="meta-row"><span class="mono muted">src <a href="https://www.allmusic.com/album/extra-crispy-mw0000322559" target="_blank" rel="noopener">S-ALLMUSIC-EC</a></span></div></div></article><article class="person" id="person-11"><div class="ph"><img src="img/placeholder-person.svg" alt="No photo of Barry Mitterhoff yet (placeholder silhouette)"></div><div class="bd"><div class="label">guest</div><h3>Barry Mitterhoff</h3><div class="inst">mandolin</div><div class="mono muted">c. 2000</div><p class="muted" style="font-size:var(--step--1)">Guest mandolinist on Extra Crispy (early bio)</p><div class="meta-row"><span class="mono muted">src <a href="https://web.archive.org/web/20050207191929id_/http://www.booglerizers.com/bio.gif" target="_blank" rel="noopener">S-WB-GRAPHICS</a></span></div></div></article><article class="person" id="person-9"><div class="ph"><img src="img/placeholder-person.svg" alt="No photo of Daniel C. DiPaolo yet (placeholder silhouette)"></div><div class="bd"><div class="label">associate</div><h3>Daniel C. DiPaolo</h3><div class="mono muted">c. 2008</div><p class="muted" style="font-size:var(--step--1)">Website designer ('Site by'); not a band member</p><div class="meta-row"><span class="mono muted">src <a href="https://web.archive.org/web/20080827213439/http://www.booglerizers.com/index.htm" target="_blank" rel="noopener">S-WB-2008-08</a></span></div></div></article></div>
   </section>
   <section id="admin" data-view="admin" hidden>
     <div class="sec-head"><h2>Review submissions</h2><p>For the archive's editor. Approved entries appear under "Shared by friends and fans"; emails are never shown publicly.</p></div>
@@ -508,10 +516,10 @@ for (const p of ARCHIVE.people) {
     el("h3", {}, p.full_name),
     p.instruments.length ? el("div", { class: "inst" }, p.instruments.join(", ")) : null,
     p.years_active ? el("div", { class: "mono muted" }, p.years_active) : null,
-    p.name_variants.filter(v => v !== p.full_name).length ? el("div", { class: "muted", style: "font-size:0.8rem" }, "Also spelled: " + p.name_variants.join("; ")) : null,
+    p.name_variants.filter(v => v !== p.full_name).length ? el("div", { class: "muted", style: "font-size:var(--step--1)" }, "Also spelled: " + p.name_variants.join("; ")) : null,
     p.photo_note ? el("p", { class: "enl" }, p.photo_note) : null,
     !p.photo && /member/.test(p.role) ? el("p", { class: "enl" }, "Placeholder: no photo of " + p.full_name.split(" ")[0] + " has been found yet. ", el("a", { href: "#contribute" }, "Have one?")) : null,
-    p.notes ? el("p", { class: "muted", style: "font-size:0.85rem" }, p.notes) : null,
+    p.notes ? el("p", { class: "muted", style: "font-size:var(--step--1)" }, p.notes) : null,
     el("div", { class: "meta-row" }, /member/.test(p.role) ? null : cites(p.citations))));
   (/member/.test(p.role) ? pm : po).append(card);
 }
@@ -532,7 +540,7 @@ for (const r of ARCHIVE.releases) {
     const ol = el("ul", { class: "tracks" });
     r.tracks.forEach(tr => ol.append(el("li", {}, el("span", { class: "n" }, tr.position ?? "·"), el("span", { class: "t" }, tr.title), el("span", { class: "d" }, tr.duration || ""))));
     info.append(ol);
-    if (r.tracks.some(tr => tr.position == null)) info.append(el("div", { class: "muted", style: "font-size:0.8rem" }, "· = partial list, track position unknown"));
+    if (r.tracks.some(tr => tr.position == null)) info.append(el("div", { class: "muted", style: "font-size:var(--step--1)" }, "· = partial list, track position unknown"));
   }
   const listen = (r.listening_links || []).map(u => link(u, "Listen on YouTube Music"));
   info.append(el("div", { class: "meta-row" }, cites(r.citations), ...listen));
@@ -556,7 +564,7 @@ for (const p of ARCHIVE.photos) {
     el("div", { class: "meta-row" }, el("span", { class: "mono muted" }, "src "), srcLink(p.source_id), link(p.retrieved_from_url, "Wayback copy")),
     enlNote(p));
   btn.addEventListener("click", () => openViewer(p.src, p.title, cap(),
-    p.notes ? el("p", { class: "muted", style: "font-size:0.8rem;margin-top:6px" }, p.notes) : ""));
+    p.notes ? el("p", { class: "muted", style: "font-size:var(--step--1);margin-top:6px" }, p.notes) : ""));
   fig.append(btn, cap());
   pics.append(fig);
 }
